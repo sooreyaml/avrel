@@ -93,7 +93,7 @@ jobs:
         run: pnpm deps:guard
 
   parity:
-    name: TS <-> Python schema parity (placeholder)
+    name: TS <-> Python schema parity
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -112,7 +112,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      # Becomes a real gate in Phase 1 (AVR-009); skips until schema.json is generated.
+      # FR-PRO-04 gate (AVR-010): builds @avrel/protocol (dist/schema.json) and runs the parity + fixture cross-validation suite.
       - run: make parity
 
   storybook:

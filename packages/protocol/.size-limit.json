@@ -3,6 +3,7 @@
     "name": "@avrel/protocol",
     "path": "dist/index.js",
     "limit": "6 KB",
-    "gzip": true
+    "gzip": true,
+    "ignore": ["zod", "zod/mini"]
   }
 ]
