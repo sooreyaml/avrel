@@ -1,5 +1,6 @@
 # Coolify Docker Compose deployment. See docs/COOLIFY-DEPLOYMENT.md.
 # No host ports are published; Traefik terminates TLS and routes to the containers.
+# Coolify attaches all services to one dedicated application network, which also connects Traefik.
 services:
   showcase:
     build:
@@ -22,8 +23,6 @@ services:
       - no-new-privileges:true
     cap_drop:
       - ALL
-    networks:
-      - avrel
     labels:
       - traefik.enable=true
       - traefik.http.routers.avrel-showcase.rule=Host(`${SHOWCASE_HOST:-avrel.${AVREL_DOMAIN:?Set AVREL_DOMAIN to your base domain}}`)
@@ -50,8 +49,6 @@ services:
       - no-new-privileges:true
     cap_drop:
       - ALL
-    networks:
-      - avrel
     labels:
       - traefik.enable=true
       - traefik.http.routers.avrel-storybook.rule=Host(`${STORYBOOK_HOST:-storybook.avrel.${AVREL_DOMAIN:?Set AVREL_DOMAIN to your base domain}}`)
@@ -83,8 +80,6 @@ services:
       - no-new-privileges:true
     cap_drop:
       - ALL
-    networks:
-      - avrel
     labels:
       - traefik.enable=true
       - traefik.http.routers.avrel-api.rule=Host(`${API_HOST:-api.avrel.${AVREL_DOMAIN:?Set AVREL_DOMAIN to your base domain}}`)
@@ -104,7 +99,3 @@ services:
       - traefik.http.routers.avrel-api-http.service=avrel-api
       - traefik.http.middlewares.avrel-api-redirect.redirectscheme.scheme=https
       - traefik.http.middlewares.avrel-api-redirect.redirectscheme.permanent=true
-
-networks:
-  avrel:
-    driver: bridge

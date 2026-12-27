@@ -201,6 +201,8 @@ describe("Showcase deployment configuration", () => {
 
   it("routes every Coolify service through its configurable hostname", () => {
     const compose = readFileSync(path.join(root, "docker-compose.coolify.yml"), "utf8");
+    // Coolify provides one dedicated network; additional networks exhaust Docker address pools.
+    expect(compose).not.toMatch(/^\s*networks:/m);
     const rules = compose.split("\n").filter((line) => line.includes(".rule=Host("));
     expect(rules).toHaveLength(6);
     const tick = String.fromCharCode(96);
