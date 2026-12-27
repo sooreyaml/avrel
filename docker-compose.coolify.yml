@@ -1,0 +1,108 @@
+# Coolify Docker Compose deployment. See docs/COOLIFY-DEPLOYMENT.md.
+# No host ports are published; Traefik terminates TLS and routes to the containers.
+services:
+  showcase:
+    build:
+      context: .
+      dockerfile: apps/showcase/Dockerfile
+      args:
+        AVREL_RELEASE_TAG: ${AVREL_RELEASE_TAG:-}
+    restart: unless-stopped
+    expose:
+      - "3000"
+    environment:
+      AVREL_BACKEND_URL: ${AVREL_BACKEND_URL:-https://api.avrel.${AVREL_DOMAIN:?Set AVREL_DOMAIN to your base domain}}
+      AVREL_STORYBOOK_URL: ${AVREL_STORYBOOK_URL:-https://storybook.avrel.${AVREL_DOMAIN:?Set AVREL_DOMAIN to your base domain}}
+      AVREL_PUBLIC_URL: ${AVREL_PUBLIC_URL:-https://avrel.${AVREL_DOMAIN:?Set AVREL_DOMAIN to your base domain}}
+      AVREL_RELEASE_TAG: ${AVREL_RELEASE_TAG:-}
+      AVREL_REVISION: ${AVREL_REVISION:-${SOURCE_COMMIT:-unknown}}
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    networks:
+      - avrel
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.avrel-showcase.rule=Host(`avrel.${AVREL_DOMAIN:?Set AVREL_DOMAIN to your base domain}`)
+      - traefik.http.routers.avrel-showcase.entrypoints=https
+      - traefik.http.routers.avrel-showcase.tls=true
+      - traefik.http.routers.avrel-showcase.tls.certresolver=${AVREL_CERT_RESOLVER:-letsencrypt}
+      - traefik.http.routers.avrel-showcase.service=avrel-showcase
+      - traefik.http.services.avrel-showcase.loadbalancer.server.port=3000
+      - traefik.http.routers.avrel-showcase-http.rule=Host(`avrel.${AVREL_DOMAIN:?Set AVREL_DOMAIN to your base domain}`)
+      - traefik.http.routers.avrel-showcase-http.entrypoints=http
+      - traefik.http.routers.avrel-showcase-http.middlewares=avrel-showcase-redirect
+      - traefik.http.routers.avrel-showcase-http.service=avrel-showcase
+      - traefik.http.middlewares.avrel-showcase-redirect.redirectscheme.scheme=https
+      - traefik.http.middlewares.avrel-showcase-redirect.redirectscheme.permanent=true
+
+  storybook:
+    build:
+      context: .
+      dockerfile: apps/storybook/Dockerfile
+    restart: unless-stopped
+    expose:
+      - "8080"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    networks:
+      - avrel
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.avrel-storybook.rule=Host(`storybook.avrel.${AVREL_DOMAIN:?Set AVREL_DOMAIN to your base domain}`)
+      - traefik.http.routers.avrel-storybook.entrypoints=https
+      - traefik.http.routers.avrel-storybook.tls=true
+      - traefik.http.routers.avrel-storybook.tls.certresolver=${AVREL_CERT_RESOLVER:-letsencrypt}
+      - traefik.http.routers.avrel-storybook.service=avrel-storybook
+      - traefik.http.services.avrel-storybook.loadbalancer.server.port=8080
+      - traefik.http.routers.avrel-storybook-http.rule=Host(`storybook.avrel.${AVREL_DOMAIN:?Set AVREL_DOMAIN to your base domain}`)
+      - traefik.http.routers.avrel-storybook-http.entrypoints=http
+      - traefik.http.routers.avrel-storybook-http.middlewares=avrel-storybook-redirect
+      - traefik.http.routers.avrel-storybook-http.service=avrel-storybook
+      - traefik.http.middlewares.avrel-storybook-redirect.redirectscheme.scheme=https
+      - traefik.http.middlewares.avrel-storybook-redirect.redirectscheme.permanent=true
+
+  backend:
+    build:
+      context: .
+      dockerfile: examples/backends/Dockerfile
+    restart: unless-stopped
+    expose:
+      - "8000"
+    environment:
+      AVREL_MODE: ${AVREL_MODE:-mock}
+      AVREL_PROVIDER: ${AVREL_PROVIDER:-openai}
+      AVREL_RUNTIME: ${AVREL_RUNTIME:-raw_sdk}
+      AVREL_CORS_ORIGINS: ${AVREL_CORS_ORIGINS:-https://avrel.${AVREL_DOMAIN:?Set AVREL_DOMAIN to your base domain}}
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    networks:
+      - avrel
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.avrel-api.rule=Host(`api.avrel.${AVREL_DOMAIN:?Set AVREL_DOMAIN to your base domain}`)
+      - traefik.http.routers.avrel-api.entrypoints=https
+      - traefik.http.routers.avrel-api.tls=true
+      - traefik.http.routers.avrel-api.tls.certresolver=${AVREL_CERT_RESOLVER:-letsencrypt}
+      - traefik.http.routers.avrel-api.service=avrel-api
+      - traefik.http.routers.avrel-api.middlewares=avrel-api-compress
+      - traefik.http.services.avrel-api.loadbalancer.server.port=8000
+      - traefik.http.services.avrel-api.loadbalancer.server.scheme=http
+      # Negative flush interval flushes every response chunk immediately.
+      - traefik.http.services.avrel-api.loadbalancer.responseforwarding.flushinterval=-1ms
+      - traefik.http.middlewares.avrel-api-compress.compress.excludedcontenttypes=text/event-stream
+      - traefik.http.routers.avrel-api-http.rule=Host(`api.avrel.${AVREL_DOMAIN:?Set AVREL_DOMAIN to your base domain}`)
+      - traefik.http.routers.avrel-api-http.entrypoints=http
+      - traefik.http.routers.avrel-api-http.middlewares=avrel-api-redirect
+      - traefik.http.routers.avrel-api-http.service=avrel-api
+      - traefik.http.middlewares.avrel-api-redirect.redirectscheme.scheme=https
+      - traefik.http.middlewares.avrel-api-redirect.redirectscheme.permanent=true
+
+networks:
+  avrel:
+    driver: bridge

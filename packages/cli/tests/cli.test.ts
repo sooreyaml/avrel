@@ -10,6 +10,7 @@ import {
 } from "node:fs";
 import http from "node:http";
 import os from "node:os";
+import { stripVTControlCharacters } from "node:util";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
@@ -451,7 +452,8 @@ describe("avrel list and diff", () => {
     await cli(["add", "composer", "--yes"]);
     logs = [];
     expect(await cli(["list"])).toBe(0);
-    const output = logs.join("\n");
+    // CI enables terminal colors; assert against the visible text.
+    const output = stripVTControlCharacters(logs.join("\n"));
     expect(output).toContain("Chat & Streaming");
     expect(output).toContain("Human-in-the-loop");
     expect(output).toMatch(/composer\s+installed/);

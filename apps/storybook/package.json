@@ -5,13 +5,28 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "build": "tsc -p tsconfig.json --noEmit",
+    "dev": "storybook dev -p 6006 --no-open",
+    "build": "storybook build -o storybook-static",
     "lint": "eslint .",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run --root ../.. --project node"
   },
   "dependencies": {
+    "@avrel/adapters": "workspace:*",
     "@avrel/protocol": "workspace:*",
-    "@avrel/ui": "workspace:*"
+    "@avrel/ui": "workspace:*",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@storybook/addon-a11y": "8.6.20",
+    "@storybook/addon-essentials": "8.6.20",
+    "@storybook/react": "8.6.20",
+    "@storybook/react-vite": "8.6.20",
+    "@storybook/test": "8.6.20",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "storybook": "8.6.20",
+    "vite": "^6.4.0"
   }
 }

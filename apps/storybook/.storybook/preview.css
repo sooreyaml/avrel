@@ -1,0 +1,54 @@
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--avrel-bg);
+  color: var(--avrel-fg);
+}
+
+.storybook-canvas {
+  min-height: 100dvh;
+  padding: var(--avrel-space-4);
+}
+
+.storybook-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--avrel-space-3);
+  min-width: 0;
+}
+
+.storybook-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--avrel-space-2);
+}
+
+.storybook-status {
+  margin: 0;
+  color: var(--avrel-fg-muted);
+  font-size: var(--avrel-text-sm);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .storybook-canvas {
+    padding: var(--avrel-space-2);
+  }
+}
+
+.storybook-theme-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--avrel-space-3);
+}
+
+.storybook-theme-sample {
+  min-width: 0;
+  padding: var(--avrel-space-4);
+  background: var(--avrel-bg);
+  color: var(--avrel-fg);
+  border: var(--avrel-border-width) solid var(--avrel-border);
+  border-radius: var(--avrel-radius-md);
+}

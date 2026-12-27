@@ -2,7 +2,7 @@
 // AVR-041: switch the workspace test dependencies to a React major version.
 // Intended for CI; restore package.json files and pnpm-lock.yaml afterwards when run locally.
 import { execFileSync } from "node:child_process";
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -46,11 +46,31 @@ if (!process.argv.includes("--verify-only")) {
     });
   }
 }
+function installedPackage(folder, name) {
+  const direct = path.join(root, folder, "node_modules", name, "package.json");
+  if (existsSync(direct) || name !== "@types/react-dom") return direct;
+  // pnpm links only direct dependencies. Find the transitive React DOM types
+  // used by the testing library or React DOM installed for this package.
+  for (const parent of ["@testing-library/react", "react-dom"]) {
+    const parentDir = path.join(root, folder, "node_modules", parent);
+    if (!existsSync(parentDir)) continue;
+    let dir = realpathSync(parentDir);
+    while (dir !== path.dirname(dir)) {
+      const candidate =
+        path.basename(dir) === "node_modules"
+          ? path.join(dir, name, "package.json")
+          : path.join(dir, "node_modules", name, "package.json");
+      if (existsSync(candidate)) return candidate;
+      if (dir === root) break;
+      dir = path.dirname(dir);
+    }
+  }
+  return direct;
+}
+
 for (const folder of folders) {
   for (const name of ["react", "react-dom", "@types/react", "@types/react-dom"]) {
-    const pkg = JSON.parse(
-      readFileSync(path.join(root, folder, "node_modules", name, "package.json"), "utf8"),
-    );
+    const pkg = JSON.parse(readFileSync(installedPackage(folder, name), "utf8"));
     if (!String(pkg.version).startsWith(major + ".")) {
       console.error(folder + ": expected " + name + " " + major + ", found " + pkg.version);
       process.exit(1);

@@ -1,7 +1,98 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "noEmit": true
+    "noEmit": true,
+    "allowJs": true,
+    "incremental": true,
+    "isolatedModules": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "types": ["node", "react", "react-dom"],
+    "paths": {
+      "@/*": ["./src/*"],
+      "@avrel/protocol": ["../../packages/protocol/src/index.ts"],
+      "@avrel/adapters": ["../../packages/adapters/src/index.ts"],
+      "@avrel/adapters/testing": ["../../packages/adapters/src/testing/index.ts"],
+      "@avrel/ui": ["../../packages/ui/src/index.ts"],
+      "@avrel/ui/approval-card": ["../../packages/ui/src/components/approval-card/index.tsx"],
+      "@avrel/ui/theme-provider": ["../../packages/ui/src/components/theme-provider/index.tsx"],
+      "@avrel/ui/streaming-message": [
+        "../../packages/ui/src/components/streaming-message/index.tsx"
+      ],
+      "@avrel/ui/message-thread": ["../../packages/ui/src/components/message-thread/index.tsx"],
+      "@avrel/ui/composer": ["../../packages/ui/src/components/composer/index.tsx"],
+      "@avrel/ui/thread-sidebar": ["../../packages/ui/src/components/thread-sidebar/index.tsx"],
+      "@avrel/ui/streaming-message/connected": [
+        "../../packages/ui/src/components/streaming-message/connected.tsx"
+      ],
+      "@avrel/ui/message-thread/connected": [
+        "../../packages/ui/src/components/message-thread/connected.tsx"
+      ],
+      "@avrel/ui/composer/connected": ["../../packages/ui/src/components/composer/connected.tsx"],
+      "@avrel/ui/thread-sidebar/connected": [
+        "../../packages/ui/src/components/thread-sidebar/connected.tsx"
+      ],
+      "@avrel/ui/primitives": ["../../packages/ui/src/primitives/index.ts"],
+      "@avrel/ui/lib/cn": ["../../packages/ui/src/lib/cn.ts"],
+      "@avrel/ui/tailwind-preset": ["../../packages/ui/src/tailwind-preset.ts"],
+      "@avrel/ui/reasoning-block": ["../../packages/ui/src/components/reasoning-block/index.tsx"],
+      "@avrel/ui/reasoning-block/connected": [
+        "../../packages/ui/src/components/reasoning-block/connected.tsx"
+      ],
+      "@avrel/ui/tool-call-card": ["../../packages/ui/src/components/tool-call-card/index.tsx"],
+      "@avrel/ui/tool-call-card/connected": [
+        "../../packages/ui/src/components/tool-call-card/connected.tsx"
+      ],
+      "@avrel/ui/plan-tracker": ["../../packages/ui/src/components/plan-tracker/index.tsx"],
+      "@avrel/ui/plan-tracker/connected": [
+        "../../packages/ui/src/components/plan-tracker/connected.tsx"
+      ],
+      "@avrel/ui/subagent-activity": [
+        "../../packages/ui/src/components/subagent-activity/index.tsx"
+      ],
+      "@avrel/ui/subagent-activity/connected": [
+        "../../packages/ui/src/components/subagent-activity/connected.tsx"
+      ],
+      "@avrel/ui/approval-card/connected": [
+        "../../packages/ui/src/components/approval-card/connected.tsx"
+      ],
+      "@avrel/ui/question-card": ["../../packages/ui/src/components/question-card/index.tsx"],
+      "@avrel/ui/question-card/connected": [
+        "../../packages/ui/src/components/question-card/connected.tsx"
+      ],
+      "@avrel/ui/draft-review-card": [
+        "../../packages/ui/src/components/draft-review-card/index.tsx"
+      ],
+      "@avrel/ui/draft-review-card/connected": [
+        "../../packages/ui/src/components/draft-review-card/connected.tsx"
+      ],
+      "@avrel/ui/inline-form-card": ["../../packages/ui/src/components/inline-form-card/index.tsx"],
+      "@avrel/ui/inline-form-card/connected": [
+        "../../packages/ui/src/components/inline-form-card/connected.tsx"
+      ],
+      "@avrel/ui/artifact-pane": ["../../packages/ui/src/components/artifact-pane/index.tsx"],
+      "@avrel/ui/artifact-pane/connected": [
+        "../../packages/ui/src/components/artifact-pane/connected.tsx"
+      ],
+      "@avrel/ui/citation-drawer": ["../../packages/ui/src/components/citation-drawer/index.tsx"],
+      "@avrel/ui/citation-drawer/connected": [
+        "../../packages/ui/src/components/citation-drawer/connected.tsx"
+      ],
+      "@avrel/ui/connector-status-bar": [
+        "../../packages/ui/src/components/connector-status-bar/index.tsx"
+      ],
+      "@avrel/ui/connector-status-bar/connected": [
+        "../../packages/ui/src/components/connector-status-bar/connected.tsx"
+      ],
+      "@avrel/ui/connected": ["../../packages/ui/src/connected.ts"],
+      "@avrel/ui/controlled": ["../../packages/ui/src/controlled.ts"]
+    },
+    "declaration": false,
+    "declarationMap": false
   },
-  "include": ["src", "stories", "tests"]
+  "include": ["next-env.d.ts", "src", "tests", "next.config.ts", ".next/types/**/*.ts"],
+  "exclude": ["node_modules"]
 }

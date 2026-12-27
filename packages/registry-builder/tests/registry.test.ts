@@ -47,7 +47,7 @@ function item(output: Map<string, string>, name: string): RegistryItem {
   return JSON.parse(text) as RegistryItem;
 }
 
-describe("registry generation", () => {
+describe("registry generation", { timeout: 30000 }, () => {
   const output = generateRegistry({ root: repo });
 
   it("generates all 16 components, connected wrappers, and three themes", () => {

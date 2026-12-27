@@ -3,7 +3,13 @@
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "outputs": ["dist/**", ".next/**", "!.next/cache/**", "storybook-static/**"]
+      "outputs": ["dist/**", ".next/**", "!.next/cache/**", "storybook-static/**"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/fixtures/**"],
+      "env": [
+        "AVREL_RELEASE_TAG",
+        "NEXT_PUBLIC_AVREL_BACKEND_URL",
+        "NEXT_PUBLIC_AVREL_STORYBOOK_URL"
+      ]
     },
     "dev": {
       "cache": false,

@@ -17,6 +17,7 @@ from avrel_protocol import (
     parse_action,
 )
 from fastapi import APIRouter, FastAPI, Request, WebSocket, WebSocketDisconnect
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import ValidationError
 
@@ -337,4 +338,18 @@ def create_app(adapter: RuntimeAdapter, *, keepalive_seconds: float = 15.0) -> F
     app = FastAPI(title=f"Avrel reference backend: {adapter.name}", lifespan=lifespan)
     app.state.avrel = runtime
     app.include_router(create_avrel_router(runtime))
+    configured = os.environ.get("AVREL_CORS_ORIGINS")
+    origins = (
+        [origin.strip().rstrip("/") for origin in configured.split(",") if origin.strip()]
+        if configured is not None
+        else ["http://localhost:3000", "http://127.0.0.1:3000"]
+    )
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=origins,
+        allow_credentials=False,
+        allow_methods=["GET", "POST", "OPTIONS"],
+        allow_headers=["Content-Type", "Last-Event-ID", "Idempotency-Key", "Authorization"],
+        expose_headers=["Content-Type", "X-Accel-Buffering"],
+    )
     return app

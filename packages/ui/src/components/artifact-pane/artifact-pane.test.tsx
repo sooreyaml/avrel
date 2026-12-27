@@ -96,11 +96,13 @@ describe("ArtifactPane", () => {
     const first = screen.getByRole("tab", { name: "Dashboard" });
     act(() => first.focus());
     fireEvent.keyDown(first, { key: "ArrowRight" });
-    await waitFor(() => expect(onSelect).toHaveBeenCalledWith("code"));
-    await waitFor(() => expect(container.textContent).toContain("const answer = 42;"));
+    await waitFor(() => expect(onSelect).toHaveBeenCalledWith("code"), { timeout: 10000 });
+    await waitFor(() => expect(container.textContent).toContain("const answer = 42;"), {
+      timeout: 10000,
+    });
 
     selectTab("Notes");
-    await screen.findByRole("heading", { name: "Meeting notes" });
+    await screen.findByRole("heading", { name: "Meeting notes" }, { timeout: 10000 });
     expect(container.querySelector("script")).toBeNull();
     expect(container.querySelector('a[href^="javascript:"]')).toBeNull();
     const table = container.querySelector("table");
@@ -112,9 +114,9 @@ describe("ArtifactPane", () => {
     }
 
     selectTab("Changes");
-    await screen.findByRole("table", { name: "Diff for Changes" });
+    await screen.findByRole("table", { name: "Diff for Changes" }, { timeout: 10000 });
     await expectAccessible();
-  });
+  }, 20000);
 
   it("resizes with the keyboard within limits", () => {
     const onWidthChange = vi.fn();

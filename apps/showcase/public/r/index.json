@@ -1461,7 +1461,8 @@
         "avrel-primitive-dialog",
         "avrel-primitive-disclosure",
         "avrel-primitive-popover",
-        "avrel-primitive-selection"
+        "avrel-primitive-selection",
+        "avrel-primitive-surface"
       ],
       "files": [
         {
@@ -1540,6 +1541,11 @@
           "target": "@components/avrel/_primitives/selection.tsx"
         },
         {
+          "path": "packages/ui/src/primitives/surface.tsx",
+          "type": "registry:component",
+          "target": "@components/avrel/_primitives/surface.tsx"
+        },
+        {
           "path": "packages/ui/src/primitives/tabs.tsx",
           "type": "registry:component",
           "target": "@components/avrel/_primitives/tabs.tsx"
@@ -1553,6 +1559,11 @@
           "path": "packages/ui/src/lib/hooks.ts",
           "type": "registry:lib",
           "target": "@lib/avrel/hooks.ts"
+        },
+        {
+          "path": "packages/ui/src/lib/interaction.ts",
+          "type": "registry:lib",
+          "target": "@lib/avrel/interaction.ts"
         },
         {
           "path": "packages/ui/src/lib/tokens.ts",
@@ -1576,7 +1587,8 @@
             "avrel-primitive-dialog",
             "avrel-primitive-disclosure",
             "avrel-primitive-popover",
-            "avrel-primitive-selection"
+            "avrel-primitive-selection",
+            "avrel-primitive-surface"
           ],
           "owners": {}
         }

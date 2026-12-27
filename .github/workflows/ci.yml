@@ -137,7 +137,7 @@ jobs:
       - run: make parity
 
   storybook:
-    name: Storybook build (placeholder)
+    name: Storybook build
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -152,15 +152,8 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      # Enabled in Phase 6 (AVR-042) once apps/storybook has a build-storybook script.
-      - name: Build Storybook if configured
-        run: |
-          scripts="$(pnpm --filter @avrel/storybook run)"
-          if [[ "$scripts" == *build-storybook* ]]; then
-            pnpm --filter @avrel/storybook build-storybook
-          else
-            echo "storybook: skipped (build-storybook not configured yet; arrives in AVR-042)"
-          fi
+      - name: Build Storybook
+        run: pnpm exec turbo run build --filter=@avrel/storybook
 
   registry-smoke:
     name: Registry consumer smoke test (React ${{ matrix.react }})
@@ -189,7 +182,7 @@ jobs:
         run: pnpm install --frozen-lockfile --strict-peer-dependencies
 
       - name: Build packages and registry
-        run: pnpm build
+        run: pnpm exec turbo run build --filter="./packages/*"
 
       - name: Check registry drift and validate shadcn schema
         run: pnpm registry:check

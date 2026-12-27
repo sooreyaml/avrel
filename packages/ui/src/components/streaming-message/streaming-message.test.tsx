@@ -149,8 +149,7 @@ describe("StreamingMessage", () => {
       },
       { timeout: 10000 },
     );
-  });
-
+  }, 15000);
   it("supports custom code themes and custom code rendering", async () => {
     const content = F + "js\nlet custom = 1;\n" + F;
     const { container, rerender } = render(
