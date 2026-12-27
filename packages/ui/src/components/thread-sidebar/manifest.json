@@ -1,0 +1,16 @@
+{
+  "name": "thread-sidebar",
+  "type": "registry:ui",
+  "dependencies": ["@radix-ui/react-dialog", "@radix-ui/react-popover", "clsx", "tailwind-merge"],
+  "registryDependencies": ["theme-provider"],
+  "cssVars": [
+    "--avrel-bg",
+    "--avrel-fg",
+    "--avrel-border",
+    "--avrel-accent",
+    "--avrel-ring",
+    "--avrel-surface",
+    "--avrel-accent-soft"
+  ],
+  "peerDependencies": ["@avrel/adapters"]
+}

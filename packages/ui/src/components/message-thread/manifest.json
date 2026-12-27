@@ -1,0 +1,8 @@
+{
+  "name": "message-thread",
+  "type": "registry:ui",
+  "dependencies": ["@tanstack/react-virtual", "clsx", "tailwind-merge"],
+  "registryDependencies": ["streaming-message", "theme-provider"],
+  "cssVars": ["--avrel-bg", "--avrel-fg", "--avrel-border", "--avrel-accent", "--avrel-ring"],
+  "peerDependencies": ["@avrel/adapters"]
+}

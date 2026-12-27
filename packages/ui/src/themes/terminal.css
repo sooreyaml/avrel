@@ -1,0 +1,146 @@
+/* Avrel Terminal preset: light and dark palettes. */
+[data-avrel-theme="terminal"],
+[data-avrel-preset="terminal"] {
+  color-scheme: light;
+  --avrel-bg: #f7faf7;
+  --avrel-surface: #edf3ed;
+  --avrel-surface-elevated: #ffffff;
+  --avrel-surface-subtle: #e6efe7;
+  --avrel-border: #c5d3c7;
+  --avrel-border-strong: #526b58;
+  --avrel-ring: #047857;
+  --avrel-fg: #0b1f13;
+  --avrel-fg-muted: #334d3b;
+  --avrel-fg-subtle: #3d5645;
+  --avrel-accent: #065f46;
+  --avrel-accent-fg: #ffffff;
+  --avrel-accent-soft: #d1fae5;
+  --avrel-status-running: #065f46;
+  --avrel-status-running-bg: #ecfdf5;
+  --avrel-status-running-border: #047857;
+  --avrel-status-success: #166534;
+  --avrel-status-success-bg: #f0fdf4;
+  --avrel-status-success-border: #15803d;
+  --avrel-status-warn: #92400e;
+  --avrel-status-warn-bg: #fffbeb;
+  --avrel-status-warn-border: #b45309;
+  --avrel-status-error: #b91c1c;
+  --avrel-status-error-bg: #fef2f2;
+  --avrel-status-error-border: #dc2626;
+  --avrel-syntax-keyword: #7e22ce;
+  --avrel-syntax-string: #166534;
+  --avrel-syntax-comment: #526077;
+  --avrel-syntax-number: #9a3412;
+  --avrel-syntax-function: #1d4ed8;
+  --avrel-syntax-type: #115e59;
+  --avrel-overlay: rgb(0 0 0 / 55%);
+  --avrel-shadow-sm: none;
+  --avrel-shadow-md: none;
+  --avrel-radius-sm: 0px;
+  --avrel-radius-md: 0px;
+  --avrel-radius-lg: 0px;
+  --avrel-radius-full: 0px;
+  --avrel-font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --avrel-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --avrel-font-body: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --avrel-font-meta: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --avrel-message-gap: 1rem;
+}
+
+[data-avrel-theme="terminal"][data-avrel-mode="dark"],
+[data-avrel-preset="terminal"][data-avrel-mode="dark"] {
+  color-scheme: dark;
+  --avrel-bg: #080d0a;
+  --avrel-surface: #0e1711;
+  --avrel-surface-elevated: #142118;
+  --avrel-surface-subtle: #101b14;
+  --avrel-border: #294333;
+  --avrel-border-strong: #7fa88b;
+  --avrel-ring: #6ee7b7;
+  --avrel-fg: #ecfdf3;
+  --avrel-fg-muted: #b7d4c0;
+  --avrel-fg-subtle: #9fc1aa;
+  --avrel-accent: #34d399;
+  --avrel-accent-fg: #032016;
+  --avrel-accent-soft: #123d2b;
+  --avrel-status-running: #6ee7b7;
+  --avrel-status-running-bg: #102d1d;
+  --avrel-status-running-border: #34d399;
+  --avrel-status-success: #86efac;
+  --avrel-status-success-bg: #102d1d;
+  --avrel-status-success-border: #4ade80;
+  --avrel-status-warn: #fcd34d;
+  --avrel-status-warn-bg: #382a10;
+  --avrel-status-warn-border: #fbbf24;
+  --avrel-status-error: #fca5a5;
+  --avrel-status-error-bg: #3d1818;
+  --avrel-status-error-border: #f87171;
+  --avrel-syntax-keyword: #e9b8ff;
+  --avrel-syntax-string: #86efac;
+  --avrel-syntax-comment: #b0b8c4;
+  --avrel-syntax-number: #fdba74;
+  --avrel-syntax-function: #93c5fd;
+  --avrel-syntax-type: #5eead4;
+  --avrel-overlay: rgb(0 0 0 / 55%);
+  --avrel-shadow-sm: none;
+  --avrel-shadow-md: none;
+  --avrel-radius-sm: 0px;
+  --avrel-radius-md: 0px;
+  --avrel-radius-lg: 0px;
+  --avrel-radius-full: 0px;
+  --avrel-font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --avrel-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --avrel-font-body: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --avrel-font-meta: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --avrel-message-gap: 1rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-avrel-theme="terminal"][data-avrel-mode="system"],
+  [data-avrel-preset="terminal"][data-avrel-mode="system"] {
+    color-scheme: dark;
+    --avrel-bg: #080d0a;
+    --avrel-surface: #0e1711;
+    --avrel-surface-elevated: #142118;
+    --avrel-surface-subtle: #101b14;
+    --avrel-border: #294333;
+    --avrel-border-strong: #7fa88b;
+    --avrel-ring: #6ee7b7;
+    --avrel-fg: #ecfdf3;
+    --avrel-fg-muted: #b7d4c0;
+    --avrel-fg-subtle: #9fc1aa;
+    --avrel-accent: #34d399;
+    --avrel-accent-fg: #032016;
+    --avrel-accent-soft: #123d2b;
+    --avrel-status-running: #6ee7b7;
+    --avrel-status-running-bg: #102d1d;
+    --avrel-status-running-border: #34d399;
+    --avrel-status-success: #86efac;
+    --avrel-status-success-bg: #102d1d;
+    --avrel-status-success-border: #4ade80;
+    --avrel-status-warn: #fcd34d;
+    --avrel-status-warn-bg: #382a10;
+    --avrel-status-warn-border: #fbbf24;
+    --avrel-status-error: #fca5a5;
+    --avrel-status-error-bg: #3d1818;
+    --avrel-status-error-border: #f87171;
+    --avrel-syntax-keyword: #e9b8ff;
+    --avrel-syntax-string: #86efac;
+    --avrel-syntax-comment: #b0b8c4;
+    --avrel-syntax-number: #fdba74;
+    --avrel-syntax-function: #93c5fd;
+    --avrel-syntax-type: #5eead4;
+    --avrel-overlay: rgb(0 0 0 / 55%);
+    --avrel-shadow-sm: none;
+    --avrel-shadow-md: none;
+    --avrel-radius-sm: 0px;
+    --avrel-radius-md: 0px;
+    --avrel-radius-lg: 0px;
+    --avrel-radius-full: 0px;
+    --avrel-font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --avrel-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --avrel-font-body: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --avrel-font-meta: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --avrel-message-gap: 1rem;
+  }
+}

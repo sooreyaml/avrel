@@ -1,0 +1,7 @@
+{
+  "name": "theme-provider",
+  "type": "registry:ui",
+  "dependencies": [],
+  "registryDependencies": [],
+  "cssVars": ["--avrel-bg", "--avrel-fg", "--avrel-border", "--avrel-accent", "--avrel-ring"]
+}

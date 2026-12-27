@@ -71,6 +71,25 @@ jobs:
 
       - run: uv run mypy --strict
 
+      # Parity tests in packages/protocol-py require the generated TS schema.
+      - uses: pnpm/action-setup@v4
+        if: matrix.project == 'packages/protocol-py'
+
+      - uses: actions/setup-node@v4
+        if: matrix.project == 'packages/protocol-py'
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+        if: matrix.project == 'packages/protocol-py'
+        working-directory: .
+
+      - name: Build @avrel/protocol schema
+        if: matrix.project == 'packages/protocol-py'
+        working-directory: .
+        run: make build-protocol
+
       - run: uv run pytest
 
   dependency-guard:

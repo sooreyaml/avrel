@@ -1,0 +1,26 @@
+{
+  "name": "streaming-message",
+  "type": "registry:ui",
+  "dependencies": [
+    "unified",
+    "remark-parse",
+    "remark-gfm",
+    "remark-rehype",
+    "rehype-raw",
+    "rehype-sanitize",
+    "shiki",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": ["theme-provider"],
+  "cssVars": [
+    "--avrel-bg",
+    "--avrel-fg",
+    "--avrel-border",
+    "--avrel-accent",
+    "--avrel-ring",
+    "--avrel-surface",
+    "--avrel-font-mono"
+  ],
+  "peerDependencies": ["@avrel/adapters"]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "composer",
+  "type": "registry:ui",
+  "dependencies": ["clsx", "tailwind-merge"],
+  "registryDependencies": ["theme-provider"],
+  "cssVars": [
+    "--avrel-bg",
+    "--avrel-fg",
+    "--avrel-border",
+    "--avrel-accent",
+    "--avrel-ring",
+    "--avrel-surface-elevated"
+  ],
+  "peerDependencies": ["@avrel/adapters"]
+}
