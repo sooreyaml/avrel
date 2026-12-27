@@ -10,7 +10,8 @@
     "name": "@avrel/adapters",
     "path": "packages/adapters/dist/index.js",
     "limit": "12 KB",
-    "gzip": true
+    "gzip": true,
+    "ignore": ["@avrel/protocol", "zod", "zod/mini", "react", "react/jsx-runtime"]
   },
   {
     "name": "@avrel/ui/approval-card",

@@ -19,6 +19,14 @@ export default defineConfig({
       {
         extends: true,
         test: {
+          name: "adapters",
+          environment: "jsdom",
+          include: ["packages/adapters/{src,tests}/**/*.test.tsx"],
+        },
+      },
+      {
+        extends: true,
+        test: {
           name: "ui",
           environment: "jsdom",
           include: ["packages/ui/{src,tests}/**/*.test.{ts,tsx}"],

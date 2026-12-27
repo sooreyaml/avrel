@@ -17,7 +17,7 @@ import { AVREL_EVENT_TYPES, AvrelEventSchema } from "../dist/events.js";
 const here = dirname(fileURLToPath(import.meta.url));
 const outFile = resolve(here, "../dist/schema.json");
 
-const options = { target: "draft-2020-12" } as const;
+const options = { target: "draft-2020-12" };
 const events = z.toJSONSchema(AvrelEventSchema, options);
 const actions = z.toJSONSchema(AvrelActionSchema, options);
 
@@ -37,7 +37,7 @@ const schema = {
   },
 };
 
-function stripSchemaHeader(value: Record<string, unknown>): Record<string, unknown> {
+function stripSchemaHeader(value) {
   const { $schema: _schema, ...rest } = value;
   return rest;
 }

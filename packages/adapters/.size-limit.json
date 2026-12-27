@@ -3,6 +3,7 @@
     "name": "@avrel/adapters",
     "path": "dist/index.js",
     "limit": "12 KB",
-    "gzip": true
+    "gzip": true,
+    "ignore": ["@avrel/protocol", "zod", "zod/mini", "react", "react/jsx-runtime"]
   }
 ]
