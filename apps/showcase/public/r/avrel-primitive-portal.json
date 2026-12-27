@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avrel-primitive-portal",
+  "type": "registry:lib",
+  "title": "Avrel Primitive Portal",
+  "description": "Shared Avrel Primitive Portal",
+  "dependencies": [],
+  "devDependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "packages/ui/src/primitives/portal.ts",
+      "content": "\"use client\";\n\nimport { useEffect, useSyncExternalStore, type RefObject } from \"react\";\n\n/** The single body-level container shared by every Avrel overlay. */\nexport function getAvrelPortalRoot(): HTMLElement | null {\n  if (typeof document === \"undefined\") return null;\n  const existing = document.querySelector<HTMLElement>(\"body > [data-avrel-portal-root]\");\n  if (existing) return existing;\n  const element = document.createElement(\"div\");\n  element.setAttribute(\"data-avrel-portal-root\", \"\");\n  document.body.appendChild(element);\n  return element;\n}\n\n/** Keep an open sheet within the visible viewport when the on-screen keyboard appears. */\nexport function useVisualViewport(ref: RefObject<HTMLElement | null>): void {\n  useEffect(() => {\n    const element = ref.current;\n    const viewport = window.visualViewport;\n    if (!element || !viewport) return;\n    const update = () => {\n      element.style.setProperty(\"--avrel-viewport-height\", `${viewport.height}px`);\n      element.style.setProperty(\"--avrel-viewport-top\", `${viewport.offsetTop}px`);\n    };\n    update();\n    viewport.addEventListener(\"resize\", update);\n    viewport.addEventListener(\"scroll\", update);\n    return () => {\n      viewport.removeEventListener(\"resize\", update);\n      viewport.removeEventListener(\"scroll\", update);\n    };\n  }, [ref]);\n}\n\nconst subscribe = () => () => {};\nconst serverSnapshot = () => null;\n\nexport function useAvrelPortalRoot(): HTMLElement | null {\n  return useSyncExternalStore(subscribe, getAvrelPortalRoot, serverSnapshot);\n}\n",
+      "type": "registry:component",
+      "target": "@components/avrel/_primitives/portal.ts"
+    }
+  ],
+  "categories": [
+    "Shared"
+  ],
+  "meta": {
+    "avrel": {
+      "kind": "shared",
+      "registryDependencies": [],
+      "owners": {
+        "@components/avrel/_primitives/portal.ts": "avrel-primitive-portal"
+      }
+    }
+  },
+  "docs": "Import the project's global stylesheet from the application entry point to load Avrel styles."
+}

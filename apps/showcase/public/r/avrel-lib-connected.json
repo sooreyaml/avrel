@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avrel-lib-connected",
+  "type": "registry:lib",
+  "title": "Avrel Lib Connected",
+  "description": "Shared Avrel Lib Connected",
+  "dependencies": [
+    "@avrel/adapters"
+  ],
+  "devDependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "packages/ui/src/lib/connected.ts",
+      "content": "\"use client\";\n\nimport {\n  isConflictError,\n  useAvrelContext,\n  useAvrelSelector,\n  type AvrelStoreState,\n  type HitlRequestState,\n  type HitlSubmission,\n  type HitlSubmitPayload,\n} from \"@avrel/adapters\";\nimport { useCallback, useRef } from \"react\";\n\n/** Latest run of the selected thread: explicit run, active run, then most recent root run. */\nexport function resolveRunId(\n  state: AvrelStoreState,\n  threadId: string,\n  runId?: string,\n): string | null {\n  if (runId !== undefined) return runId;\n  const thread = state.threads[threadId];\n  if (!thread) return null;\n  if (thread.activeRunId && state.runs[thread.activeRunId]) return thread.activeRunId;\n  for (let i = thread.runIds.length - 1; i >= 0; i--) {\n    const id = thread.runIds[i];\n    if (id !== undefined && state.runs[id]) return id;\n  }\n  return null;\n}\n\nexport interface ConnectedScope {\n  threadId?: string;\n  runId?: string;\n}\n\n/** Memoize a derived selection by comparing its underlying inputs. */\nexport function useDerivedSelector<T>(\n  deps: (state: AvrelStoreState, threadId: string) => readonly unknown[],\n  derive: (state: AvrelStoreState, threadId: string) => T,\n): T {\n  const { threadId } = useAvrelContext();\n  const cache = useRef<{ deps: readonly unknown[]; value: T } | null>(null);\n  const latest = useRef({ deps, derive });\n  // The selector is recreated every render; use the current functions for this render.\n  latest.current = { deps, derive };\n  const select = useCallback(\n    (state: AvrelStoreState): T => {\n      const current = latest.current;\n      const next = [threadId, ...current.deps(state, threadId)];\n      const previous = cache.current;\n      if (\n        previous &&\n        previous.deps.length === next.length &&\n        previous.deps.every((item, index) => Object.is(item, next[index]))\n      ) {\n        return previous.value;\n      }\n      const value = current.derive(state, threadId);\n      cache.current = { deps: next, value };\n      return value;\n    },\n    [threadId],\n  );\n  return useAvrelSelector(select);\n}\n\nexport function last<T>(items: readonly T[]): T | undefined {\n  return items[items.length - 1];\n}\n\nexport function useConnectedHitl(\n  requestId: string | undefined,\n  kinds: readonly HitlRequestState[\"kind\"][],\n  scope: ConnectedScope = {},\n  predicate?: (request: HitlRequestState) => boolean,\n) {\n  const { store, transport, onError } = useAvrelContext();\n  const { threadId: threadOverride, runId } = scope;\n  const kindKey = kinds.join(\",\");\n  const find = (state: AvrelStoreState, contextThread: string): HitlRequestState | undefined => {\n    const tid = threadOverride ?? contextThread;\n    const matches = (h: HitlRequestState) => kinds.includes(h.kind) && (!predicate || predicate(h));\n    if (requestId !== undefined) {\n      const h = state.hitlRequests[requestId];\n      return h && matches(h) ? h : undefined;\n    }\n    const candidates = Object.values(state.hitlRequests).filter(\n      (h) => h.threadId === tid && (runId === undefined || h.runId === runId) && matches(h),\n    );\n    // Prefer the oldest unanswered request so a queue is handled in arrival order.\n    const pending = candidates.find(\n      (h) => h.status === \"pending\" && h.submissionState !== \"resolved\",\n    );\n    return pending ?? last(candidates);\n  };\n  const request = useDerivedSelector(\n    (state, tid) => [find(state, tid), requestId, kindKey, threadOverride, runId],\n    (state, tid) => find(state, tid),\n  );\n\n  const id = request?.id;\n  const respond = useCallback(\n    async (payload: HitlSubmitPayload): Promise<void> => {\n      if (!id) throw new Error(\"This request is no longer available.\");\n      if (!store.setHitlSubmitting(id, payload as HitlSubmission)) {\n        throw new Error(\"This request has already been submitted or resolved.\");\n      }\n      if (!transport) return;\n      try {\n        const result = await transport.submitHitl(id, payload);\n        if (result.conflict) store.setHitlConflict(id);\n      } catch (error) {\n        if (isConflictError(error)) {\n          store.setHitlConflict(id);\n          return;\n        }\n        const message = error instanceof Error ? error.message : \"Unable to submit your response.\";\n        store.setHitlError(id, message);\n        onError?.({ message });\n        throw error instanceof Error ? error : new Error(message);\n      }\n    },\n    [id, store, transport, onError],\n  );\n\n  return { request, respond };\n}\n\nexport function hitlSubmissionState(\n  request: HitlRequestState,\n): \"idle\" | \"submitting\" | \"resolved\" | \"error\" {\n  if (request.status === \"resolved\") return \"resolved\";\n  return request.submissionState;\n}\n\nexport function hitlDecision(request: HitlRequestState) {\n  return request.decision ?? request.submission?.decision ?? null;\n}\n",
+      "type": "registry:lib",
+      "target": "@lib/avrel/connected.ts"
+    }
+  ],
+  "categories": [
+    "Shared"
+  ],
+  "meta": {
+    "avrel": {
+      "kind": "shared",
+      "registryDependencies": [],
+      "owners": {
+        "@lib/avrel/connected.ts": "avrel-lib-connected"
+      }
+    }
+  },
+  "docs": "Import the project's global stylesheet from the application entry point to load Avrel styles."
+}

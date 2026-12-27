@@ -1,0 +1,69 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avrel-primitive-disclosure",
+  "type": "registry:lib",
+  "title": "Avrel Primitive Disclosure",
+  "description": "Shared Avrel Primitive Disclosure",
+  "dependencies": [
+    "@radix-ui/react-collapsible@^1.2.7",
+    "@radix-ui/react-scroll-area@^1.4.6",
+    "@radix-ui/react-tabs@^1.2.7",
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.7.3"
+  ],
+  "devDependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "packages/ui/src/primitives/collapsible.tsx",
+      "content": "\"use client\";\n\nimport * as CollapsiblePrimitive from \"@radix-ui/react-collapsible\";\nimport { forwardRef, type ComponentPropsWithoutRef, type ElementRef } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nexport const Collapsible = forwardRef<\n  ElementRef<typeof CollapsiblePrimitive.Root>,\n  ComponentPropsWithoutRef<typeof CollapsiblePrimitive.Root>\n>(function Collapsible({ className, ...props }, ref) {\n  return (\n    <CollapsiblePrimitive.Root\n      {...props}\n      ref={ref}\n      data-avrel-component=\"collapsible\"\n      className={cn(\"avrel-collapsible\", className)}\n    />\n  );\n});\n\nexport const CollapsibleTrigger = forwardRef<\n  ElementRef<typeof CollapsiblePrimitive.Trigger>,\n  ComponentPropsWithoutRef<typeof CollapsiblePrimitive.Trigger>\n>(function CollapsibleTrigger({ className, ...props }, ref) {\n  return (\n    <CollapsiblePrimitive.Trigger\n      {...props}\n      ref={ref}\n      className={cn(\"avrel-collapsible__trigger\", className)}\n    />\n  );\n});\n\nexport const CollapsibleContent = forwardRef<\n  ElementRef<typeof CollapsiblePrimitive.Content>,\n  ComponentPropsWithoutRef<typeof CollapsiblePrimitive.Content>\n>(function CollapsibleContent({ className, ...props }, ref) {\n  return (\n    <CollapsiblePrimitive.Content\n      {...props}\n      ref={ref}\n      className={cn(\"avrel-collapsible__content\", className)}\n    />\n  );\n});\n",
+      "type": "registry:component",
+      "target": "@components/avrel/_primitives/collapsible.tsx"
+    },
+    {
+      "path": "packages/ui/src/primitives/disclosure.tsx",
+      "content": "\"use client\";\n\nexport * from \"@/components/avrel/_primitives/collapsible\";\nexport * from \"@/components/avrel/_primitives/tabs\";\nexport * from \"@/components/avrel/_primitives/scroll-area\";\n",
+      "type": "registry:component",
+      "target": "@components/avrel/_primitives/disclosure.tsx"
+    },
+    {
+      "path": "packages/ui/src/primitives/scroll-area.tsx",
+      "content": "\"use client\";\n\nimport * as ScrollAreaPrimitive from \"@radix-ui/react-scroll-area\";\nimport { forwardRef, type ComponentPropsWithoutRef, type ElementRef } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nexport const ScrollArea = forwardRef<\n  ElementRef<typeof ScrollAreaPrimitive.Root>,\n  ComponentPropsWithoutRef<typeof ScrollAreaPrimitive.Root>\n>(function ScrollArea({ className, children, ...props }, ref) {\n  return (\n    <ScrollAreaPrimitive.Root\n      {...props}\n      ref={ref}\n      data-avrel-component=\"scroll-area\"\n      className={cn(\"avrel-scroll-area\", className)}\n    >\n      <ScrollAreaPrimitive.Viewport className=\"avrel-scroll-area__viewport\" tabIndex={0}>\n        {children}\n      </ScrollAreaPrimitive.Viewport>\n      <ScrollAreaPrimitive.Scrollbar\n        orientation=\"vertical\"\n        className=\"avrel-scroll-area__scrollbar\"\n      >\n        <ScrollAreaPrimitive.Thumb className=\"avrel-scroll-area__thumb\" />\n      </ScrollAreaPrimitive.Scrollbar>\n      <ScrollAreaPrimitive.Scrollbar\n        orientation=\"horizontal\"\n        className=\"avrel-scroll-area__scrollbar\"\n      >\n        <ScrollAreaPrimitive.Thumb className=\"avrel-scroll-area__thumb\" />\n      </ScrollAreaPrimitive.Scrollbar>\n      <ScrollAreaPrimitive.Corner />\n    </ScrollAreaPrimitive.Root>\n  );\n});\n",
+      "type": "registry:component",
+      "target": "@components/avrel/_primitives/scroll-area.tsx"
+    },
+    {
+      "path": "packages/ui/src/primitives/tabs.tsx",
+      "content": "\"use client\";\n\nimport * as TabsPrimitive from \"@radix-ui/react-tabs\";\nimport { forwardRef, type ComponentPropsWithoutRef, type ElementRef } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nexport const Tabs = forwardRef<\n  ElementRef<typeof TabsPrimitive.Root>,\n  ComponentPropsWithoutRef<typeof TabsPrimitive.Root>\n>(function Tabs({ className, ...props }, ref) {\n  return (\n    <TabsPrimitive.Root\n      {...props}\n      ref={ref}\n      data-avrel-component=\"tabs\"\n      className={cn(\"avrel-tabs\", className)}\n    />\n  );\n});\n\nexport const TabsList = forwardRef<\n  ElementRef<typeof TabsPrimitive.List>,\n  ComponentPropsWithoutRef<typeof TabsPrimitive.List>\n>(function TabsList({ className, ...props }, ref) {\n  return <TabsPrimitive.List {...props} ref={ref} className={cn(\"avrel-tabs__list\", className)} />;\n});\n\nexport const TabsTrigger = forwardRef<\n  ElementRef<typeof TabsPrimitive.Trigger>,\n  ComponentPropsWithoutRef<typeof TabsPrimitive.Trigger>\n>(function TabsTrigger({ className, ...props }, ref) {\n  return (\n    <TabsPrimitive.Trigger {...props} ref={ref} className={cn(\"avrel-tabs__trigger\", className)} />\n  );\n});\n\nexport const TabsContent = forwardRef<\n  ElementRef<typeof TabsPrimitive.Content>,\n  ComponentPropsWithoutRef<typeof TabsPrimitive.Content>\n>(function TabsContent({ className, ...props }, ref) {\n  return (\n    <TabsPrimitive.Content {...props} ref={ref} className={cn(\"avrel-tabs__content\", className)} />\n  );\n});\n",
+      "type": "registry:component",
+      "target": "@components/avrel/_primitives/tabs.tsx"
+    },
+    {
+      "path": "packages/ui/src/lib/cn.ts",
+      "content": "import { clsx, type ClassValue } from \"clsx\";\nimport { extendTailwindMerge } from \"tailwind-merge\";\n\nconst twMerge = extendTailwindMerge({\n  extend: {\n    theme: {\n      color: [\n        \"avrel-bg\",\n        \"avrel-surface\",\n        \"avrel-surface-elevated\",\n        \"avrel-surface-subtle\",\n        \"avrel-border\",\n        \"avrel-border-strong\",\n        \"avrel-ring\",\n        \"avrel-fg\",\n        \"avrel-fg-muted\",\n        \"avrel-fg-subtle\",\n        \"avrel-accent\",\n        \"avrel-accent-fg\",\n        \"avrel-accent-soft\",\n      ],\n      radius: [\"avrel-sm\", \"avrel-md\", \"avrel-lg\"],\n      shadow: [\"avrel-sm\", \"avrel-md\"],\n    },\n  },\n});\n\nexport function cn(...inputs: ClassValue[]): string {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:lib",
+      "target": "@lib/utils.ts"
+    }
+  ],
+  "categories": [
+    "Shared"
+  ],
+  "meta": {
+    "avrel": {
+      "kind": "shared",
+      "registryDependencies": [
+        "avrel-primitive-collapsible",
+        "avrel-primitive-scroll-area",
+        "avrel-primitive-tabs"
+      ],
+      "owners": {
+        "@components/avrel/_primitives/collapsible.tsx": "avrel-primitive-collapsible",
+        "@components/avrel/_primitives/disclosure.tsx": "avrel-primitive-disclosure",
+        "@components/avrel/_primitives/scroll-area.tsx": "avrel-primitive-scroll-area",
+        "@components/avrel/_primitives/tabs.tsx": "avrel-primitive-tabs",
+        "@lib/utils.ts": "avrel-utils"
+      }
+    }
+  },
+  "docs": "Import the project's global stylesheet from the application entry point to load Avrel styles."
+}

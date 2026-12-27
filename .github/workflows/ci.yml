@@ -42,6 +42,8 @@ jobs:
 
       - run: pnpm build
 
+      - run: pnpm registry:check
+
       - run: pnpm size
 
   python:
@@ -161,9 +163,13 @@ jobs:
           fi
 
   registry-smoke:
-    name: Registry consumer smoke test (placeholder)
+    name: Registry consumer smoke test (React ${{ matrix.react }})
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        react: [18, 19]
     steps:
       - uses: actions/checkout@v4
 
@@ -176,15 +182,26 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      # Enabled in Phase 5 (AVR-041) once scripts/smoke-test-consumers.mjs exists.
-      - name: Registry smoke test if present
-        run: |
-          if [ -f scripts/smoke-test-consumers.mjs ]; then
-            pnpm registry:build
-            node scripts/smoke-test-consumers.mjs
-          else
-            echo "registry smoke: skipped (scripts/smoke-test-consumers.mjs not present yet; arrives in AVR-041)"
-          fi
+      - name: Select React version
+        run: node scripts/set-react-version.mjs ${{ matrix.react }}
+
+      - name: Check for React peer dependency issues
+        run: pnpm install --frozen-lockfile --strict-peer-dependencies
+
+      - name: Build packages and registry
+        run: pnpm build
+
+      - name: Check registry drift and validate shadcn schema
+        run: pnpm registry:check
+
+      - name: Typecheck adapters and UI
+        run: pnpm --filter @avrel/adapters --filter @avrel/ui typecheck
+
+      - name: Test adapters and UI
+        run: pnpm --filter @avrel/adapters --filter @avrel/ui test
+
+      - name: Consumer smoke tests (Next.js and Vite)
+        run: node scripts/smoke-test-consumers.mjs --react ${{ matrix.react }} --skip-build
 
   a11y:
     name: Playwright axe checks (placeholder)

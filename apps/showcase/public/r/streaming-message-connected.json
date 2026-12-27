@@ -1,0 +1,1175 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "streaming-message-connected",
+  "type": "registry:ui",
+  "title": "Streaming Message Connected",
+  "description": "Connected Streaming Message bound to @avrel/adapters",
+  "dependencies": [
+    "@avrel/adapters",
+    "clsx@^2.1.1",
+    "rehype-raw@^7.0.0",
+    "rehype-sanitize@^6.0.0",
+    "remark-gfm@^4.0.1",
+    "remark-parse@^11.0.0",
+    "remark-rehype@^11.1.2",
+    "shiki@^4.8.2",
+    "tailwind-merge@^3.7.3",
+    "unified@^11.0.5"
+  ],
+  "devDependencies": [
+    "@types/hast@^3.0.5"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "packages/ui/src/tokens/base.css",
+      "content": "/* Shared Avrel tokens. Palette values live exclusively in src/themes/. */\n:root,\n[data-avrel-theme],\n[data-avrel-preset] {\n  --avrel-duration-fast: 120ms;\n  --avrel-duration-normal: 200ms;\n  --avrel-duration-caret: 1s;\n  --avrel-easing: cubic-bezier(0.2, 0, 0, 1);\n\n  --avrel-space-1: 0.25rem;\n  --avrel-space-2: 0.5rem;\n  --avrel-space-3: 0.75rem;\n  --avrel-space-4: 1rem;\n  --avrel-space-5: 1.25rem;\n  --avrel-space-6: 1.5rem;\n  --avrel-space-8: 2rem;\n\n  --avrel-text-xs: 0.75rem;\n  --avrel-text-sm: 0.875rem;\n  --avrel-text-md: 1rem;\n  --avrel-text-lg: 1.125rem;\n  --avrel-text-xl: 1.375rem;\n  --avrel-line-height: 1.6;\n  --avrel-line-height-tight: 1.3;\n  --avrel-font-regular: 400;\n  --avrel-font-medium: 500;\n  --avrel-font-semibold: 650;\n\n  --avrel-border-width: 1px;\n  --avrel-focus-width: 2px;\n  --avrel-control-size: 2.5rem;\n  --avrel-content-width: 48rem;\n  --avrel-sidebar-width: 18rem;\n  --avrel-sidebar-rail-width: 3.75rem;\n  --avrel-composer-max-height: 12rem;\n  --avrel-thread-height: 32rem;\n  --avrel-disabled-opacity: 0.5;\n\n  --avrel-safe-top: env(safe-area-inset-top, 0px);\n  --avrel-safe-right: env(safe-area-inset-right, 0px);\n  --avrel-safe-bottom: env(safe-area-inset-bottom, 0px);\n  --avrel-safe-left: env(safe-area-inset-left, 0px);\n  --avrel-viewport-height: 100dvh;\n  --avrel-viewport-top: 0px;\n  --avrel-bottom-bar-height: 0px;\n\n  /* Single central stacking scale. */\n  --avrel-z-content: 0;\n  --avrel-z-sticky: 10;\n  --avrel-z-nav: 20;\n  --avrel-z-sheet-backdrop: 30;\n  --avrel-z-sheet: 40;\n  --avrel-z-popover: 50;\n  --avrel-z-gate-backdrop: 60;\n  --avrel-z-gate: 70;\n  --avrel-z-toast: 80;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  :root,\n  [data-avrel-theme],\n  [data-avrel-preset] {\n    --avrel-duration-fast: 0ms;\n    --avrel-duration-normal: 0ms;\n    --avrel-duration-caret: 0ms;\n  }\n}\n\n@theme inline {\n  --color-avrel-bg: var(--avrel-bg);\n  --color-avrel-surface: var(--avrel-surface);\n  --color-avrel-surface-elevated: var(--avrel-surface-elevated);\n  --color-avrel-surface-subtle: var(--avrel-surface-subtle);\n  --color-avrel-border: var(--avrel-border);\n  --color-avrel-border-strong: var(--avrel-border-strong);\n  --color-avrel-ring: var(--avrel-ring);\n  --color-avrel-fg: var(--avrel-fg);\n  --color-avrel-fg-muted: var(--avrel-fg-muted);\n  --color-avrel-fg-subtle: var(--avrel-fg-subtle);\n  --color-avrel-accent: var(--avrel-accent);\n  --color-avrel-accent-fg: var(--avrel-accent-fg);\n  --color-avrel-accent-soft: var(--avrel-accent-soft);\n  --color-avrel-status-running: var(--avrel-status-running);\n  --color-avrel-status-running-bg: var(--avrel-status-running-bg);\n  --color-avrel-status-running-border: var(--avrel-status-running-border);\n  --color-avrel-status-success: var(--avrel-status-success);\n  --color-avrel-status-success-bg: var(--avrel-status-success-bg);\n  --color-avrel-status-success-border: var(--avrel-status-success-border);\n  --color-avrel-status-error: var(--avrel-status-error);\n  --color-avrel-status-error-bg: var(--avrel-status-error-bg);\n  --color-avrel-status-error-border: var(--avrel-status-error-border);\n  --color-avrel-status-warn: var(--avrel-status-warn);\n  --color-avrel-status-warn-bg: var(--avrel-status-warn-bg);\n  --color-avrel-status-warn-border: var(--avrel-status-warn-border);\n  --radius-avrel-sm: var(--avrel-radius-sm);\n  --radius-avrel-md: var(--avrel-radius-md);\n  --radius-avrel-lg: var(--avrel-radius-lg);\n  --font-avrel-sans: var(--avrel-font-sans);\n  --font-avrel-mono: var(--avrel-font-mono);\n  --shadow-avrel-sm: var(--avrel-shadow-sm);\n  --shadow-avrel-md: var(--avrel-shadow-md);\n  --ease-avrel: var(--avrel-easing);\n}\n",
+      "type": "registry:component",
+      "target": "@components/avrel/_styles/tokens/base.css"
+    },
+    {
+      "path": "packages/ui/src/themes/minimal.css",
+      "content": "/* Avrel Minimal preset: light and dark palettes. */\n:root:not([data-avrel-theme], [data-avrel-preset]),\n[data-avrel-theme=\"minimal\"],\n[data-avrel-preset=\"minimal\"] {\n  color-scheme: light;\n  --avrel-bg: #ffffff;\n  --avrel-surface: #f8fafc;\n  --avrel-surface-elevated: #ffffff;\n  --avrel-surface-subtle: #f1f5f9;\n  --avrel-border: #e2e8f0;\n  --avrel-border-strong: #64748b;\n  --avrel-ring: #2563eb;\n  --avrel-fg: #0f172a;\n  --avrel-fg-muted: #475569;\n  --avrel-fg-subtle: #526077;\n  --avrel-accent: #0f172a;\n  --avrel-accent-fg: #ffffff;\n  --avrel-accent-soft: #e2e8f0;\n  --avrel-status-running: #1d4ed8;\n  --avrel-status-running-bg: #eff6ff;\n  --avrel-status-running-border: #2563eb;\n  --avrel-status-success: #166534;\n  --avrel-status-success-bg: #f0fdf4;\n  --avrel-status-success-border: #15803d;\n  --avrel-status-warn: #92400e;\n  --avrel-status-warn-bg: #fffbeb;\n  --avrel-status-warn-border: #b45309;\n  --avrel-status-error: #b91c1c;\n  --avrel-status-error-bg: #fef2f2;\n  --avrel-status-error-border: #dc2626;\n  --avrel-syntax-keyword: #7e22ce;\n  --avrel-syntax-string: #166534;\n  --avrel-syntax-comment: #526077;\n  --avrel-syntax-number: #9a3412;\n  --avrel-syntax-function: #1d4ed8;\n  --avrel-syntax-type: #115e59;\n  --avrel-overlay: rgb(0 0 0 / 55%);\n  --avrel-shadow-sm: 0 1px 2px rgb(0 0 0 / 8%);\n  --avrel-shadow-md: 0 8px 24px rgb(0 0 0 / 14%);\n  --avrel-radius-sm: 0.375rem;\n  --avrel-radius-md: 0.5rem;\n  --avrel-radius-lg: 0.75rem;\n  --avrel-radius-full: 999px;\n  --avrel-font-sans: \"Inter\", system-ui, -apple-system, \"Segoe UI\", sans-serif;\n  --avrel-font-mono: \"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\n  --avrel-font-body: \"Inter\", system-ui, -apple-system, \"Segoe UI\", sans-serif;\n  --avrel-font-meta: \"Inter\", system-ui, -apple-system, \"Segoe UI\", sans-serif;\n  --avrel-message-gap: 1.5rem;\n}\n\n[data-avrel-theme=\"minimal\"][data-avrel-mode=\"dark\"],\n[data-avrel-preset=\"minimal\"][data-avrel-mode=\"dark\"],\n:root:not([data-avrel-theme], [data-avrel-preset])[data-avrel-mode=\"dark\"] {\n  color-scheme: dark;\n  --avrel-bg: #0b0f19;\n  --avrel-surface: #111827;\n  --avrel-surface-elevated: #1a2233;\n  --avrel-surface-subtle: #151d2c;\n  --avrel-border: #2b3648;\n  --avrel-border-strong: #94a3b8;\n  --avrel-ring: #93c5fd;\n  --avrel-fg: #f8fafc;\n  --avrel-fg-muted: #cbd5e1;\n  --avrel-fg-subtle: #a8b4c5;\n  --avrel-accent: #f8fafc;\n  --avrel-accent-fg: #0f172a;\n  --avrel-accent-soft: #263247;\n  --avrel-status-running: #93c5fd;\n  --avrel-status-running-bg: #132440;\n  --avrel-status-running-border: #60a5fa;\n  --avrel-status-success: #86efac;\n  --avrel-status-success-bg: #102d1d;\n  --avrel-status-success-border: #4ade80;\n  --avrel-status-warn: #fcd34d;\n  --avrel-status-warn-bg: #382a10;\n  --avrel-status-warn-border: #fbbf24;\n  --avrel-status-error: #fca5a5;\n  --avrel-status-error-bg: #3d1818;\n  --avrel-status-error-border: #f87171;\n  --avrel-syntax-keyword: #e9b8ff;\n  --avrel-syntax-string: #86efac;\n  --avrel-syntax-comment: #b0b8c4;\n  --avrel-syntax-number: #fdba74;\n  --avrel-syntax-function: #93c5fd;\n  --avrel-syntax-type: #5eead4;\n  --avrel-overlay: rgb(0 0 0 / 55%);\n  --avrel-shadow-sm: 0 1px 2px rgb(0 0 0 / 40%);\n  --avrel-shadow-md: 0 8px 24px rgb(0 0 0 / 50%);\n  --avrel-radius-sm: 0.375rem;\n  --avrel-radius-md: 0.5rem;\n  --avrel-radius-lg: 0.75rem;\n  --avrel-radius-full: 999px;\n  --avrel-font-sans: \"Inter\", system-ui, -apple-system, \"Segoe UI\", sans-serif;\n  --avrel-font-mono: \"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\n  --avrel-font-body: \"Inter\", system-ui, -apple-system, \"Segoe UI\", sans-serif;\n  --avrel-font-meta: \"Inter\", system-ui, -apple-system, \"Segoe UI\", sans-serif;\n  --avrel-message-gap: 1.5rem;\n}\n\n@media (prefers-color-scheme: dark) {\n  [data-avrel-theme=\"minimal\"][data-avrel-mode=\"system\"],\n  [data-avrel-preset=\"minimal\"][data-avrel-mode=\"system\"],\n  :root:not([data-avrel-theme], [data-avrel-preset])[data-avrel-mode=\"system\"] {\n    color-scheme: dark;\n    --avrel-bg: #0b0f19;\n    --avrel-surface: #111827;\n    --avrel-surface-elevated: #1a2233;\n    --avrel-surface-subtle: #151d2c;\n    --avrel-border: #2b3648;\n    --avrel-border-strong: #94a3b8;\n    --avrel-ring: #93c5fd;\n    --avrel-fg: #f8fafc;\n    --avrel-fg-muted: #cbd5e1;\n    --avrel-fg-subtle: #a8b4c5;\n    --avrel-accent: #f8fafc;\n    --avrel-accent-fg: #0f172a;\n    --avrel-accent-soft: #263247;\n    --avrel-status-running: #93c5fd;\n    --avrel-status-running-bg: #132440;\n    --avrel-status-running-border: #60a5fa;\n    --avrel-status-success: #86efac;\n    --avrel-status-success-bg: #102d1d;\n    --avrel-status-success-border: #4ade80;\n    --avrel-status-warn: #fcd34d;\n    --avrel-status-warn-bg: #382a10;\n    --avrel-status-warn-border: #fbbf24;\n    --avrel-status-error: #fca5a5;\n    --avrel-status-error-bg: #3d1818;\n    --avrel-status-error-border: #f87171;\n    --avrel-syntax-keyword: #e9b8ff;\n    --avrel-syntax-string: #86efac;\n    --avrel-syntax-comment: #b0b8c4;\n    --avrel-syntax-number: #fdba74;\n    --avrel-syntax-function: #93c5fd;\n    --avrel-syntax-type: #5eead4;\n    --avrel-overlay: rgb(0 0 0 / 55%);\n    --avrel-shadow-sm: 0 1px 2px rgb(0 0 0 / 40%);\n    --avrel-shadow-md: 0 8px 24px rgb(0 0 0 / 50%);\n    --avrel-radius-sm: 0.375rem;\n    --avrel-radius-md: 0.5rem;\n    --avrel-radius-lg: 0.75rem;\n    --avrel-radius-full: 999px;\n    --avrel-font-sans: \"Inter\", system-ui, -apple-system, \"Segoe UI\", sans-serif;\n    --avrel-font-mono: \"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\n    --avrel-font-body: \"Inter\", system-ui, -apple-system, \"Segoe UI\", sans-serif;\n    --avrel-font-meta: \"Inter\", system-ui, -apple-system, \"Segoe UI\", sans-serif;\n    --avrel-message-gap: 1.5rem;\n  }\n}\n",
+      "type": "registry:component",
+      "target": "@components/avrel/_styles/themes/minimal.css"
+    },
+    {
+      "path": "packages/ui/src/primitives/primitives.css",
+      "content": "/* Shared Avrel primitives. */\n.avrel-theme,\n.avrel-dialog,\n.avrel-popover {\n  box-sizing: border-box;\n  min-width: 0;\n  color: var(--avrel-fg);\n  background-color: var(--avrel-bg);\n  font-family: var(--avrel-font-body);\n  font-size: var(--avrel-text-md);\n  line-height: var(--avrel-line-height);\n}\n\n.avrel-theme *,\n.avrel-theme *::before,\n.avrel-theme *::after,\n.avrel-dialog *,\n.avrel-popover * {\n  box-sizing: border-box;\n}\n\n.avrel-visually-hidden {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  padding: 0;\n  margin: -1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n  border: 0;\n}\n\n.avrel-icon {\n  display: inline-block;\n  flex: none;\n  width: 1.125rem;\n  height: 1.125rem;\n  vertical-align: middle;\n}\n\n.avrel-button {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: var(--avrel-space-2);\n  min-width: 0;\n  min-height: var(--avrel-control-size);\n  padding: var(--avrel-space-2) var(--avrel-space-3);\n  border: var(--avrel-border-width) solid var(--avrel-border-strong);\n  border-radius: var(--avrel-radius-md);\n  background: var(--avrel-surface-elevated);\n  color: var(--avrel-fg);\n  font: inherit;\n  font-size: var(--avrel-text-sm);\n  font-weight: var(--avrel-font-medium);\n  line-height: var(--avrel-line-height-tight);\n  cursor: pointer;\n  transition:\n    background-color var(--avrel-duration-fast) var(--avrel-easing),\n    border-color var(--avrel-duration-fast) var(--avrel-easing);\n}\n\n.avrel-button:hover:not(:disabled) {\n  background: var(--avrel-surface-subtle);\n}\n\n.avrel-button[data-variant=\"primary\"] {\n  background: var(--avrel-accent);\n  border-color: var(--avrel-accent);\n  color: var(--avrel-accent-fg);\n}\n\n.avrel-button[data-variant=\"primary\"]:hover:not(:disabled) {\n  background: var(--avrel-accent);\n  filter: brightness(0.94);\n}\n\n.avrel-button[data-variant=\"ghost\"] {\n  background: transparent;\n  border-color: transparent;\n}\n\n.avrel-button[data-variant=\"danger\"] {\n  background: var(--avrel-status-error-bg);\n  border-color: var(--avrel-status-error-border);\n  color: var(--avrel-status-error);\n}\n\n.avrel-button[data-size=\"icon\"] {\n  width: var(--avrel-control-size);\n  flex: none;\n  padding: 0;\n}\n\n.avrel-button[data-size=\"sm\"] {\n  min-height: 2rem;\n  padding: var(--avrel-space-1) var(--avrel-space-2);\n  font-size: var(--avrel-text-xs);\n}\n\n.avrel-button:disabled {\n  opacity: var(--avrel-disabled-opacity);\n  cursor: not-allowed;\n}\n\n:where(.avrel-theme, .avrel-dialog, .avrel-popover, [data-avrel-component])\n  :is(button, a, input, textarea, select, pre, [tabindex], [role=\"log\"]):focus-visible,\n:is(.avrel-button, .avrel-field):focus-visible {\n  outline: var(--avrel-focus-width) solid var(--avrel-ring);\n  outline-offset: var(--avrel-focus-width);\n}\n\n.avrel-field,\n[data-avrel-component] :is(input, textarea, select),\n[data-avrel-theme] :is(input, textarea, select) {\n  font-size: max(16px, 1em);\n}\n\n.avrel-field {\n  display: block;\n  width: 100%;\n  min-width: 0;\n  min-height: var(--avrel-control-size);\n  padding: var(--avrel-space-2) var(--avrel-space-3);\n  border: var(--avrel-border-width) solid var(--avrel-border-strong);\n  border-radius: var(--avrel-radius-md);\n  background: var(--avrel-surface-elevated);\n  color: var(--avrel-fg);\n  font-family: inherit;\n  line-height: var(--avrel-line-height);\n}\n\n.avrel-field::placeholder {\n  color: var(--avrel-fg-subtle);\n  opacity: 1;\n}\n\n.avrel-field:disabled {\n  opacity: var(--avrel-disabled-opacity);\n  cursor: not-allowed;\n}\n\n.avrel-skeleton {\n  height: 2.5rem;\n  margin-block: var(--avrel-space-2);\n  border-radius: var(--avrel-radius-md);\n  background: var(--avrel-surface-subtle);\n  animation: avrel-pulse 1.4s ease-in-out infinite alternate;\n}\n\n@keyframes avrel-pulse {\n  from {\n    opacity: 0.55;\n  }\n  to {\n    opacity: 1;\n  }\n}\n\n.avrel-collapsible {\n  min-width: 0;\n}\n\n.avrel-collapsible__trigger {\n  padding: var(--avrel-space-2) 0;\n  border: 0;\n  background: transparent;\n  color: var(--avrel-fg);\n  font: inherit;\n  cursor: pointer;\n  text-align: start;\n}\n\n.avrel-collapsible__content {\n  color: var(--avrel-fg-muted);\n}\n\n.avrel-dialog__overlay {\n  position: fixed;\n  inset: 0;\n  z-index: var(--avrel-z-gate-backdrop);\n  background: var(--avrel-overlay);\n}\n\n.avrel-dialog__overlay[data-variant=\"drawer\"] {\n  z-index: var(--avrel-z-sheet-backdrop);\n}\n\n.avrel-dialog {\n  position: fixed;\n  top: calc(var(--avrel-viewport-top) + var(--avrel-viewport-height) / 2);\n  left: 50%;\n  z-index: var(--avrel-z-gate);\n  transform: translate(-50%, -50%);\n  width: calc(100% - 2 * var(--avrel-space-4));\n  max-width: 32rem;\n  max-height: calc(\n    var(--avrel-viewport-height) - var(--avrel-safe-top) - var(--avrel-safe-bottom) - 2 *\n      var(--avrel-space-4)\n  );\n  overflow: auto;\n  padding: var(--avrel-space-5);\n  padding-inline-end: calc(var(--avrel-space-5) + var(--avrel-safe-right));\n  border: var(--avrel-border-width) solid var(--avrel-border);\n  border-radius: var(--avrel-radius-lg);\n  background: var(--avrel-surface-elevated);\n  box-shadow: var(--avrel-shadow-md);\n}\n\n.avrel-dialog[data-variant=\"drawer\"] {\n  top: var(--avrel-viewport-top);\n  left: 0;\n  z-index: var(--avrel-z-sheet);\n  transform: none;\n  width: min(var(--avrel-sidebar-width), calc(100% - var(--avrel-space-8)));\n  max-width: none;\n  height: var(--avrel-viewport-height);\n  max-height: var(--avrel-viewport-height);\n  padding: calc(var(--avrel-space-3) + var(--avrel-safe-top)) var(--avrel-space-3)\n    calc(var(--avrel-space-3) + var(--avrel-safe-bottom))\n    calc(var(--avrel-space-3) + var(--avrel-safe-left));\n  border-radius: 0;\n  background: var(--avrel-surface);\n  display: flex;\n  flex-direction: column;\n}\n\n.avrel-dialog__title {\n  margin: 0 0 var(--avrel-space-2);\n  padding-inline-end: var(--avrel-control-size);\n  font-size: var(--avrel-text-lg);\n}\n\n.avrel-dialog__description {\n  margin: 0 0 var(--avrel-space-4);\n  color: var(--avrel-fg-muted);\n  font-size: var(--avrel-text-sm);\n}\n\n.avrel-dialog__close {\n  position: absolute;\n  top: calc(var(--avrel-space-3) + var(--avrel-safe-top));\n  right: calc(var(--avrel-space-3) + var(--avrel-safe-right));\n}\n\n.avrel-popover {\n  z-index: var(--avrel-z-popover);\n  width: 16rem;\n  max-width: calc(100vw - 2 * var(--avrel-space-4));\n  padding: var(--avrel-space-3);\n  border: var(--avrel-border-width) solid var(--avrel-border-strong);\n  border-radius: var(--avrel-radius-md);\n  background: var(--avrel-surface-elevated);\n  box-shadow: var(--avrel-shadow-md);\n  font-size: var(--avrel-text-sm);\n}\n\n.avrel-tabs {\n  min-width: 0;\n}\n\n.avrel-tabs__list {\n  display: flex;\n  flex-wrap: wrap;\n  gap: var(--avrel-space-1);\n  border-bottom: var(--avrel-border-width) solid var(--avrel-border);\n}\n\n.avrel-tabs__trigger {\n  min-height: var(--avrel-control-size);\n  padding: var(--avrel-space-2) var(--avrel-space-3);\n  border: 0;\n  border-bottom: var(--avrel-focus-width) solid transparent;\n  background: transparent;\n  color: var(--avrel-fg-muted);\n  font: inherit;\n  font-size: var(--avrel-text-sm);\n  cursor: pointer;\n}\n\n.avrel-tabs__trigger[data-state=\"active\"] {\n  border-bottom-color: var(--avrel-accent);\n  color: var(--avrel-fg);\n}\n\n.avrel-tabs__content {\n  padding-block: var(--avrel-space-3);\n}\n\n.avrel-radio-group {\n  display: flex;\n  flex-direction: column;\n  gap: var(--avrel-space-2);\n}\n\n.avrel-checkbox,\n.avrel-radio {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  justify-content: center;\n  width: 1.25rem;\n  height: 1.25rem;\n  padding: 0;\n  border: var(--avrel-border-width) solid var(--avrel-border-strong);\n  background: var(--avrel-surface-elevated);\n  color: var(--avrel-accent-fg);\n  cursor: pointer;\n}\n\n.avrel-checkbox {\n  border-radius: var(--avrel-radius-sm);\n}\n\n.avrel-radio {\n  border-radius: var(--avrel-radius-full);\n}\n\n.avrel-checkbox[data-state=\"checked\"],\n.avrel-radio[data-state=\"checked\"] {\n  border-color: var(--avrel-accent);\n  background: var(--avrel-accent);\n}\n\n.avrel-checkbox:disabled,\n.avrel-radio:disabled {\n  opacity: var(--avrel-disabled-opacity);\n  cursor: not-allowed;\n}\n\n.avrel-checkbox__indicator {\n  display: flex;\n}\n\n.avrel-radio__indicator {\n  width: 0.5rem;\n  height: 0.5rem;\n  border-radius: var(--avrel-radius-full);\n  background: var(--avrel-accent-fg);\n}\n\n.avrel-scroll-area {\n  overflow: hidden;\n  border-radius: var(--avrel-radius-md);\n}\n\n.avrel-scroll-area__viewport {\n  width: 100%;\n  height: 100%;\n}\n\n.avrel-scroll-area__scrollbar {\n  display: flex;\n  padding: 2px;\n  touch-action: none;\n  user-select: none;\n}\n\n.avrel-scroll-area__scrollbar[data-orientation=\"vertical\"] {\n  width: 0.5rem;\n}\n\n.avrel-scroll-area__scrollbar[data-orientation=\"horizontal\"] {\n  flex-direction: column;\n  height: 0.5rem;\n}\n\n.avrel-scroll-area__thumb {\n  flex: 1;\n  border-radius: var(--avrel-radius-full);\n  background: var(--avrel-border-strong);\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .avrel-skeleton {\n    animation: none;\n  }\n}\n\n/* Generic surfaces and feedback shared by components. */\n.avrel-panel {\n  box-sizing: border-box;\n  display: flex;\n  flex-direction: column;\n  gap: var(--avrel-space-3);\n  width: 100%;\n  min-width: 0;\n  padding: var(--avrel-space-4);\n  border: var(--avrel-border-width) solid var(--avrel-border);\n  border-radius: var(--avrel-radius-lg);\n  background: var(--avrel-surface-elevated);\n  color: var(--avrel-fg);\n  font-family: var(--avrel-font-body);\n  font-size: var(--avrel-text-sm);\n  line-height: var(--avrel-line-height);\n  overflow-wrap: anywhere;\n}\n\n.avrel-panel *,\n.avrel-panel *::before,\n.avrel-panel *::after {\n  box-sizing: border-box;\n}\n\n.avrel-panel[data-state=\"error\"],\n.avrel-panel[data-state=\"failed\"] {\n  border-color: var(--avrel-status-error-border);\n}\n\n.avrel-panel-header {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: space-between;\n  gap: var(--avrel-space-2);\n  min-width: 0;\n}\n\n.avrel-panel-title {\n  margin: 0;\n  min-width: 0;\n  color: var(--avrel-fg);\n  font-size: var(--avrel-text-md);\n  font-weight: var(--avrel-font-semibold);\n  line-height: var(--avrel-line-height-tight);\n}\n\n.avrel-panel-body {\n  display: flex;\n  flex-direction: column;\n  gap: var(--avrel-space-3);\n  min-width: 0;\n}\n\n.avrel-panel-body[data-disclosure] {\n  padding-top: var(--avrel-space-3);\n}\n\n.avrel-panel-trigger {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: var(--avrel-space-2);\n  width: 100%;\n  min-width: 0;\n  min-height: 2rem;\n  padding: 0;\n  border-radius: var(--avrel-radius-sm);\n  color: var(--avrel-fg);\n  font-weight: var(--avrel-font-medium);\n  text-align: start;\n  overflow-wrap: anywhere;\n}\n\n.avrel-panel-trigger::before {\n  content: \"\";\n  flex: none;\n  width: 0.45rem;\n  height: 0.45rem;\n  margin-inline: 0.15rem;\n  border-right: var(--avrel-focus-width) solid var(--avrel-fg-muted);\n  border-bottom: var(--avrel-focus-width) solid var(--avrel-fg-muted);\n  transform: rotate(-45deg);\n  transition: transform var(--avrel-duration-fast) var(--avrel-easing);\n}\n\n.avrel-panel-trigger[data-state=\"open\"]::before {\n  transform: rotate(45deg);\n}\n\n.avrel-panel-text {\n  margin: 0;\n  color: var(--avrel-fg-muted);\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n}\n\n.avrel-panel-label {\n  margin: 0;\n  color: var(--avrel-fg-muted);\n  font-family: var(--avrel-font-meta);\n  font-size: var(--avrel-text-xs);\n  font-weight: var(--avrel-font-medium);\n}\n\n.avrel-panel-actions {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: var(--avrel-space-2);\n  min-width: 0;\n}\n\n.avrel-panel-actions[data-align=\"end\"] {\n  justify-content: flex-end;\n}\n\n.avrel-panel-code {\n  margin: 0;\n  min-width: 0;\n  max-width: 100%;\n  padding: var(--avrel-space-3);\n  overflow: auto;\n  border: var(--avrel-border-width) solid var(--avrel-border);\n  border-radius: var(--avrel-radius-md);\n  background: var(--avrel-surface);\n  color: var(--avrel-fg);\n  font-family: var(--avrel-font-mono);\n  font-size: var(--avrel-text-xs);\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n}\n\n.avrel-panel-summary {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);\n  gap: var(--avrel-space-2) var(--avrel-space-3);\n  margin: 0;\n}\n\n.avrel-panel-summary dt {\n  color: var(--avrel-fg-muted);\n}\n\n.avrel-panel-summary dd {\n  margin: 0;\n  min-width: 0;\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n}\n\n.avrel-status-badge {\n  display: inline-flex;\n  align-items: center;\n  gap: var(--avrel-space-1);\n  max-width: 100%;\n  padding: 0.1rem var(--avrel-space-2);\n  border: var(--avrel-border-width) solid var(--avrel-border);\n  border-radius: var(--avrel-radius-full);\n  background: var(--avrel-surface-subtle);\n  color: var(--avrel-fg-muted);\n  font-family: var(--avrel-font-meta);\n  font-size: var(--avrel-text-xs);\n  font-weight: var(--avrel-font-medium);\n  line-height: var(--avrel-line-height);\n}\n\n.avrel-status-badge__dot {\n  flex: none;\n  width: 0.4rem;\n  height: 0.4rem;\n  border-radius: var(--avrel-radius-full);\n  background: currentColor;\n}\n\n.avrel-status-badge[data-tone=\"running\"] {\n  color: var(--avrel-status-running);\n  background: var(--avrel-status-running-bg);\n  border-color: var(--avrel-status-running-border);\n}\n\n.avrel-status-badge[data-tone=\"success\"] {\n  color: var(--avrel-status-success);\n  background: var(--avrel-status-success-bg);\n  border-color: var(--avrel-status-success-border);\n}\n\n.avrel-status-badge[data-tone=\"warn\"] {\n  color: var(--avrel-status-warn);\n  background: var(--avrel-status-warn-bg);\n  border-color: var(--avrel-status-warn-border);\n}\n\n.avrel-status-badge[data-tone=\"error\"] {\n  color: var(--avrel-status-error);\n  background: var(--avrel-status-error-bg);\n  border-color: var(--avrel-status-error-border);\n}\n\n.avrel-status-badge__dot[data-pulse=\"true\"],\n.avrel-spinner {\n  animation: avrel-pulse var(--avrel-duration-caret) ease-in-out infinite alternate;\n}\n\n.avrel-spinner {\n  display: inline-block;\n  flex: none;\n  width: 0.75rem;\n  height: 0.75rem;\n  border: var(--avrel-focus-width) solid currentColor;\n  border-right-color: transparent;\n  border-radius: var(--avrel-radius-full);\n  animation: avrel-spin var(--avrel-duration-caret) linear infinite;\n}\n\n@keyframes avrel-spin {\n  to {\n    transform: rotate(360deg);\n  }\n}\n\n.avrel-error-banner {\n  padding: var(--avrel-space-2) var(--avrel-space-3);\n  border: var(--avrel-border-width) solid var(--avrel-status-error-border);\n  border-radius: var(--avrel-radius-md);\n  background: var(--avrel-status-error-bg);\n  color: var(--avrel-status-error);\n  overflow-wrap: anywhere;\n}\n\n.avrel-form-field {\n  display: flex;\n  flex-direction: column;\n  gap: var(--avrel-space-1);\n  min-width: 0;\n  margin: 0;\n  padding: 0;\n  border: 0;\n}\n\n.avrel-form-field__label {\n  padding: 0;\n  color: var(--avrel-fg);\n  font-size: var(--avrel-text-sm);\n  font-weight: var(--avrel-font-medium);\n}\n\n.avrel-form-field__error {\n  margin: 0;\n  color: var(--avrel-status-error);\n  font-size: var(--avrel-text-sm);\n}\n\n.avrel-field[aria-invalid=\"true\"] {\n  border-color: var(--avrel-status-error-border);\n}\n\n.avrel-panel textarea.avrel-field {\n  resize: vertical;\n}\n\n.avrel-button[aria-disabled=\"true\"] {\n  opacity: var(--avrel-disabled-opacity);\n  cursor: not-allowed;\n}\n\n.avrel-choice {\n  display: flex;\n  align-items: flex-start;\n  gap: var(--avrel-space-3);\n  min-width: 0;\n  padding: var(--avrel-space-2) var(--avrel-space-3);\n  border: var(--avrel-border-width) solid var(--avrel-border);\n  border-radius: var(--avrel-radius-md);\n  background: var(--avrel-surface);\n}\n\n.avrel-choice[data-selected=\"true\"] {\n  border-color: var(--avrel-accent);\n  background: var(--avrel-accent-soft);\n}\n\n.avrel-choice > :is(.avrel-checkbox, .avrel-radio) {\n  margin-top: 0.15rem;\n}\n\n.avrel-choice__label {\n  flex: 1;\n  min-width: 0;\n  cursor: pointer;\n}\n\n.avrel-choice__description {\n  display: block;\n  color: var(--avrel-fg-muted);\n  font-size: var(--avrel-text-xs);\n}\n\n.avrel-dialog.avrel-gate {\n  max-width: 40rem;\n  padding-top: calc(var(--avrel-space-5) + var(--avrel-control-size));\n  background: var(--avrel-surface-elevated);\n}\n\n.avrel-gate > .avrel-panel {\n  padding: 0;\n  border: 0;\n}\n\n@media (max-width: 767px) {\n  .avrel-panel {\n    padding: var(--avrel-space-3);\n  }\n\n  .avrel-dialog.avrel-gate {\n    padding: calc(var(--avrel-space-3) + var(--avrel-control-size)) var(--avrel-space-3)\n      var(--avrel-space-3);\n  }\n\n  .avrel-panel-summary {\n    grid-template-columns: minmax(0, 1fr);\n    gap: var(--avrel-space-1);\n  }\n\n  .avrel-panel-summary dd:not(:last-child) {\n    margin-bottom: var(--avrel-space-2);\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .avrel-panel-trigger::before {\n    transition: none;\n  }\n\n  .avrel-status-badge__dot[data-pulse=\"true\"],\n  .avrel-spinner {\n    animation: none;\n  }\n}\n\n.avrel-panel .avrel-button:not(.avrel-panel-trigger):not([role=\"tab\"]) {\n  flex-shrink: 0;\n  max-width: 100%;\n  overflow-wrap: normal;\n}\n",
+      "type": "registry:component",
+      "target": "@components/avrel/_primitives/primitives.css"
+    },
+    {
+      "path": "packages/ui/src/components/streaming-message/streaming-message.css",
+      "content": ".avrel-streaming-message {\n  min-width: 0;\n  max-width: 100%;\n  color: var(--avrel-fg);\n  font-family: var(--avrel-font-body);\n  line-height: var(--avrel-line-height);\n  overflow-wrap: anywhere;\n}\n\n.avrel-streaming-message > :first-child {\n  margin-top: 0;\n}\n\n.avrel-streaming-message :is(p, ul, ol, blockquote, .avrel-streaming-message__table) {\n  margin-block: 0 var(--avrel-space-3);\n}\n\n.avrel-streaming-message :is(ul, ol) {\n  padding-inline-start: var(--avrel-space-6);\n}\n\n.avrel-streaming-message :is(h1, h2, h3, h4, h5, h6) {\n  margin-block: var(--avrel-space-4) var(--avrel-space-2);\n  line-height: var(--avrel-line-height-tight);\n  font-weight: var(--avrel-font-semibold);\n}\n\n.avrel-streaming-message h1 {\n  font-size: var(--avrel-text-xl);\n}\n\n.avrel-streaming-message h2 {\n  font-size: var(--avrel-text-lg);\n}\n\n.avrel-streaming-message :is(h3, h4, h5, h6) {\n  font-size: var(--avrel-text-md);\n}\n\n.avrel-streaming-message a {\n  color: var(--avrel-accent);\n  text-decoration: underline;\n  text-underline-offset: 0.15em;\n}\n\n.avrel-streaming-message blockquote {\n  padding-inline-start: var(--avrel-space-4);\n  border-inline-start: 3px solid var(--avrel-border-strong);\n  color: var(--avrel-fg-muted);\n}\n\n.avrel-streaming-message hr {\n  border: 0;\n  border-top: var(--avrel-border-width) solid var(--avrel-border);\n  margin-block: var(--avrel-space-4);\n}\n\n.avrel-streaming-message img {\n  max-width: 100%;\n  height: auto;\n  border-radius: var(--avrel-radius-md);\n}\n\n.avrel-streaming-message__inline-code {\n  padding: 0.1em 0.3em;\n  border-radius: var(--avrel-radius-sm);\n  background: var(--avrel-surface-subtle);\n  font-family: var(--avrel-font-mono);\n  font-size: 0.9em;\n}\n\n.avrel-streaming-message__table {\n  max-width: 100%;\n  overflow-x: auto;\n}\n\n.avrel-streaming-message table {\n  width: 100%;\n  border-collapse: collapse;\n  font-size: var(--avrel-text-sm);\n}\n\n.avrel-streaming-message :is(th, td) {\n  padding: var(--avrel-space-2) var(--avrel-space-3);\n  border: var(--avrel-border-width) solid var(--avrel-border);\n  text-align: start;\n}\n\n.avrel-streaming-message th {\n  background: var(--avrel-surface-subtle);\n}\n\n.avrel-streaming-message [data-align=\"center\"] {\n  text-align: center;\n}\n\n.avrel-streaming-message [data-align=\"right\"] {\n  text-align: right;\n}\n\n.avrel-streaming-message__task {\n  margin-inline-end: var(--avrel-space-2);\n  accent-color: var(--avrel-accent);\n}\n\n.avrel-streaming-message__citation {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  min-width: 1.25rem;\n  min-height: 1.25rem;\n  margin-inline: 0.15em;\n  padding: 0 var(--avrel-space-1);\n  border: var(--avrel-border-width) solid var(--avrel-border-strong);\n  border-radius: var(--avrel-radius-sm);\n  background: var(--avrel-accent-soft);\n  color: var(--avrel-fg);\n  font-family: var(--avrel-font-meta);\n  font-size: var(--avrel-text-xs);\n  line-height: 1;\n  vertical-align: 0.15em;\n  cursor: pointer;\n}\n\n.avrel-streaming-message__caret {\n  display: inline-block;\n  width: 0.5em;\n  height: 1em;\n  vertical-align: text-bottom;\n  background: var(--avrel-accent);\n  animation: avrel-caret var(--avrel-duration-caret) steps(2, start) infinite;\n}\n\n@keyframes avrel-caret {\n  to {\n    visibility: hidden;\n  }\n}\n\n.avrel-streaming-message__error {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: space-between;\n  gap: var(--avrel-space-2);\n  margin-top: var(--avrel-space-2);\n  padding: var(--avrel-space-3);\n  border: var(--avrel-border-width) solid var(--avrel-status-error-border);\n  border-radius: var(--avrel-radius-md);\n  background: var(--avrel-status-error-bg);\n  color: var(--avrel-status-error);\n  font-size: var(--avrel-text-sm);\n}\n\n.avrel-streaming-message__code {\n  min-width: 0;\n  margin-block: var(--avrel-space-3);\n}\n\n.avrel-code-block {\n  min-width: 0;\n  max-width: 100%;\n  overflow: hidden;\n  border: var(--avrel-border-width) solid var(--avrel-border);\n  border-radius: var(--avrel-radius-md);\n  background: var(--avrel-surface);\n}\n\n.avrel-code-block__header {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: var(--avrel-space-2);\n  padding: var(--avrel-space-1) var(--avrel-space-2) var(--avrel-space-1) var(--avrel-space-3);\n  border-bottom: var(--avrel-border-width) solid var(--avrel-border);\n  color: var(--avrel-fg-muted);\n  font-family: var(--avrel-font-mono);\n  font-size: var(--avrel-text-xs);\n}\n\n.avrel-code-block__language {\n  min-width: 0;\n  overflow-wrap: anywhere;\n}\n\n.avrel-code-block__pre {\n  margin: 0;\n  padding: var(--avrel-space-3);\n  overflow: auto;\n  color: var(--avrel-fg);\n  font-family: var(--avrel-font-mono);\n  font-size: var(--avrel-text-sm);\n  line-height: var(--avrel-line-height);\n  tab-size: 2;\n  white-space: pre;\n  overflow-wrap: normal;\n}\n\n.avrel-code-block__token[data-syntax=\"keyword\"] {\n  color: var(--avrel-syntax-keyword);\n}\n.avrel-code-block__token[data-syntax=\"string\"] {\n  color: var(--avrel-syntax-string);\n}\n.avrel-code-block__token[data-syntax=\"comment\"] {\n  color: var(--avrel-syntax-comment);\n}\n.avrel-code-block__token[data-syntax=\"number\"] {\n  color: var(--avrel-syntax-number);\n}\n.avrel-code-block__token[data-syntax=\"function\"] {\n  color: var(--avrel-syntax-function);\n}\n.avrel-code-block__token[data-syntax=\"type\"] {\n  color: var(--avrel-syntax-type);\n}\n\n.avrel-code-block__token[data-custom=\"true\"] {\n  color: var(--avrel-code-light, var(--avrel-fg));\n}\n\n[data-avrel-mode=\"dark\"] .avrel-code-block__token[data-custom=\"true\"] {\n  color: var(--avrel-code-dark, var(--avrel-fg));\n}\n\n@media (prefers-color-scheme: dark) {\n  [data-avrel-mode=\"system\"] .avrel-code-block__token[data-custom=\"true\"] {\n    color: var(--avrel-code-dark, var(--avrel-fg));\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .avrel-streaming-message__caret {\n    animation: none;\n  }\n}\n",
+      "type": "registry:component",
+      "target": "@components/avrel/streaming-message/streaming-message.css"
+    },
+    {
+      "path": "packages/ui/src/primitives/controls.tsx",
+      "content": "\"use client\";\n\nimport {\n  forwardRef,\n  type ButtonHTMLAttributes,\n  type InputHTMLAttributes,\n  type SelectHTMLAttributes,\n  type TextareaHTMLAttributes,\n} from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nexport interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {\n  variant?: \"default\" | \"primary\" | \"ghost\" | \"danger\";\n  size?: \"default\" | \"icon\" | \"sm\";\n}\n\nexport const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(\n  { variant = \"default\", size = \"default\", className, type = \"button\", ...props },\n  ref,\n) {\n  return (\n    <button\n      {...props}\n      ref={ref}\n      type={type}\n      data-avrel-component=\"button\"\n      data-variant={variant}\n      data-size={size}\n      data-state={props.disabled ? \"disabled\" : \"enabled\"}\n      className={cn(\"avrel-button\", className)}\n    />\n  );\n});\n\nexport const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(\n  function Input({ className, ...props }, ref) {\n    return (\n      <input\n        {...props}\n        ref={ref}\n        data-avrel-component=\"input\"\n        className={cn(\"avrel-field\", className)}\n      />\n    );\n  },\n);\n\nexport const Textarea = forwardRef<\n  HTMLTextAreaElement,\n  TextareaHTMLAttributes<HTMLTextAreaElement>\n>(function Textarea({ className, ...props }, ref) {\n  return (\n    <textarea\n      {...props}\n      ref={ref}\n      data-avrel-component=\"textarea\"\n      className={cn(\"avrel-field\", className)}\n    />\n  );\n});\n\nexport const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSelectElement>>(\n  function Select({ className, ...props }, ref) {\n    return (\n      <select\n        {...props}\n        ref={ref}\n        data-avrel-component=\"select\"\n        className={cn(\"avrel-field\", className)}\n      />\n    );\n  },\n);\n",
+      "type": "registry:component",
+      "target": "@components/avrel/_primitives/controls.tsx"
+    },
+    {
+      "path": "packages/ui/src/primitives/icons.tsx",
+      "content": "import type { ReactElement } from \"react\";\n\nconst paths = {\n  attach: \"M21 11.5 12.5 20a6 6 0 0 1-8.5-8.5l9-9a4 4 0 0 1 5.7 5.7l-9 9a2 2 0 0 1-2.8-2.8l8.3-8.3\",\n  send: \"M12 19V5m-6 6 6-6 6 6\",\n  stop: \"M7 7h10v10H7z\",\n  close: \"M6 6l12 12M18 6 6 18\",\n  down: \"M12 5v14m-6-6 6 6 6-6\",\n  plus: \"M12 5v14M5 12h14\",\n  trash: \"M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3\",\n  sidebar: \"M4 4h16v16H4zM9 4v16\",\n  copy: \"M9 9h11v11H9zM15 9V4H4v11h5\",\n  check: \"m5 12 4 4L19 6\",\n  file: \"M6 3h8l4 4v14H6zM14 3v5h4\",\n  search: \"M21 21l-5-5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0\",\n  chat: \"M4 4h16v12H9l-5 4z\",\n} as const;\n\nexport type IconName = keyof typeof paths;\n\nexport function Icon({ name }: { name: IconName }): ReactElement {\n  return (\n    <svg\n      className=\"avrel-icon\"\n      viewBox=\"0 0 24 24\"\n      width=\"18\"\n      height=\"18\"\n      fill={name === \"stop\" ? \"currentColor\" : \"none\"}\n      stroke=\"currentColor\"\n      strokeWidth=\"1.8\"\n      strokeLinecap=\"round\"\n      strokeLinejoin=\"round\"\n      aria-hidden=\"true\"\n      focusable=\"false\"\n    >\n      <path d={paths[name]} />\n    </svg>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/avrel/_primitives/icons.tsx"
+    },
+    {
+      "path": "packages/ui/src/components/streaming-message/code-block.tsx",
+      "content": "\"use client\";\n\nimport { memo, useEffect, useRef, useState, type CSSProperties, type ReactElement } from \"react\";\n\nimport { Button } from \"@/components/avrel/_primitives/controls\";\nimport { Icon } from \"@/components/avrel/_primitives/icons\";\nimport type { CodeTheme, HighlightToken } from \"@/components/avrel/streaming-message/highlighter\";\n\nexport interface CodeBlockProps {\n  code: string;\n  language?: string;\n  /** True while the surrounding Markdown fence has not been closed. */\n  isOpen?: boolean;\n  codeTheme?: CodeTheme;\n}\n\nconst cache = new Map<string, HighlightToken[][]>();\nconst CACHE_LIMIT = 100;\n\nexport const CodeBlock = memo(function CodeBlock({\n  code,\n  language = \"\",\n  isOpen = false,\n  codeTheme,\n}: CodeBlockProps): ReactElement {\n  const light = codeTheme?.light;\n  const dark = codeTheme?.dark;\n  const key = JSON.stringify([language, light ?? null, dark ?? null, code]);\n  const [highlighted, setHighlighted] = useState<{\n    key: string;\n    lines: HighlightToken[][];\n  } | null>(null);\n  const [copyState, setCopyState] = useState<\"idle\" | \"copied\" | \"error\">(\"idle\");\n  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);\n  const mounted = useRef(true);\n\n  useEffect(() => {\n    mounted.current = true;\n    return () => {\n      mounted.current = false;\n      if (timer.current !== null) clearTimeout(timer.current);\n    };\n  }, []);\n\n  useEffect(() => {\n    if (isOpen || !language || /^(text|txt|plain|plaintext)$/i.test(language)) return;\n    let cancelled = false;\n    const cached = cache.get(key);\n    const load = cached\n      ? Promise.resolve(cached)\n      : import(\"@/components/avrel/streaming-message/highlighter\").then((module) =>\n          module.highlightCode(\n            code,\n            language,\n            light !== undefined && dark !== undefined ? { light, dark } : undefined,\n          ),\n        );\n    void load\n      .then((lines) => {\n        if (!lines) return;\n        if (!cache.has(key)) {\n          if (cache.size >= CACHE_LIMIT) {\n            const first = cache.keys().next().value;\n            if (first !== undefined) cache.delete(first);\n          }\n          cache.set(key, lines);\n        }\n        if (!cancelled) setHighlighted({ key, lines });\n      })\n      .catch(() => {\n        // Keep the plain-text fallback if the grammar or theme cannot be loaded.\n      });\n    return () => {\n      cancelled = true;\n    };\n  }, [code, language, isOpen, key, light, dark]);\n\n  const copy = async () => {\n    try {\n      if (!navigator.clipboard?.writeText) throw new Error(\"Clipboard unavailable\");\n      await navigator.clipboard.writeText(code);\n      if (!mounted.current) return;\n      setCopyState(\"copied\");\n    } catch {\n      if (!mounted.current) return;\n      setCopyState(\"error\");\n    }\n    if (timer.current !== null) clearTimeout(timer.current);\n    timer.current = setTimeout(() => setCopyState(\"idle\"), 2000);\n  };\n\n  const lines = !isOpen && highlighted?.key === key ? highlighted.lines : null;\n  const state =\n    copyState !== \"idle\" ? copyState : isOpen ? \"open\" : lines ? \"highlighted\" : \"plain\";\n\n  return (\n    <div className=\"avrel-code-block\" data-avrel-component=\"code-block\" data-state={state}>\n      <div className=\"avrel-code-block__header\">\n        <span className=\"avrel-code-block__language\">{language || \"text\"}</span>\n        <Button variant=\"ghost\" size=\"sm\" aria-label=\"Copy code\" onClick={() => void copy()}>\n          <Icon name={copyState === \"copied\" ? \"check\" : \"copy\"} />\n          <span>\n            {copyState === \"copied\" ? \"Copied\" : copyState === \"error\" ? \"Copy failed\" : \"Copy\"}\n          </span>\n        </Button>\n        <span className=\"avrel-visually-hidden\" role=\"status\">\n          {copyState === \"copied\"\n            ? \"Code copied\"\n            : copyState === \"error\"\n              ? \"Unable to copy code\"\n              : \"\"}\n        </span>\n      </div>\n      {/* The code region is horizontally scrollable and must be reachable by keyboard. */}\n      {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}\n      <pre className=\"avrel-code-block__pre\" tabIndex={0}>\n        <code className={language ? `language-${language}` : undefined}>\n          {lines\n            ? lines.map((line, lineIndex) => (\n                <span className=\"avrel-code-block__line\" key={lineIndex}>\n                  {line.map((token, index) => {\n                    const style =\n                      token.light || token.dark\n                        ? ({\n                            ...(token.light ? { \"--avrel-code-light\": token.light } : {}),\n                            ...(token.dark ? { \"--avrel-code-dark\": token.dark } : {}),\n                          } as CSSProperties)\n                        : undefined;\n                    return (\n                      <span\n                        key={index}\n                        className=\"avrel-code-block__token\"\n                        data-syntax={token.kind}\n                        data-custom={style ? \"true\" : undefined}\n                        style={style}\n                      >\n                        {token.content}\n                      </span>\n                    );\n                  })}\n                  {lineIndex < lines.length - 1 ? \"\\n\" : null}\n                </span>\n              ))\n            : code}\n        </code>\n      </pre>\n    </div>\n  );\n});\n",
+      "type": "registry:component",
+      "target": "@components/avrel/streaming-message/code-block.tsx"
+    },
+    {
+      "path": "packages/ui/src/components/streaming-message/connected.tsx",
+      "content": "\"use client\";\n\nimport { useAvrelCitations, useAvrelSelector, type AvrelStoreState } from \"@avrel/adapters\";\nimport { forwardRef, useCallback } from \"react\";\n\nimport { StreamingMessage, type StreamingMessageProps } from \"@/components/avrel/streaming-message\";\n\nexport interface ConnectedStreamingMessageProps extends Omit<\n  StreamingMessageProps,\n  \"content\" | \"isStreaming\" | \"citations\"\n> {\n  messageId: string;\n}\n\nexport const ConnectedStreamingMessage = forwardRef<HTMLElement, ConnectedStreamingMessageProps>(\n  function ConnectedStreamingMessage({ messageId, ...props }, ref) {\n    const select = useCallback((state: AvrelStoreState) => state.messages[messageId], [messageId]);\n    const message = useAvrelSelector(select);\n    const citations = useAvrelCitations(messageId);\n    const runId = message?.runId ?? null;\n    const selectError = useCallback(\n      (state: AvrelStoreState) => (runId ? (state.runs[runId]?.error?.message ?? null) : null),\n      [runId],\n    );\n    const error = useAvrelSelector(selectError);\n    if (!message) return null;\n    return (\n      <StreamingMessage\n        {...props}\n        ref={ref}\n        content={message.content}\n        isStreaming={message.status === \"streaming\"}\n        citations={citations}\n        error={props.error ?? error}\n      />\n    );\n  },\n);\n",
+      "type": "registry:component",
+      "target": "@components/avrel/streaming-message/connected.tsx"
+    },
+    {
+      "path": "packages/ui/src/components/streaming-message/highlighter.ts",
+      "content": "import { createHighlighterCore, type HighlighterCore, type ThemeInput } from \"shiki/core\";\nimport { createJavaScriptRegexEngine } from \"shiki/engine/javascript\";\nimport { bundledLanguages } from \"shiki/langs\";\nimport { bundledThemes } from \"shiki/themes\";\n\nexport interface HighlightToken {\n  content: string;\n  kind?: \"keyword\" | \"string\" | \"comment\" | \"number\" | \"function\" | \"type\";\n  light?: string;\n  dark?: string;\n}\n\nexport interface CodeTheme {\n  light: string;\n  dark: string;\n}\n\nlet highlighterPromise: Promise<HighlighterCore> | undefined;\nlet queue: Promise<unknown> = Promise.resolve();\n\nfunction getHighlighter(): Promise<HighlighterCore> {\n  if (!highlighterPromise) {\n    highlighterPromise = createHighlighterCore({\n      themes: [bundledThemes[\"github-light\"](), bundledThemes[\"github-dark\"]()],\n      langs: [],\n      engine: createJavaScriptRegexEngine({ forgiving: true }),\n    }).catch((error: unknown) => {\n      highlighterPromise = undefined;\n      throw error;\n    });\n  }\n  return highlighterPromise;\n}\n\nfunction classify(scopes: readonly string[]): HighlightToken[\"kind\"] {\n  for (let i = scopes.length - 1; i >= 0; i--) {\n    const scope = scopes[i]!;\n    if (scope.startsWith(\"comment\")) return \"comment\";\n    if (scope.startsWith(\"string\")) return \"string\";\n    if (scope.startsWith(\"constant.numeric\") || scope.startsWith(\"constant.language\"))\n      return \"number\";\n    if (scope.startsWith(\"entity.name.function\") || scope.startsWith(\"support.function\"))\n      return \"function\";\n    if (\n      scope.startsWith(\"entity.name.type\") ||\n      scope.startsWith(\"entity.name.class\") ||\n      scope.startsWith(\"support.type\") ||\n      scope.startsWith(\"support.class\")\n    )\n      return \"type\";\n    if (scope.startsWith(\"keyword\") || scope.startsWith(\"storage\")) return \"keyword\";\n  }\n  return undefined;\n}\n\nasync function ensureTheme(highlighter: HighlighterCore, name: string): Promise<void> {\n  if (highlighter.getLoadedThemes().includes(name)) return;\n  if (!Object.prototype.hasOwnProperty.call(bundledThemes, name)) {\n    throw new Error(`Unknown syntax theme: ${name}`);\n  }\n  const theme = await bundledThemes[name as keyof typeof bundledThemes]();\n  await highlighter.loadTheme(theme.default as ThemeInput);\n}\n\nexport async function highlightCode(\n  code: string,\n  language: string,\n  codeTheme?: CodeTheme,\n): Promise<HighlightToken[][] | null> {\n  const lang = language.toLowerCase();\n  if (!Object.prototype.hasOwnProperty.call(bundledLanguages, lang)) return null;\n\n  // Serialize loads so concurrent code blocks share one highlighter safely.\n  const task = queue.then(async () => {\n    const highlighter = await getHighlighter();\n    if (!highlighter.getLoadedLanguages().includes(lang)) {\n      const load = bundledLanguages[lang as keyof typeof bundledLanguages];\n      await highlighter.loadLanguage(await load());\n    }\n    const light = codeTheme?.light ?? \"github-light\";\n    const dark = codeTheme?.dark ?? \"github-dark\";\n    await ensureTheme(highlighter, light);\n    await ensureTheme(highlighter, dark);\n    const result = highlighter.codeToTokens(code, {\n      lang,\n      themes: { light, dark },\n      includeExplanation: true,\n    });\n    return result.tokens.map((line) =>\n      line.flatMap((token): HighlightToken[] => {\n        if (codeTheme) {\n          const style = token.htmlStyle as Record<string, string> | undefined;\n          return [\n            {\n              content: token.content,\n              ...(style?.color ? { light: style.color } : {}),\n              ...(style?.[\"--shiki-dark\"] ? { dark: style[\"--shiki-dark\"] } : {}),\n            },\n          ];\n        }\n        if (token.explanation && token.explanation.length > 0) {\n          return token.explanation.map((part) => {\n            const kind = classify(part.scopes.map((scope) => scope.scopeName));\n            return { content: part.content, ...(kind ? { kind } : {}) };\n          });\n        }\n        return [{ content: token.content }];\n      }),\n    );\n  });\n  queue = task.catch(() => undefined);\n  return task;\n}\n",
+      "type": "registry:component",
+      "target": "@components/avrel/streaming-message/highlighter.ts"
+    },
+    {
+      "path": "packages/ui/src/components/streaming-message/index.tsx",
+      "content": "\"use client\";\n\nimport type { Element, ElementContent, RootContent } from \"hast\";\nimport {\n  createElement,\n  forwardRef,\n  memo,\n  useEffect,\n  useMemo,\n  useRef,\n  useState,\n  type HTMLAttributes,\n  type ReactNode,\n} from \"react\";\n\nimport { cn } from \"@/lib/utils\";\nimport { Button } from \"@/components/avrel/_primitives/controls\";\nimport { CodeBlock, type CodeBlockProps } from \"@/components/avrel/streaming-message/code-block\";\nimport type { CodeTheme } from \"@/components/avrel/streaming-message/highlighter\";\nimport { MarkdownBlockParser, sanitizeUrl, type MarkdownBlock } from \"@/components/avrel/streaming-message/markdown-blocks\";\n\nexport interface AvrelCitation {\n  id: string;\n  index: number;\n  title?: string;\n  sourceUrl?: string;\n  snippet?: string;\n}\n\nexport interface StreamingMessageProps extends Omit<\n  HTMLAttributes<HTMLElement>,\n  \"content\" | \"children\"\n> {\n  content: string;\n  isStreaming?: boolean;\n  citations?: readonly AvrelCitation[];\n  onCitationClick?: (citationId: string) => void;\n  codeTheme?: CodeTheme;\n  renderCodeBlock?: (props: CodeBlockProps) => ReactNode;\n  /** Parse raw HTML, then sanitize it against the same strict allowlist. Default false. */\n  allowHtml?: boolean;\n  error?: string | null;\n  onRetry?: () => void;\n  role?: string;\n}\n\n/** Coalesce streaming updates into at most one render per animation frame. */\nexport function useFrameBatchedContent(content: string, isStreaming: boolean): string {\n  const [displayed, setDisplayed] = useState(content);\n  // Adjust during render so a completed stream never leaves stale content behind.\n  if ((!isStreaming || typeof requestAnimationFrame !== \"function\") && displayed !== content) {\n    setDisplayed(content);\n  }\n\n  const latest = useRef(content);\n  const frame = useRef<number | null>(null);\n\n  useEffect(() => {\n    latest.current = content;\n    if (!isStreaming) {\n      if (frame.current !== null) {\n        cancelAnimationFrame(frame.current);\n        frame.current = null;\n      }\n      return;\n    }\n    if (typeof requestAnimationFrame !== \"function\") {\n      return;\n    }\n    if (frame.current === null) {\n      frame.current = requestAnimationFrame(() => {\n        frame.current = null;\n        setDisplayed(latest.current);\n      });\n    }\n  }, [content, isStreaming]);\n\n  useEffect(\n    () => () => {\n      if (frame.current !== null) cancelAnimationFrame(frame.current);\n      frame.current = null;\n    },\n    [],\n  );\n\n  if (!isStreaming || typeof requestAnimationFrame !== \"function\") return content;\n  return displayed;\n}\n\ninterface RenderOptions {\n  citations: ReadonlyMap<number, AvrelCitation> | undefined;\n  onCitationClick: ((citationId: string) => void) | undefined;\n  codeTheme: CodeTheme | undefined;\n  renderCodeBlock: ((props: CodeBlockProps) => ReactNode) | undefined;\n  openFence: boolean;\n  isStreaming: boolean;\n}\n\nfunction textContent(node: RootContent | ElementContent): string {\n  if (node.type === \"text\") return node.value;\n  if (node.type === \"element\") return node.children.map(textContent).join(\"\");\n  return \"\";\n}\n\nfunction renderText(\n  value: string,\n  key: string,\n  options: RenderOptions,\n  inLink: boolean,\n): ReactNode {\n  if (inLink || (!options.citations && !options.onCitationClick) || !value.includes(\"[\")) {\n    return value;\n  }\n  const parts: ReactNode[] = [];\n  const regex = /\\[(\\d+)\\]/g;\n  let last = 0;\n  let match: RegExpExecArray | null;\n  while ((match = regex.exec(value)) !== null) {\n    const index = Number(match[1]);\n    const citation = options.citations?.get(index);\n    if (!citation && (options.citations || !options.onCitationClick)) continue;\n    if (match.index > last) parts.push(value.slice(last, match.index));\n    const id = citation?.id ?? String(index);\n    const label = citation?.title ? `Citation ${index}: ${citation.title}` : `Citation ${index}`;\n    parts.push(\n      <button\n        key={`${key}-c${match.index}`}\n        type=\"button\"\n        className=\"avrel-streaming-message__citation\"\n        data-citation-id={id}\n        aria-label={label}\n        title={citation?.title}\n        onClick={() => options.onCitationClick?.(id)}\n      >\n        {index}\n      </button>,\n    );\n    last = match.index + match[0].length;\n  }\n  if (parts.length === 0) return value;\n  if (last < value.length) parts.push(value.slice(last));\n  return parts;\n}\n\nconst TABLE_CONTAINERS = new Set([\"table\", \"thead\", \"tbody\", \"tfoot\", \"tr\"]);\n\nfunction renderNode(\n  node: RootContent | ElementContent,\n  key: string,\n  options: RenderOptions,\n  inLink = false,\n): ReactNode {\n  if (node.type === \"text\") return renderText(node.value, key, options, inLink);\n  if (node.type !== \"element\") return null;\n  const element: Element = node;\n  const tag = element.tagName;\n\n  if (tag === \"pre\") {\n    const codeElement = element.children.find(\n      (child): child is Element => child.type === \"element\" && child.tagName === \"code\",\n    );\n    const classes = codeElement?.properties.className;\n    const languageClass = Array.isArray(classes)\n      ? classes.map(String).find((name) => name.startsWith(\"language-\"))\n      : undefined;\n    let code = textContent(codeElement ?? element);\n    if (code.endsWith(\"\\n\")) code = code.slice(0, -1);\n    const props: CodeBlockProps = {\n      code,\n      language: languageClass ? languageClass.slice(\"language-\".length) : \"\",\n      isOpen: options.isStreaming && options.openFence,\n      ...(options.codeTheme ? { codeTheme: options.codeTheme } : {}),\n    };\n    return (\n      <div key={key} className=\"avrel-streaming-message__code\">\n        {options.renderCodeBlock ? options.renderCodeBlock(props) : <CodeBlock {...props} />}\n      </div>\n    );\n  }\n\n  if (tag === \"code\") {\n    return (\n      <code key={key} className=\"avrel-streaming-message__inline-code\">\n        {textContent(element)}\n      </code>\n    );\n  }\n\n  const children = (\n    TABLE_CONTAINERS.has(tag)\n      ? element.children.filter((child) => child.type !== \"text\" || child.value.trim() !== \"\")\n      : element.children\n  ).map((child, index) => renderNode(child, `${key}.${index}`, options, inLink || tag === \"a\"));\n\n  if (tag === \"a\") {\n    const href = sanitizeUrl(element.properties.href);\n    if (!href) return <span key={key}>{children}</span>;\n    const external = /^https?:/i.test(href);\n    return (\n      <a\n        key={key}\n        href={href}\n        title={typeof element.properties.title === \"string\" ? element.properties.title : undefined}\n        {...(external ? { target: \"_blank\", rel: \"noopener noreferrer\" } : {})}\n      >\n        {children}\n      </a>\n    );\n  }\n\n  if (tag === \"img\") {\n    const src = sanitizeUrl(element.properties.src, \"image\");\n    if (!src) return null;\n    return (\n      <img\n        key={key}\n        src={src}\n        alt={typeof element.properties.alt === \"string\" ? element.properties.alt : \"\"}\n        loading=\"lazy\"\n        referrerPolicy=\"no-referrer\"\n      />\n    );\n  }\n\n  if (tag === \"input\") {\n    return (\n      <input\n        key={key}\n        type=\"checkbox\"\n        className=\"avrel-streaming-message__task\"\n        checked={Boolean(element.properties.checked)}\n        disabled\n        readOnly\n        aria-label={element.properties.checked ? \"Completed task\" : \"Incomplete task\"}\n      />\n    );\n  }\n\n  const props: Record<string, unknown> = { key };\n  if (typeof element.properties.title === \"string\") props.title = element.properties.title;\n  if (tag === \"ol\" && typeof element.properties.start === \"number\") {\n    props.start = element.properties.start;\n  }\n  if (tag === \"th\" || tag === \"td\") {\n    const align = element.properties.align;\n    if (align === \"left\" || align === \"center\" || align === \"right\") {\n      props[\"data-align\"] = align;\n    }\n  }\n  if (tag === \"br\" || tag === \"hr\") return createElement(tag, props);\n\n  const rendered = createElement(tag, props, ...children);\n  if (tag === \"table\") {\n    return (\n      <div\n        key={key}\n        className=\"avrel-streaming-message__table\"\n        role=\"region\"\n        aria-label=\"Table\"\n        // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex\n        tabIndex={0}\n      >\n        {rendered}\n      </div>\n    );\n  }\n  return rendered;\n}\n\nconst MarkdownBlockView = memo(function MarkdownBlockView({\n  block,\n  ...options\n}: { block: MarkdownBlock } & RenderOptions) {\n  return <>{block.tree.children.map((node, index) => renderNode(node, String(index), options))}</>;\n});\n\nconst StreamingMessageInner = forwardRef<HTMLElement, StreamingMessageProps>(\n  function StreamingMessage(\n    {\n      content,\n      isStreaming = false,\n      citations,\n      onCitationClick,\n      codeTheme,\n      renderCodeBlock,\n      allowHtml = false,\n      error,\n      onRetry,\n      className,\n      ...rest\n    },\n    ref,\n  ) {\n    const displayed = useFrameBatchedContent(content, isStreaming);\n    const [parser] = useState(() => new MarkdownBlockParser());\n    const blocks = parser.parse(displayed, allowHtml);\n    const citationMap = useMemo(\n      () =>\n        citations ? new Map(citations.map((citation) => [citation.index, citation])) : undefined,\n      [citations],\n    );\n    const light = codeTheme?.light;\n    const dark = codeTheme?.dark;\n    const stableCodeTheme = useMemo(\n      () => (light !== undefined && dark !== undefined ? { light, dark } : undefined),\n      [light, dark],\n    );\n    const state = error ? \"error\" : isStreaming ? \"streaming\" : \"complete\";\n\n    return (\n      <article\n        {...rest}\n        ref={ref}\n        className={cn(\"avrel-streaming-message\", className)}\n        data-avrel-component=\"streaming-message\"\n        data-state={state}\n        aria-busy={isStreaming || undefined}\n      >\n        {blocks.map((block, index) => {\n          const last = index === blocks.length - 1;\n          return (\n            <MarkdownBlockView\n              key={block.key}\n              block={block}\n              citations={citationMap}\n              onCitationClick={onCitationClick}\n              codeTheme={stableCodeTheme}\n              renderCodeBlock={renderCodeBlock}\n              openFence={last && block.openFence}\n              isStreaming={last && isStreaming}\n            />\n          );\n        })}\n        {isStreaming && !error ? (\n          <span className=\"avrel-streaming-message__caret\" aria-hidden=\"true\" />\n        ) : null}\n        {error ? (\n          <div className=\"avrel-streaming-message__error\" role=\"alert\">\n            <span>{error}</span>\n            {onRetry ? (\n              <Button size=\"sm\" onClick={onRetry}>\n                Retry\n              </Button>\n            ) : null}\n          </div>\n        ) : null}\n      </article>\n    );\n  },\n);\n\nexport const StreamingMessage = memo(StreamingMessageInner);\n\nexport type { CodeBlockProps } from \"@/components/avrel/streaming-message/code-block\";\nexport type { CodeTheme } from \"@/components/avrel/streaming-message/highlighter\";\n",
+      "type": "registry:component",
+      "target": "@components/avrel/streaming-message/index.tsx"
+    },
+    {
+      "path": "packages/ui/src/components/streaming-message/markdown-blocks.ts",
+      "content": "import type { Element, ElementContent, Root as HastRoot, RootContent } from \"hast\";\nimport rehypeRaw from \"rehype-raw\";\nimport rehypeSanitize, { type Options as SanitizeSchema } from \"rehype-sanitize\";\nimport remarkGfm from \"remark-gfm\";\nimport remarkParse from \"remark-parse\";\nimport remarkRehype from \"remark-rehype\";\nimport { unified } from \"unified\";\n\nexport interface MarkdownBlock {\n  readonly key: number;\n  readonly source: string;\n  readonly tree: HastRoot;\n  /** True when this block ends inside an unclosed fenced code block. */\n  readonly openFence: boolean;\n}\n\nexport interface MarkdownParseStats {\n  /** Number of block parses performed by the most recent update. */\n  readonly parsedBlocks: number;\n  readonly parsedCharacters: number;\n  readonly totalParsedBlocks: number;\n}\n\nconst elements = [\n  \"p\",\n  \"br\",\n  \"hr\",\n  \"h1\",\n  \"h2\",\n  \"h3\",\n  \"h4\",\n  \"h5\",\n  \"h6\",\n  \"strong\",\n  \"em\",\n  \"del\",\n  \"s\",\n  \"blockquote\",\n  \"ul\",\n  \"ol\",\n  \"li\",\n  \"pre\",\n  \"code\",\n  \"a\",\n  \"img\",\n  \"table\",\n  \"thead\",\n  \"tbody\",\n  \"tr\",\n  \"th\",\n  \"td\",\n  \"input\",\n  \"sup\",\n  \"sub\",\n  \"b\",\n  \"i\",\n  \"u\",\n  \"kbd\",\n  \"mark\",\n  \"span\",\n  \"div\",\n  \"details\",\n  \"summary\",\n  \"section\",\n  \"abbr\",\n];\n\nexport const strictSanitizeSchema: SanitizeSchema = {\n  tagNames: elements,\n  attributes: {\n    \"*\": [\"title\"],\n    a: [\"href\", \"title\"],\n    img: [\"src\", \"alt\", \"title\"],\n    code: [[\"className\", /^language-[a-zA-Z0-9_+#.-]+$/]],\n    ol: [\"start\"],\n    li: [],\n    th: [\"align\"],\n    td: [\"align\"],\n    input: [[\"type\", \"checkbox\"], \"checked\", \"disabled\"],\n    section: [[\"className\", \"footnotes\"]],\n  },\n  protocols: {\n    href: [\"http\", \"https\", \"mailto\"],\n    src: [\"http\", \"https\"],\n  },\n  strip: [\n    \"script\",\n    \"style\",\n    \"iframe\",\n    \"object\",\n    \"embed\",\n    \"template\",\n    \"noscript\",\n    \"svg\",\n    \"math\",\n    \"form\",\n    \"textarea\",\n    \"select\",\n    \"button\",\n    \"link\",\n    \"meta\",\n  ],\n  ancestors: {},\n  clobber: [],\n  clobberPrefix: \"\",\n  required: {},\n  allowComments: false,\n  allowDoctypes: false,\n};\n\nexport function sanitizeUrl(value: unknown, kind: \"link\" | \"image\" = \"link\"): string | undefined {\n  if (typeof value !== \"string\") return undefined;\n  const url = value.trim();\n  if (!url) return undefined;\n  for (let i = 0; i < url.length; i++) {\n    const code = url.charCodeAt(i);\n    if (code <= 32 || code === 127) return undefined;\n  }\n  const match = /^([a-z][a-z0-9+.-]*):/i.exec(url);\n  if (!match) return undefined;\n  const protocol = match[1]!.toLowerCase();\n  if (protocol !== \"http\" && protocol !== \"https\" && !(kind === \"link\" && protocol === \"mailto\")) {\n    return undefined;\n  }\n  try {\n    const parsed = new URL(url);\n    if ((protocol === \"http\" || protocol === \"https\") && !parsed.hostname) return undefined;\n    return url;\n  } catch {\n    return undefined;\n  }\n}\n\nfunction cleanTree(parent: HastRoot | Element): void {\n  const kept: Array<RootContent | ElementContent> = [];\n  for (const child of parent.children as Array<RootContent | ElementContent>) {\n    if (child.type === \"text\") {\n      kept.push(child);\n      continue;\n    }\n    if (child.type !== \"element\") continue;\n    cleanTree(child);\n    if (child.tagName === \"a\") {\n      const href = sanitizeUrl(child.properties.href);\n      if (href) child.properties.href = href;\n      else delete child.properties.href;\n    }\n    if (child.tagName === \"img\") {\n      const src = sanitizeUrl(child.properties.src, \"image\");\n      if (!src) {\n        const alt = child.properties.alt;\n        if (typeof alt === \"string\" && alt) kept.push({ type: \"text\", value: alt });\n        continue;\n      }\n      child.properties.src = src;\n    }\n    if (child.tagName === \"input\") {\n      child.properties = {\n        type: \"checkbox\",\n        checked: Boolean(child.properties.checked),\n        disabled: true,\n      };\n    }\n    kept.push(child);\n  }\n  parent.children = kept as never;\n}\n\nconst markdown = unified().use(remarkParse).use(remarkGfm);\nconst plainPipeline = unified()\n  .use(remarkRehype, { allowDangerousHtml: false })\n  .use(rehypeSanitize, strictSanitizeSchema);\nconst htmlPipeline = unified()\n  .use(remarkRehype, { allowDangerousHtml: true })\n  .use(rehypeRaw)\n  .use(rehypeSanitize, strictSanitizeSchema);\n\ninterface Fence {\n  char: string;\n  length: number;\n}\n\nfunction scanFence(line: string, fence: Fence | null): Fence | null {\n  const text = line.endsWith(\"\\r\") ? line.slice(0, -1) : line;\n  if (fence) {\n    const close = /^ {0,3}(`{3,}|~{3,})[ \\t]*$/.exec(text);\n    if (close && close[1]![0] === fence.char && close[1]!.length >= fence.length) return null;\n    return fence;\n  }\n  const open = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(text);\n  if (open) {\n    const marker = open[1]!;\n    if (marker[0] === \"`\" && open[2]!.includes(\"`\")) return null;\n    return { char: marker[0]!, length: marker.length };\n  }\n  return null;\n}\n\nfunction fenceState(source: string): Fence | null {\n  let fence: Fence | null = null;\n  for (const line of source.split(\"\\n\")) fence = scanFence(line, fence);\n  return fence;\n}\n\nconst LIST_START = /^ {0,3}(?:[-+*]|\\d{1,9}[.)])(?:[ \\t]|$)/;\nconst REFERENCE = /^ {0,3}\\[[^\\]\\n]+\\]:/m;\n\n/**\n * Incremental block parser. Completed blocks retain object identity across appends;\n * only the trailing active block is parsed again.\n */\nexport class MarkdownBlockParser {\n  private source = \"\";\n  private allowHtml = false;\n  private initialized = false;\n  private completed: MarkdownBlock[] = [];\n  private tailStart = 0;\n  private blocks: readonly MarkdownBlock[] = [];\n  private globalReferences = false;\n  private totalParsedBlocks = 0;\n  private stats: MarkdownParseStats = {\n    parsedBlocks: 0,\n    parsedCharacters: 0,\n    totalParsedBlocks: 0,\n  };\n\n  getStats(): MarkdownParseStats {\n    return this.stats;\n  }\n\n  parse(source: string, allowHtml = false): readonly MarkdownBlock[] {\n    if (this.initialized && source === this.source && allowHtml === this.allowHtml) {\n      return this.blocks;\n    }\n    const append =\n      this.initialized && allowHtml === this.allowHtml && source.startsWith(this.source);\n    if (!append) {\n      this.completed = [];\n      this.tailStart = 0;\n      this.globalReferences = false;\n    }\n\n    // Reference definitions and footnotes can affect earlier blocks.\n    const checkFrom = append ? Math.max(0, this.source.lastIndexOf(\"\\n\") + 1) : 0;\n    const added = source.slice(checkFrom);\n    if (\n      !this.globalReferences &&\n      (REFERENCE.test(added) || (allowHtml && /<[a-zA-Z!]/.test(added)))\n    ) {\n      this.globalReferences = true;\n      this.completed = [];\n      this.tailStart = 0;\n    }\n\n    let parsedBlocks = 0;\n    let parsedCharacters = 0;\n    const make = (start: number, end: number): MarkdownBlock => {\n      const text = source.slice(start, end);\n      const mdast = markdown.parse(text);\n      const pipeline = allowHtml ? htmlPipeline : plainPipeline;\n      const tree = pipeline.runSync(mdast) as HastRoot;\n      cleanTree(tree);\n      parsedBlocks++;\n      parsedCharacters += text.length;\n      return { key: start, source: text, tree, openFence: fenceState(text) !== null };\n    };\n\n    const next: MarkdownBlock[] = [];\n    if (this.globalReferences) {\n      if (source.length > 0) next.push(make(0, source.length));\n    } else {\n      let start = this.tailStart;\n      let fence: Fence | null = null;\n      let lineStart = start;\n      let pendingBlank = false;\n      let isList = false;\n      let sawContent = false;\n\n      while (lineStart < source.length) {\n        const newline = source.indexOf(\"\\n\", lineStart);\n        const lineEnd = newline === -1 ? source.length : newline;\n        const line = source.slice(lineStart, lineEnd).replace(/\\r$/, \"\");\n        const blank = line.trim() === \"\";\n\n        if (!fence && blank) {\n          if (sawContent) pendingBlank = true;\n        } else {\n          if (pendingBlank && !fence) {\n            const continuation = isList && (LIST_START.test(line) || /^[ \\t]/.test(line));\n            if (!continuation) {\n              this.completed.push(make(start, lineStart));\n              start = lineStart;\n              sawContent = false;\n              isList = false;\n            }\n            pendingBlank = false;\n          }\n          if (!sawContent) {\n            sawContent = true;\n            isList = LIST_START.test(line);\n          }\n          if (newline !== -1 || fence === null) {\n            // A closing fence is only final once its line is complete; an incomplete\n            // opening fence is still treated as open by the renderer.\n            fence = scanFence(line, fence);\n          }\n        }\n        if (newline === -1) break;\n        lineStart = newline + 1;\n      }\n      this.tailStart = start;\n      next.push(...this.completed);\n      if (start < source.length) next.push(make(start, source.length));\n    }\n\n    this.source = source;\n    this.allowHtml = allowHtml;\n    this.initialized = true;\n    this.blocks = next;\n    this.totalParsedBlocks += parsedBlocks;\n    this.stats = { parsedBlocks, parsedCharacters, totalParsedBlocks: this.totalParsedBlocks };\n    return next;\n  }\n}\n",
+      "type": "registry:component",
+      "target": "@components/avrel/streaming-message/markdown-blocks.ts"
+    },
+    {
+      "path": "packages/ui/src/components/theme-provider/index.tsx",
+      "content": "\"use client\";\n\nimport {\n  createContext,\n  forwardRef,\n  useCallback,\n  useContext,\n  useMemo,\n  useState,\n  type CSSProperties,\n  type HTMLAttributes,\n} from \"react\";\n\nimport { cn } from \"@/lib/utils\";\nimport { useIsomorphicLayoutEffect, useMediaQuery } from \"@/lib/avrel/hooks\";\nimport {\n  AVREL_THEMES,\n  AVREL_TOKEN_NAMES,\n  type AvrelMode,\n  type AvrelResolvedMode,\n  type AvrelTheme,\n  type AvrelTokenName,\n  type AvrelTokenOverrides,\n} from \"@/lib/avrel/tokens\";\n\nexport type ThemeTokenMap = Partial<Record<AvrelTokenName, string>>;\n\nexport interface AvrelThemeContextValue {\n  theme: AvrelTheme;\n  mode: AvrelMode;\n  resolvedMode: AvrelResolvedMode;\n  tokens: ThemeTokenMap;\n  setTheme: (theme: AvrelTheme) => void;\n  setMode: (mode: AvrelMode) => void;\n}\n\nconst defaultContext: AvrelThemeContextValue = {\n  theme: \"minimal\",\n  mode: \"light\",\n  resolvedMode: \"light\",\n  tokens: {},\n  setTheme: () => {},\n  setMode: () => {},\n};\n\nexport const AvrelThemeContext = createContext<AvrelThemeContextValue>(defaultContext);\n\nexport function useAvrelTheme(): AvrelThemeContextValue {\n  return useContext(AvrelThemeContext);\n}\n\nexport interface ThemeProviderProps extends Omit<HTMLAttributes<HTMLDivElement>, \"style\"> {\n  /** Preset name. Unspecified values inherit from a parent provider, then default to minimal. */\n  theme?: AvrelTheme;\n  /** Alias for `theme`. `theme` takes precedence when both are provided. */\n  preset?: AvrelTheme;\n  defaultTheme?: AvrelTheme;\n  mode?: AvrelMode;\n  defaultMode?: AvrelMode;\n  tokens?: AvrelTokenOverrides;\n  scope?: \"local\" | \"document\";\n  style?: CSSProperties;\n  onThemeChange?: (theme: AvrelTheme) => void;\n  onModeChange?: (mode: AvrelMode) => void;\n}\n\nconst knownTokens = new Set<string>(AVREL_TOKEN_NAMES);\n\nfunction normalizeTokens(tokens: AvrelTokenOverrides | undefined): ThemeTokenMap {\n  const out: ThemeTokenMap = {};\n  if (!tokens) return out;\n  for (const [key, value] of Object.entries(tokens)) {\n    const name = key.startsWith(\"--avrel-\") ? key : `--avrel-${key}`;\n    if (knownTokens.has(name) && typeof value === \"string\") {\n      out[name as AvrelTokenName] = value;\n    }\n  }\n  return out;\n}\n\nfunction validTheme(theme: AvrelTheme | undefined): AvrelTheme | undefined {\n  return theme !== undefined && AVREL_THEMES.includes(theme) ? theme : undefined;\n}\n\nexport function themeAttributes(context: Pick<AvrelThemeContextValue, \"theme\" | \"mode\">) {\n  return {\n    \"data-avrel-theme\": context.theme,\n    \"data-avrel-preset\": context.theme,\n    \"data-avrel-mode\": context.mode,\n  };\n}\n\nexport function themeStyle(tokens: ThemeTokenMap): CSSProperties {\n  return { ...tokens } as CSSProperties;\n}\n\nexport const ThemeProvider = forwardRef<HTMLDivElement, ThemeProviderProps>(function ThemeProvider(\n  {\n    theme: themeProp,\n    preset,\n    defaultTheme,\n    mode: modeProp,\n    defaultMode,\n    tokens,\n    scope = \"local\",\n    onThemeChange,\n    onModeChange,\n    className,\n    style,\n    children,\n    ...rest\n  },\n  ref,\n) {\n  const parent = useContext(AvrelThemeContext);\n  const [localTheme, setLocalTheme] = useState<AvrelTheme | undefined>(defaultTheme);\n  const [localMode, setLocalMode] = useState<AvrelMode | undefined>(defaultMode);\n\n  const theme =\n    validTheme(themeProp) ?? validTheme(preset) ?? validTheme(localTheme) ?? parent.theme;\n  const mode = modeProp ?? localMode ?? parent.mode;\n  const prefersDark = useMediaQuery(\"(prefers-color-scheme: dark)\");\n  const resolvedMode: AvrelResolvedMode =\n    mode === \"system\" ? (prefersDark ? \"dark\" : \"light\") : mode;\n\n  const tokenKey = JSON.stringify(normalizeTokens(tokens));\n  const mergedTokens = useMemo<ThemeTokenMap>(\n    () => ({ ...parent.tokens, ...(JSON.parse(tokenKey) as ThemeTokenMap) }),\n    [parent.tokens, tokenKey],\n  );\n\n  const setTheme = useCallback(\n    (next: AvrelTheme) => {\n      if (themeProp === undefined && preset === undefined) setLocalTheme(next);\n      onThemeChange?.(next);\n    },\n    [themeProp, preset, onThemeChange],\n  );\n  const setMode = useCallback(\n    (next: AvrelMode) => {\n      if (modeProp === undefined) setLocalMode(next);\n      onModeChange?.(next);\n    },\n    [modeProp, onModeChange],\n  );\n\n  useIsomorphicLayoutEffect(() => {\n    if (scope !== \"document\") return;\n    const element = document.documentElement;\n    const attributes = themeAttributes({ theme, mode });\n    const previousAttributes = Object.keys(attributes).map(\n      (key) => [key, element.getAttribute(key)] as const,\n    );\n    const previousTokens = Object.keys(mergedTokens).map(\n      (key) =>\n        [key, element.style.getPropertyValue(key), element.style.getPropertyPriority(key)] as const,\n    );\n    for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);\n    for (const [key, value] of Object.entries(mergedTokens)) {\n      if (value !== undefined) element.style.setProperty(key, value);\n    }\n    return () => {\n      for (const [key, value] of previousAttributes) {\n        if (value === null) element.removeAttribute(key);\n        else element.setAttribute(key, value);\n      }\n      for (const [key, value, priority] of previousTokens) {\n        if (value) element.style.setProperty(key, value, priority);\n        else element.style.removeProperty(key);\n      }\n    };\n  }, [scope, theme, mode, mergedTokens]);\n\n  const context = useMemo<AvrelThemeContextValue>(\n    () => ({ theme, mode, resolvedMode, tokens: mergedTokens, setTheme, setMode }),\n    [theme, mode, resolvedMode, mergedTokens, setTheme, setMode],\n  );\n\n  const hasOverrides = Object.keys(mergedTokens).length > 0;\n  return (\n    <AvrelThemeContext.Provider value={context}>\n      <div\n        {...rest}\n        ref={ref}\n        className={cn(\"avrel-theme\", className)}\n        data-avrel-component=\"theme-provider\"\n        data-scope={scope}\n        data-state={hasOverrides ? \"custom-override\" : mode}\n        {...themeAttributes(context)}\n        style={{ ...themeStyle(mergedTokens), ...style }}\n      >\n        {children}\n      </div>\n    </AvrelThemeContext.Provider>\n  );\n});\n",
+      "type": "registry:component",
+      "target": "@components/avrel/theme-provider/index.tsx"
+    },
+    {
+      "path": "packages/ui/src/lib/hooks.ts",
+      "content": "\"use client\";\n\nimport {\n  useCallback,\n  useEffect,\n  useLayoutEffect,\n  useRef,\n  useState,\n  useSyncExternalStore,\n  type MutableRefObject,\n  type Ref,\n} from \"react\";\n\nexport const useIsomorphicLayoutEffect =\n  typeof window === \"undefined\" ? useEffect : useLayoutEffect;\n\nconst noopSubscribe = () => () => {};\n\n/** Subscribe to a media query without accessing browser APIs during SSR. */\nexport function useMediaQuery(query: string, serverValue = false): boolean {\n  const subscribe = useCallback(\n    (onChange: () => void) => {\n      if (typeof window === \"undefined\" || typeof window.matchMedia !== \"function\") {\n        return noopSubscribe();\n      }\n      const media = window.matchMedia(query);\n      if (typeof media.addEventListener === \"function\") {\n        media.addEventListener(\"change\", onChange);\n        return () => media.removeEventListener(\"change\", onChange);\n      }\n      media.addListener(onChange);\n      return () => media.removeListener(onChange);\n    },\n    [query],\n  );\n  const getSnapshot = useCallback(() => {\n    if (typeof window === \"undefined\" || typeof window.matchMedia !== \"function\") {\n      return serverValue;\n    }\n    return window.matchMedia(query).matches;\n  }, [query, serverValue]);\n  const getServerSnapshot = useCallback(() => serverValue, [serverValue]);\n  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);\n}\n\nexport function useControllableState<T>(\n  value: T | undefined,\n  defaultValue: T,\n  onChange?: (value: T) => void,\n): [T, (value: T) => void] {\n  const [internal, setInternal] = useState(defaultValue);\n  const current = value !== undefined ? value : internal;\n  const latest = useRef({ value, onChange });\n  useIsomorphicLayoutEffect(() => {\n    latest.current = { value, onChange };\n  });\n  const set = useCallback((next: T) => {\n    if (latest.current.value === undefined) setInternal(() => next);\n    latest.current.onChange?.(next);\n  }, []);\n  return [current, set];\n}\n\nexport function assignRef<T>(ref: Ref<T> | undefined, value: T | null): void {\n  if (typeof ref === \"function\") ref(value);\n  else if (ref) (ref as MutableRefObject<T | null>).current = value;\n}\n",
+      "type": "registry:lib",
+      "target": "@lib/avrel/hooks.ts"
+    },
+    {
+      "path": "packages/ui/src/lib/tokens.ts",
+      "content": "export const AVREL_THEMES = [\"minimal\", \"studio\", \"terminal\"] as const;\nexport type AvrelTheme = (typeof AVREL_THEMES)[number];\nexport type AvrelMode = \"light\" | \"dark\" | \"system\";\nexport type AvrelResolvedMode = \"light\" | \"dark\";\n\nexport const AVREL_TOKEN_NAMES = [\n  \"--avrel-bg\",\n  \"--avrel-surface\",\n  \"--avrel-surface-elevated\",\n  \"--avrel-surface-subtle\",\n  \"--avrel-border\",\n  \"--avrel-border-strong\",\n  \"--avrel-ring\",\n  \"--avrel-fg\",\n  \"--avrel-fg-muted\",\n  \"--avrel-fg-subtle\",\n  \"--avrel-accent\",\n  \"--avrel-accent-fg\",\n  \"--avrel-accent-soft\",\n  \"--avrel-status-running\",\n  \"--avrel-status-running-bg\",\n  \"--avrel-status-running-border\",\n  \"--avrel-status-success\",\n  \"--avrel-status-success-bg\",\n  \"--avrel-status-success-border\",\n  \"--avrel-status-warn\",\n  \"--avrel-status-warn-bg\",\n  \"--avrel-status-warn-border\",\n  \"--avrel-status-error\",\n  \"--avrel-status-error-bg\",\n  \"--avrel-status-error-border\",\n  \"--avrel-syntax-keyword\",\n  \"--avrel-syntax-string\",\n  \"--avrel-syntax-comment\",\n  \"--avrel-syntax-number\",\n  \"--avrel-syntax-function\",\n  \"--avrel-syntax-type\",\n  \"--avrel-overlay\",\n  \"--avrel-shadow-sm\",\n  \"--avrel-shadow-md\",\n  \"--avrel-radius-sm\",\n  \"--avrel-radius-md\",\n  \"--avrel-radius-lg\",\n  \"--avrel-radius-full\",\n  \"--avrel-font-sans\",\n  \"--avrel-font-mono\",\n  \"--avrel-font-body\",\n  \"--avrel-font-meta\",\n  \"--avrel-message-gap\",\n  \"--avrel-duration-fast\",\n  \"--avrel-duration-normal\",\n  \"--avrel-duration-caret\",\n  \"--avrel-easing\",\n  \"--avrel-space-1\",\n  \"--avrel-space-2\",\n  \"--avrel-space-3\",\n  \"--avrel-space-4\",\n  \"--avrel-space-5\",\n  \"--avrel-space-6\",\n  \"--avrel-space-8\",\n  \"--avrel-text-xs\",\n  \"--avrel-text-sm\",\n  \"--avrel-text-md\",\n  \"--avrel-text-lg\",\n  \"--avrel-text-xl\",\n  \"--avrel-line-height\",\n  \"--avrel-line-height-tight\",\n  \"--avrel-font-regular\",\n  \"--avrel-font-medium\",\n  \"--avrel-font-semibold\",\n  \"--avrel-border-width\",\n  \"--avrel-focus-width\",\n  \"--avrel-control-size\",\n  \"--avrel-content-width\",\n  \"--avrel-sidebar-width\",\n  \"--avrel-sidebar-rail-width\",\n  \"--avrel-composer-max-height\",\n  \"--avrel-thread-height\",\n  \"--avrel-disabled-opacity\",\n  \"--avrel-safe-top\",\n  \"--avrel-safe-right\",\n  \"--avrel-safe-bottom\",\n  \"--avrel-safe-left\",\n  \"--avrel-viewport-height\",\n  \"--avrel-viewport-top\",\n  \"--avrel-bottom-bar-height\",\n  \"--avrel-z-content\",\n  \"--avrel-z-sticky\",\n  \"--avrel-z-nav\",\n  \"--avrel-z-sheet-backdrop\",\n  \"--avrel-z-sheet\",\n  \"--avrel-z-popover\",\n  \"--avrel-z-gate-backdrop\",\n  \"--avrel-z-gate\",\n  \"--avrel-z-toast\",\n] as const;\n\nexport type AvrelTokenName = (typeof AVREL_TOKEN_NAMES)[number];\nexport type AvrelThemeTokens = { [K in AvrelTokenName]: string };\nexport type AvrelShortTokenName = AvrelTokenName extends infer K\n  ? K extends `--avrel-${infer S}`\n    ? S\n    : never\n  : never;\nexport type AvrelTokenOverrides = Partial<AvrelThemeTokens> &\n  Partial<Record<AvrelShortTokenName, string>>;\n",
+      "type": "registry:lib",
+      "target": "@lib/avrel/tokens.ts"
+    },
+    {
+      "path": "packages/ui/src/lib/cn.ts",
+      "content": "import { clsx, type ClassValue } from \"clsx\";\nimport { extendTailwindMerge } from \"tailwind-merge\";\n\nconst twMerge = extendTailwindMerge({\n  extend: {\n    theme: {\n      color: [\n        \"avrel-bg\",\n        \"avrel-surface\",\n        \"avrel-surface-elevated\",\n        \"avrel-surface-subtle\",\n        \"avrel-border\",\n        \"avrel-border-strong\",\n        \"avrel-ring\",\n        \"avrel-fg\",\n        \"avrel-fg-muted\",\n        \"avrel-fg-subtle\",\n        \"avrel-accent\",\n        \"avrel-accent-fg\",\n        \"avrel-accent-soft\",\n      ],\n      radius: [\"avrel-sm\", \"avrel-md\", \"avrel-lg\"],\n      shadow: [\"avrel-sm\", \"avrel-md\"],\n    },\n  },\n});\n\nexport function cn(...inputs: ClassValue[]): string {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:lib",
+      "target": "@lib/utils.ts"
+    }
+  ],
+  "categories": [
+    "Chat & Streaming"
+  ],
+  "meta": {
+    "avrel": {
+      "kind": "connected",
+      "layer": "Chat & Streaming",
+      "component": "streaming-message",
+      "registryDependencies": [
+        "streaming-message"
+      ],
+      "owners": {
+        "@components/avrel/_primitives/controls.tsx": "avrel-primitive-controls",
+        "@components/avrel/_primitives/icons.tsx": "avrel-primitive-icons",
+        "@components/avrel/_primitives/primitives.css": "avrel-styles",
+        "@components/avrel/_styles/themes/minimal.css": "theme-minimal",
+        "@components/avrel/_styles/tokens/base.css": "avrel-tokens",
+        "@components/avrel/streaming-message/code-block.tsx": "streaming-message",
+        "@components/avrel/streaming-message/connected.tsx": "streaming-message-connected",
+        "@components/avrel/streaming-message/highlighter.ts": "streaming-message",
+        "@components/avrel/streaming-message/index.tsx": "streaming-message",
+        "@components/avrel/streaming-message/markdown-blocks.ts": "streaming-message",
+        "@components/avrel/streaming-message/streaming-message.css": "streaming-message",
+        "@components/avrel/theme-provider/index.tsx": "theme-provider",
+        "@lib/avrel/hooks.ts": "avrel-lib-hooks",
+        "@lib/avrel/tokens.ts": "avrel-lib-tokens",
+        "@lib/utils.ts": "avrel-utils"
+      }
+    }
+  },
+  "css": {
+    ".avrel-theme, .avrel-dialog, .avrel-popover": {
+      "box-sizing": "border-box",
+      "min-width": "0",
+      "color": "var(--avrel-fg)",
+      "background-color": "var(--avrel-bg)",
+      "font-family": "var(--avrel-font-body)",
+      "font-size": "var(--avrel-text-md)",
+      "line-height": "var(--avrel-line-height)"
+    },
+    ".avrel-theme *, .avrel-theme *::before, .avrel-theme *::after, .avrel-dialog *, .avrel-popover *": {
+      "box-sizing": "border-box"
+    },
+    ".avrel-visually-hidden": {
+      "position": "absolute",
+      "width": "1px",
+      "height": "1px",
+      "padding": "0",
+      "margin": "-1px",
+      "overflow": "hidden",
+      "clip-path": "inset(50%)",
+      "white-space": "nowrap",
+      "border": "0"
+    },
+    ".avrel-icon": {
+      "display": "inline-block",
+      "flex": "none",
+      "width": "1.125rem",
+      "height": "1.125rem",
+      "vertical-align": "middle"
+    },
+    ".avrel-button": {
+      "display": "inline-flex",
+      "align-items": "center",
+      "justify-content": "center",
+      "gap": "var(--avrel-space-2)",
+      "min-width": "0",
+      "min-height": "var(--avrel-control-size)",
+      "padding": "var(--avrel-space-2) var(--avrel-space-3)",
+      "border": "var(--avrel-border-width) solid var(--avrel-border-strong)",
+      "border-radius": "var(--avrel-radius-md)",
+      "background": "var(--avrel-surface-elevated)",
+      "color": "var(--avrel-fg)",
+      "font": "inherit",
+      "font-size": "var(--avrel-text-sm)",
+      "font-weight": "var(--avrel-font-medium)",
+      "line-height": "var(--avrel-line-height-tight)",
+      "cursor": "pointer",
+      "transition": "background-color var(--avrel-duration-fast) var(--avrel-easing),\n    border-color var(--avrel-duration-fast) var(--avrel-easing)"
+    },
+    ".avrel-button:hover:not(:disabled)": {
+      "background": "var(--avrel-surface-subtle)"
+    },
+    ".avrel-button[data-variant=\"primary\"]": {
+      "background": "var(--avrel-accent)",
+      "border-color": "var(--avrel-accent)",
+      "color": "var(--avrel-accent-fg)"
+    },
+    ".avrel-button[data-variant=\"primary\"]:hover:not(:disabled)": {
+      "background": "var(--avrel-accent)",
+      "filter": "brightness(0.94)"
+    },
+    ".avrel-button[data-variant=\"ghost\"]": {
+      "background": "transparent",
+      "border-color": "transparent"
+    },
+    ".avrel-button[data-variant=\"danger\"]": {
+      "background": "var(--avrel-status-error-bg)",
+      "border-color": "var(--avrel-status-error-border)",
+      "color": "var(--avrel-status-error)"
+    },
+    ".avrel-button[data-size=\"icon\"]": {
+      "width": "var(--avrel-control-size)",
+      "flex": "none",
+      "padding": "0"
+    },
+    ".avrel-button[data-size=\"sm\"]": {
+      "min-height": "2rem",
+      "padding": "var(--avrel-space-1) var(--avrel-space-2)",
+      "font-size": "var(--avrel-text-xs)"
+    },
+    ".avrel-button:disabled": {
+      "opacity": "var(--avrel-disabled-opacity)",
+      "cursor": "not-allowed"
+    },
+    ":where(.avrel-theme, .avrel-dialog, .avrel-popover, [data-avrel-component]) :is(button, a, input, textarea, select, pre, [tabindex], [role=\"log\"]):focus-visible, :is(.avrel-button, .avrel-field):focus-visible": {
+      "outline": "var(--avrel-focus-width) solid var(--avrel-ring)",
+      "outline-offset": "var(--avrel-focus-width)"
+    },
+    ".avrel-field, [data-avrel-component] :is(input, textarea, select), [data-avrel-theme] :is(input, textarea, select)": {
+      "font-size": "max(16px, 1em)"
+    },
+    ".avrel-field": {
+      "display": "block",
+      "width": "100%",
+      "min-width": "0",
+      "min-height": "var(--avrel-control-size)",
+      "padding": "var(--avrel-space-2) var(--avrel-space-3)",
+      "border": "var(--avrel-border-width) solid var(--avrel-border-strong)",
+      "border-radius": "var(--avrel-radius-md)",
+      "background": "var(--avrel-surface-elevated)",
+      "color": "var(--avrel-fg)",
+      "font-family": "inherit",
+      "line-height": "var(--avrel-line-height)"
+    },
+    ".avrel-field::placeholder": {
+      "color": "var(--avrel-fg-subtle)",
+      "opacity": "1"
+    },
+    ".avrel-field:disabled": {
+      "opacity": "var(--avrel-disabled-opacity)",
+      "cursor": "not-allowed"
+    },
+    ".avrel-skeleton": {
+      "height": "2.5rem",
+      "margin-block": "var(--avrel-space-2)",
+      "border-radius": "var(--avrel-radius-md)",
+      "background": "var(--avrel-surface-subtle)",
+      "animation": "avrel-pulse 1.4s ease-in-out infinite alternate"
+    },
+    "@keyframes avrel-pulse": {
+      "from": {
+        "opacity": "0.55"
+      },
+      "to": {
+        "opacity": "1"
+      }
+    },
+    ".avrel-collapsible": {
+      "min-width": "0"
+    },
+    ".avrel-collapsible__trigger": {
+      "padding": "var(--avrel-space-2) 0",
+      "border": "0",
+      "background": "transparent",
+      "color": "var(--avrel-fg)",
+      "font": "inherit",
+      "cursor": "pointer",
+      "text-align": "start"
+    },
+    ".avrel-collapsible__content": {
+      "color": "var(--avrel-fg-muted)"
+    },
+    ".avrel-dialog__overlay": {
+      "position": "fixed",
+      "inset": "0",
+      "z-index": "var(--avrel-z-gate-backdrop)",
+      "background": "var(--avrel-overlay)"
+    },
+    ".avrel-dialog__overlay[data-variant=\"drawer\"]": {
+      "z-index": "var(--avrel-z-sheet-backdrop)"
+    },
+    ".avrel-dialog": {
+      "position": "fixed",
+      "top": "calc(var(--avrel-viewport-top) + var(--avrel-viewport-height) / 2)",
+      "left": "50%",
+      "z-index": "var(--avrel-z-gate)",
+      "transform": "translate(-50%, -50%)",
+      "width": "calc(100% - 2 * var(--avrel-space-4))",
+      "max-width": "32rem",
+      "max-height": "calc(\n    var(--avrel-viewport-height) - var(--avrel-safe-top) - var(--avrel-safe-bottom) - 2 *\n      var(--avrel-space-4)\n  )",
+      "overflow": "auto",
+      "padding": "var(--avrel-space-5)",
+      "padding-inline-end": "calc(var(--avrel-space-5) + var(--avrel-safe-right))",
+      "border": "var(--avrel-border-width) solid var(--avrel-border)",
+      "border-radius": "var(--avrel-radius-lg)",
+      "background": "var(--avrel-surface-elevated)",
+      "box-shadow": "var(--avrel-shadow-md)"
+    },
+    ".avrel-dialog[data-variant=\"drawer\"]": {
+      "top": "var(--avrel-viewport-top)",
+      "left": "0",
+      "z-index": "var(--avrel-z-sheet)",
+      "transform": "none",
+      "width": "min(var(--avrel-sidebar-width), calc(100% - var(--avrel-space-8)))",
+      "max-width": "none",
+      "height": "var(--avrel-viewport-height)",
+      "max-height": "var(--avrel-viewport-height)",
+      "padding": "calc(var(--avrel-space-3) + var(--avrel-safe-top)) var(--avrel-space-3)\n    calc(var(--avrel-space-3) + var(--avrel-safe-bottom))\n    calc(var(--avrel-space-3) + var(--avrel-safe-left))",
+      "border-radius": "0",
+      "background": "var(--avrel-surface)",
+      "display": "flex",
+      "flex-direction": "column"
+    },
+    ".avrel-dialog__title": {
+      "margin": "0 0 var(--avrel-space-2)",
+      "padding-inline-end": "var(--avrel-control-size)",
+      "font-size": "var(--avrel-text-lg)"
+    },
+    ".avrel-dialog__description": {
+      "margin": "0 0 var(--avrel-space-4)",
+      "color": "var(--avrel-fg-muted)",
+      "font-size": "var(--avrel-text-sm)"
+    },
+    ".avrel-dialog__close": {
+      "position": "absolute",
+      "top": "calc(var(--avrel-space-3) + var(--avrel-safe-top))",
+      "right": "calc(var(--avrel-space-3) + var(--avrel-safe-right))"
+    },
+    ".avrel-popover": {
+      "z-index": "var(--avrel-z-popover)",
+      "width": "16rem",
+      "max-width": "calc(100vw - 2 * var(--avrel-space-4))",
+      "padding": "var(--avrel-space-3)",
+      "border": "var(--avrel-border-width) solid var(--avrel-border-strong)",
+      "border-radius": "var(--avrel-radius-md)",
+      "background": "var(--avrel-surface-elevated)",
+      "box-shadow": "var(--avrel-shadow-md)",
+      "font-size": "var(--avrel-text-sm)"
+    },
+    ".avrel-tabs": {
+      "min-width": "0"
+    },
+    ".avrel-tabs__list": {
+      "display": "flex",
+      "flex-wrap": "wrap",
+      "gap": "var(--avrel-space-1)",
+      "border-bottom": "var(--avrel-border-width) solid var(--avrel-border)"
+    },
+    ".avrel-tabs__trigger": {
+      "min-height": "var(--avrel-control-size)",
+      "padding": "var(--avrel-space-2) var(--avrel-space-3)",
+      "border": "0",
+      "border-bottom": "var(--avrel-focus-width) solid transparent",
+      "background": "transparent",
+      "color": "var(--avrel-fg-muted)",
+      "font": "inherit",
+      "font-size": "var(--avrel-text-sm)",
+      "cursor": "pointer"
+    },
+    ".avrel-tabs__trigger[data-state=\"active\"]": {
+      "border-bottom-color": "var(--avrel-accent)",
+      "color": "var(--avrel-fg)"
+    },
+    ".avrel-tabs__content": {
+      "padding-block": "var(--avrel-space-3)"
+    },
+    ".avrel-radio-group": {
+      "display": "flex",
+      "flex-direction": "column",
+      "gap": "var(--avrel-space-2)"
+    },
+    ".avrel-checkbox, .avrel-radio": {
+      "display": "inline-flex",
+      "flex": "none",
+      "align-items": "center",
+      "justify-content": "center",
+      "width": "1.25rem",
+      "height": "1.25rem",
+      "padding": "0",
+      "border": "var(--avrel-border-width) solid var(--avrel-border-strong)",
+      "background": "var(--avrel-surface-elevated)",
+      "color": "var(--avrel-accent-fg)",
+      "cursor": "pointer"
+    },
+    ".avrel-checkbox": {
+      "border-radius": "var(--avrel-radius-sm)"
+    },
+    ".avrel-radio": {
+      "border-radius": "var(--avrel-radius-full)"
+    },
+    ".avrel-checkbox[data-state=\"checked\"], .avrel-radio[data-state=\"checked\"]": {
+      "border-color": "var(--avrel-accent)",
+      "background": "var(--avrel-accent)"
+    },
+    ".avrel-checkbox:disabled, .avrel-radio:disabled": {
+      "opacity": "var(--avrel-disabled-opacity)",
+      "cursor": "not-allowed"
+    },
+    ".avrel-checkbox__indicator": {
+      "display": "flex"
+    },
+    ".avrel-radio__indicator": {
+      "width": "0.5rem",
+      "height": "0.5rem",
+      "border-radius": "var(--avrel-radius-full)",
+      "background": "var(--avrel-accent-fg)"
+    },
+    ".avrel-scroll-area": {
+      "overflow": "hidden",
+      "border-radius": "var(--avrel-radius-md)"
+    },
+    ".avrel-scroll-area__viewport": {
+      "width": "100%",
+      "height": "100%"
+    },
+    ".avrel-scroll-area__scrollbar": {
+      "display": "flex",
+      "padding": "2px",
+      "touch-action": "none",
+      "user-select": "none"
+    },
+    ".avrel-scroll-area__scrollbar[data-orientation=\"vertical\"]": {
+      "width": "0.5rem"
+    },
+    ".avrel-scroll-area__scrollbar[data-orientation=\"horizontal\"]": {
+      "flex-direction": "column",
+      "height": "0.5rem"
+    },
+    ".avrel-scroll-area__thumb": {
+      "flex": "1",
+      "border-radius": "var(--avrel-radius-full)",
+      "background": "var(--avrel-border-strong)"
+    },
+    "@media (prefers-reduced-motion: reduce)": {
+      ".avrel-skeleton": {
+        "animation": "none"
+      },
+      ".avrel-panel-trigger::before": {
+        "transition": "none"
+      },
+      ".avrel-status-badge__dot[data-pulse=\"true\"], .avrel-spinner": {
+        "animation": "none"
+      },
+      ":root, [data-avrel-theme], [data-avrel-preset]": {
+        "--avrel-duration-fast": "0ms",
+        "--avrel-duration-normal": "0ms",
+        "--avrel-duration-caret": "0ms"
+      },
+      ".avrel-streaming-message__caret": {
+        "animation": "none"
+      }
+    },
+    ".avrel-panel": {
+      "box-sizing": "border-box",
+      "display": "flex",
+      "flex-direction": "column",
+      "gap": "var(--avrel-space-3)",
+      "width": "100%",
+      "min-width": "0",
+      "padding": "var(--avrel-space-4)",
+      "border": "var(--avrel-border-width) solid var(--avrel-border)",
+      "border-radius": "var(--avrel-radius-lg)",
+      "background": "var(--avrel-surface-elevated)",
+      "color": "var(--avrel-fg)",
+      "font-family": "var(--avrel-font-body)",
+      "font-size": "var(--avrel-text-sm)",
+      "line-height": "var(--avrel-line-height)",
+      "overflow-wrap": "anywhere"
+    },
+    ".avrel-panel *, .avrel-panel *::before, .avrel-panel *::after": {
+      "box-sizing": "border-box"
+    },
+    ".avrel-panel[data-state=\"error\"], .avrel-panel[data-state=\"failed\"]": {
+      "border-color": "var(--avrel-status-error-border)"
+    },
+    ".avrel-panel-header": {
+      "display": "flex",
+      "flex-wrap": "wrap",
+      "align-items": "center",
+      "justify-content": "space-between",
+      "gap": "var(--avrel-space-2)",
+      "min-width": "0"
+    },
+    ".avrel-panel-title": {
+      "margin": "0",
+      "min-width": "0",
+      "color": "var(--avrel-fg)",
+      "font-size": "var(--avrel-text-md)",
+      "font-weight": "var(--avrel-font-semibold)",
+      "line-height": "var(--avrel-line-height-tight)"
+    },
+    ".avrel-panel-body": {
+      "display": "flex",
+      "flex-direction": "column",
+      "gap": "var(--avrel-space-3)",
+      "min-width": "0"
+    },
+    ".avrel-panel-body[data-disclosure]": {
+      "padding-top": "var(--avrel-space-3)"
+    },
+    ".avrel-panel-trigger": {
+      "display": "flex",
+      "flex-wrap": "wrap",
+      "align-items": "center",
+      "gap": "var(--avrel-space-2)",
+      "width": "100%",
+      "min-width": "0",
+      "min-height": "2rem",
+      "padding": "0",
+      "border-radius": "var(--avrel-radius-sm)",
+      "color": "var(--avrel-fg)",
+      "font-weight": "var(--avrel-font-medium)",
+      "text-align": "start",
+      "overflow-wrap": "anywhere"
+    },
+    ".avrel-panel-trigger::before": {
+      "content": "\"\"",
+      "flex": "none",
+      "width": "0.45rem",
+      "height": "0.45rem",
+      "margin-inline": "0.15rem",
+      "border-right": "var(--avrel-focus-width) solid var(--avrel-fg-muted)",
+      "border-bottom": "var(--avrel-focus-width) solid var(--avrel-fg-muted)",
+      "transform": "rotate(-45deg)",
+      "transition": "transform var(--avrel-duration-fast) var(--avrel-easing)"
+    },
+    ".avrel-panel-trigger[data-state=\"open\"]::before": {
+      "transform": "rotate(45deg)"
+    },
+    ".avrel-panel-text": {
+      "margin": "0",
+      "color": "var(--avrel-fg-muted)",
+      "white-space": "pre-wrap",
+      "overflow-wrap": "anywhere"
+    },
+    ".avrel-panel-label": {
+      "margin": "0",
+      "color": "var(--avrel-fg-muted)",
+      "font-family": "var(--avrel-font-meta)",
+      "font-size": "var(--avrel-text-xs)",
+      "font-weight": "var(--avrel-font-medium)"
+    },
+    ".avrel-panel-actions": {
+      "display": "flex",
+      "flex-wrap": "wrap",
+      "align-items": "center",
+      "gap": "var(--avrel-space-2)",
+      "min-width": "0"
+    },
+    ".avrel-panel-actions[data-align=\"end\"]": {
+      "justify-content": "flex-end"
+    },
+    ".avrel-panel-code": {
+      "margin": "0",
+      "min-width": "0",
+      "max-width": "100%",
+      "padding": "var(--avrel-space-3)",
+      "overflow": "auto",
+      "border": "var(--avrel-border-width) solid var(--avrel-border)",
+      "border-radius": "var(--avrel-radius-md)",
+      "background": "var(--avrel-surface)",
+      "color": "var(--avrel-fg)",
+      "font-family": "var(--avrel-font-mono)",
+      "font-size": "var(--avrel-text-xs)",
+      "white-space": "pre-wrap",
+      "overflow-wrap": "anywhere"
+    },
+    ".avrel-panel-summary": {
+      "display": "grid",
+      "grid-template-columns": "minmax(0, 1fr) minmax(0, 2fr)",
+      "gap": "var(--avrel-space-2) var(--avrel-space-3)",
+      "margin": "0"
+    },
+    ".avrel-panel-summary dt": {
+      "color": "var(--avrel-fg-muted)"
+    },
+    ".avrel-panel-summary dd": {
+      "margin": "0",
+      "min-width": "0",
+      "white-space": "pre-wrap",
+      "overflow-wrap": "anywhere"
+    },
+    ".avrel-status-badge": {
+      "display": "inline-flex",
+      "align-items": "center",
+      "gap": "var(--avrel-space-1)",
+      "max-width": "100%",
+      "padding": "0.1rem var(--avrel-space-2)",
+      "border": "var(--avrel-border-width) solid var(--avrel-border)",
+      "border-radius": "var(--avrel-radius-full)",
+      "background": "var(--avrel-surface-subtle)",
+      "color": "var(--avrel-fg-muted)",
+      "font-family": "var(--avrel-font-meta)",
+      "font-size": "var(--avrel-text-xs)",
+      "font-weight": "var(--avrel-font-medium)",
+      "line-height": "var(--avrel-line-height)"
+    },
+    ".avrel-status-badge__dot": {
+      "flex": "none",
+      "width": "0.4rem",
+      "height": "0.4rem",
+      "border-radius": "var(--avrel-radius-full)",
+      "background": "currentColor"
+    },
+    ".avrel-status-badge[data-tone=\"running\"]": {
+      "color": "var(--avrel-status-running)",
+      "background": "var(--avrel-status-running-bg)",
+      "border-color": "var(--avrel-status-running-border)"
+    },
+    ".avrel-status-badge[data-tone=\"success\"]": {
+      "color": "var(--avrel-status-success)",
+      "background": "var(--avrel-status-success-bg)",
+      "border-color": "var(--avrel-status-success-border)"
+    },
+    ".avrel-status-badge[data-tone=\"warn\"]": {
+      "color": "var(--avrel-status-warn)",
+      "background": "var(--avrel-status-warn-bg)",
+      "border-color": "var(--avrel-status-warn-border)"
+    },
+    ".avrel-status-badge[data-tone=\"error\"]": {
+      "color": "var(--avrel-status-error)",
+      "background": "var(--avrel-status-error-bg)",
+      "border-color": "var(--avrel-status-error-border)"
+    },
+    ".avrel-status-badge__dot[data-pulse=\"true\"], .avrel-spinner": {
+      "animation": "avrel-pulse var(--avrel-duration-caret) ease-in-out infinite alternate"
+    },
+    ".avrel-spinner": {
+      "display": "inline-block",
+      "flex": "none",
+      "width": "0.75rem",
+      "height": "0.75rem",
+      "border": "var(--avrel-focus-width) solid currentColor",
+      "border-right-color": "transparent",
+      "border-radius": "var(--avrel-radius-full)",
+      "animation": "avrel-spin var(--avrel-duration-caret) linear infinite"
+    },
+    "@keyframes avrel-spin": {
+      "to": {
+        "transform": "rotate(360deg)"
+      }
+    },
+    ".avrel-error-banner": {
+      "padding": "var(--avrel-space-2) var(--avrel-space-3)",
+      "border": "var(--avrel-border-width) solid var(--avrel-status-error-border)",
+      "border-radius": "var(--avrel-radius-md)",
+      "background": "var(--avrel-status-error-bg)",
+      "color": "var(--avrel-status-error)",
+      "overflow-wrap": "anywhere"
+    },
+    ".avrel-form-field": {
+      "display": "flex",
+      "flex-direction": "column",
+      "gap": "var(--avrel-space-1)",
+      "min-width": "0",
+      "margin": "0",
+      "padding": "0",
+      "border": "0"
+    },
+    ".avrel-form-field__label": {
+      "padding": "0",
+      "color": "var(--avrel-fg)",
+      "font-size": "var(--avrel-text-sm)",
+      "font-weight": "var(--avrel-font-medium)"
+    },
+    ".avrel-form-field__error": {
+      "margin": "0",
+      "color": "var(--avrel-status-error)",
+      "font-size": "var(--avrel-text-sm)"
+    },
+    ".avrel-field[aria-invalid=\"true\"]": {
+      "border-color": "var(--avrel-status-error-border)"
+    },
+    ".avrel-panel textarea.avrel-field": {
+      "resize": "vertical"
+    },
+    ".avrel-button[aria-disabled=\"true\"]": {
+      "opacity": "var(--avrel-disabled-opacity)",
+      "cursor": "not-allowed"
+    },
+    ".avrel-choice": {
+      "display": "flex",
+      "align-items": "flex-start",
+      "gap": "var(--avrel-space-3)",
+      "min-width": "0",
+      "padding": "var(--avrel-space-2) var(--avrel-space-3)",
+      "border": "var(--avrel-border-width) solid var(--avrel-border)",
+      "border-radius": "var(--avrel-radius-md)",
+      "background": "var(--avrel-surface)"
+    },
+    ".avrel-choice[data-selected=\"true\"]": {
+      "border-color": "var(--avrel-accent)",
+      "background": "var(--avrel-accent-soft)"
+    },
+    ".avrel-choice > :is(.avrel-checkbox, .avrel-radio)": {
+      "margin-top": "0.15rem"
+    },
+    ".avrel-choice__label": {
+      "flex": "1",
+      "min-width": "0",
+      "cursor": "pointer"
+    },
+    ".avrel-choice__description": {
+      "display": "block",
+      "color": "var(--avrel-fg-muted)",
+      "font-size": "var(--avrel-text-xs)"
+    },
+    ".avrel-dialog.avrel-gate": {
+      "max-width": "40rem",
+      "padding-top": "calc(var(--avrel-space-5) + var(--avrel-control-size))",
+      "background": "var(--avrel-surface-elevated)"
+    },
+    ".avrel-gate > .avrel-panel": {
+      "padding": "0",
+      "border": "0"
+    },
+    "@media (max-width: 767px)": {
+      ".avrel-panel": {
+        "padding": "var(--avrel-space-3)"
+      },
+      ".avrel-dialog.avrel-gate": {
+        "padding": "calc(var(--avrel-space-3) + var(--avrel-control-size)) var(--avrel-space-3)\n      var(--avrel-space-3)"
+      },
+      ".avrel-panel-summary": {
+        "grid-template-columns": "minmax(0, 1fr)",
+        "gap": "var(--avrel-space-1)"
+      },
+      ".avrel-panel-summary dd:not(:last-child)": {
+        "margin-bottom": "var(--avrel-space-2)"
+      }
+    },
+    ".avrel-panel .avrel-button:not(.avrel-panel-trigger):not([role=\"tab\"])": {
+      "flex-shrink": "0",
+      "max-width": "100%",
+      "overflow-wrap": "normal"
+    },
+    ":root, [data-avrel-theme], [data-avrel-preset]": {
+      "--avrel-duration-fast": "120ms",
+      "--avrel-duration-normal": "200ms",
+      "--avrel-duration-caret": "1s",
+      "--avrel-easing": "cubic-bezier(0.2, 0, 0, 1)",
+      "--avrel-space-1": "0.25rem",
+      "--avrel-space-2": "0.5rem",
+      "--avrel-space-3": "0.75rem",
+      "--avrel-space-4": "1rem",
+      "--avrel-space-5": "1.25rem",
+      "--avrel-space-6": "1.5rem",
+      "--avrel-space-8": "2rem",
+      "--avrel-text-xs": "0.75rem",
+      "--avrel-text-sm": "0.875rem",
+      "--avrel-text-md": "1rem",
+      "--avrel-text-lg": "1.125rem",
+      "--avrel-text-xl": "1.375rem",
+      "--avrel-line-height": "1.6",
+      "--avrel-line-height-tight": "1.3",
+      "--avrel-font-regular": "400",
+      "--avrel-font-medium": "500",
+      "--avrel-font-semibold": "650",
+      "--avrel-border-width": "1px",
+      "--avrel-focus-width": "2px",
+      "--avrel-control-size": "2.5rem",
+      "--avrel-content-width": "48rem",
+      "--avrel-sidebar-width": "18rem",
+      "--avrel-sidebar-rail-width": "3.75rem",
+      "--avrel-composer-max-height": "12rem",
+      "--avrel-thread-height": "32rem",
+      "--avrel-disabled-opacity": "0.5",
+      "--avrel-safe-top": "env(safe-area-inset-top, 0px)",
+      "--avrel-safe-right": "env(safe-area-inset-right, 0px)",
+      "--avrel-safe-bottom": "env(safe-area-inset-bottom, 0px)",
+      "--avrel-safe-left": "env(safe-area-inset-left, 0px)",
+      "--avrel-viewport-height": "100dvh",
+      "--avrel-viewport-top": "0px",
+      "--avrel-bottom-bar-height": "0px",
+      "--avrel-z-content": "0",
+      "--avrel-z-sticky": "10",
+      "--avrel-z-nav": "20",
+      "--avrel-z-sheet-backdrop": "30",
+      "--avrel-z-sheet": "40",
+      "--avrel-z-popover": "50",
+      "--avrel-z-gate-backdrop": "60",
+      "--avrel-z-gate": "70",
+      "--avrel-z-toast": "80"
+    },
+    ":root:not([data-avrel-theme], [data-avrel-preset]), [data-avrel-theme=\"minimal\"], [data-avrel-preset=\"minimal\"]": {
+      "color-scheme": "light",
+      "--avrel-bg": "#ffffff",
+      "--avrel-surface": "#f8fafc",
+      "--avrel-surface-elevated": "#ffffff",
+      "--avrel-surface-subtle": "#f1f5f9",
+      "--avrel-border": "#e2e8f0",
+      "--avrel-border-strong": "#64748b",
+      "--avrel-ring": "#2563eb",
+      "--avrel-fg": "#0f172a",
+      "--avrel-fg-muted": "#475569",
+      "--avrel-fg-subtle": "#526077",
+      "--avrel-accent": "#0f172a",
+      "--avrel-accent-fg": "#ffffff",
+      "--avrel-accent-soft": "#e2e8f0",
+      "--avrel-status-running": "#1d4ed8",
+      "--avrel-status-running-bg": "#eff6ff",
+      "--avrel-status-running-border": "#2563eb",
+      "--avrel-status-success": "#166534",
+      "--avrel-status-success-bg": "#f0fdf4",
+      "--avrel-status-success-border": "#15803d",
+      "--avrel-status-warn": "#92400e",
+      "--avrel-status-warn-bg": "#fffbeb",
+      "--avrel-status-warn-border": "#b45309",
+      "--avrel-status-error": "#b91c1c",
+      "--avrel-status-error-bg": "#fef2f2",
+      "--avrel-status-error-border": "#dc2626",
+      "--avrel-syntax-keyword": "#7e22ce",
+      "--avrel-syntax-string": "#166534",
+      "--avrel-syntax-comment": "#526077",
+      "--avrel-syntax-number": "#9a3412",
+      "--avrel-syntax-function": "#1d4ed8",
+      "--avrel-syntax-type": "#115e59",
+      "--avrel-overlay": "rgb(0 0 0 / 55%)",
+      "--avrel-shadow-sm": "0 1px 2px rgb(0 0 0 / 8%)",
+      "--avrel-shadow-md": "0 8px 24px rgb(0 0 0 / 14%)",
+      "--avrel-radius-sm": "0.375rem",
+      "--avrel-radius-md": "0.5rem",
+      "--avrel-radius-lg": "0.75rem",
+      "--avrel-radius-full": "999px",
+      "--avrel-font-sans": "\"Inter\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "--avrel-font-mono": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+      "--avrel-font-body": "\"Inter\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "--avrel-font-meta": "\"Inter\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "--avrel-message-gap": "1.5rem"
+    },
+    "[data-avrel-theme=\"minimal\"][data-avrel-mode=\"dark\"], [data-avrel-preset=\"minimal\"][data-avrel-mode=\"dark\"], :root:not([data-avrel-theme], [data-avrel-preset])[data-avrel-mode=\"dark\"]": {
+      "color-scheme": "dark",
+      "--avrel-bg": "#0b0f19",
+      "--avrel-surface": "#111827",
+      "--avrel-surface-elevated": "#1a2233",
+      "--avrel-surface-subtle": "#151d2c",
+      "--avrel-border": "#2b3648",
+      "--avrel-border-strong": "#94a3b8",
+      "--avrel-ring": "#93c5fd",
+      "--avrel-fg": "#f8fafc",
+      "--avrel-fg-muted": "#cbd5e1",
+      "--avrel-fg-subtle": "#a8b4c5",
+      "--avrel-accent": "#f8fafc",
+      "--avrel-accent-fg": "#0f172a",
+      "--avrel-accent-soft": "#263247",
+      "--avrel-status-running": "#93c5fd",
+      "--avrel-status-running-bg": "#132440",
+      "--avrel-status-running-border": "#60a5fa",
+      "--avrel-status-success": "#86efac",
+      "--avrel-status-success-bg": "#102d1d",
+      "--avrel-status-success-border": "#4ade80",
+      "--avrel-status-warn": "#fcd34d",
+      "--avrel-status-warn-bg": "#382a10",
+      "--avrel-status-warn-border": "#fbbf24",
+      "--avrel-status-error": "#fca5a5",
+      "--avrel-status-error-bg": "#3d1818",
+      "--avrel-status-error-border": "#f87171",
+      "--avrel-syntax-keyword": "#e9b8ff",
+      "--avrel-syntax-string": "#86efac",
+      "--avrel-syntax-comment": "#b0b8c4",
+      "--avrel-syntax-number": "#fdba74",
+      "--avrel-syntax-function": "#93c5fd",
+      "--avrel-syntax-type": "#5eead4",
+      "--avrel-overlay": "rgb(0 0 0 / 55%)",
+      "--avrel-shadow-sm": "0 1px 2px rgb(0 0 0 / 40%)",
+      "--avrel-shadow-md": "0 8px 24px rgb(0 0 0 / 50%)",
+      "--avrel-radius-sm": "0.375rem",
+      "--avrel-radius-md": "0.5rem",
+      "--avrel-radius-lg": "0.75rem",
+      "--avrel-radius-full": "999px",
+      "--avrel-font-sans": "\"Inter\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "--avrel-font-mono": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+      "--avrel-font-body": "\"Inter\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "--avrel-font-meta": "\"Inter\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "--avrel-message-gap": "1.5rem"
+    },
+    "@media (prefers-color-scheme: dark)": {
+      "[data-avrel-theme=\"minimal\"][data-avrel-mode=\"system\"], [data-avrel-preset=\"minimal\"][data-avrel-mode=\"system\"], :root:not([data-avrel-theme], [data-avrel-preset])[data-avrel-mode=\"system\"]": {
+        "color-scheme": "dark",
+        "--avrel-bg": "#0b0f19",
+        "--avrel-surface": "#111827",
+        "--avrel-surface-elevated": "#1a2233",
+        "--avrel-surface-subtle": "#151d2c",
+        "--avrel-border": "#2b3648",
+        "--avrel-border-strong": "#94a3b8",
+        "--avrel-ring": "#93c5fd",
+        "--avrel-fg": "#f8fafc",
+        "--avrel-fg-muted": "#cbd5e1",
+        "--avrel-fg-subtle": "#a8b4c5",
+        "--avrel-accent": "#f8fafc",
+        "--avrel-accent-fg": "#0f172a",
+        "--avrel-accent-soft": "#263247",
+        "--avrel-status-running": "#93c5fd",
+        "--avrel-status-running-bg": "#132440",
+        "--avrel-status-running-border": "#60a5fa",
+        "--avrel-status-success": "#86efac",
+        "--avrel-status-success-bg": "#102d1d",
+        "--avrel-status-success-border": "#4ade80",
+        "--avrel-status-warn": "#fcd34d",
+        "--avrel-status-warn-bg": "#382a10",
+        "--avrel-status-warn-border": "#fbbf24",
+        "--avrel-status-error": "#fca5a5",
+        "--avrel-status-error-bg": "#3d1818",
+        "--avrel-status-error-border": "#f87171",
+        "--avrel-syntax-keyword": "#e9b8ff",
+        "--avrel-syntax-string": "#86efac",
+        "--avrel-syntax-comment": "#b0b8c4",
+        "--avrel-syntax-number": "#fdba74",
+        "--avrel-syntax-function": "#93c5fd",
+        "--avrel-syntax-type": "#5eead4",
+        "--avrel-overlay": "rgb(0 0 0 / 55%)",
+        "--avrel-shadow-sm": "0 1px 2px rgb(0 0 0 / 40%)",
+        "--avrel-shadow-md": "0 8px 24px rgb(0 0 0 / 50%)",
+        "--avrel-radius-sm": "0.375rem",
+        "--avrel-radius-md": "0.5rem",
+        "--avrel-radius-lg": "0.75rem",
+        "--avrel-radius-full": "999px",
+        "--avrel-font-sans": "\"Inter\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "--avrel-font-mono": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+        "--avrel-font-body": "\"Inter\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "--avrel-font-meta": "\"Inter\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "--avrel-message-gap": "1.5rem"
+      },
+      "[data-avrel-mode=\"system\"] .avrel-code-block__token[data-custom=\"true\"]": {
+        "color": "var(--avrel-code-dark, var(--avrel-fg))"
+      }
+    },
+    ".avrel-streaming-message": {
+      "min-width": "0",
+      "max-width": "100%",
+      "color": "var(--avrel-fg)",
+      "font-family": "var(--avrel-font-body)",
+      "line-height": "var(--avrel-line-height)",
+      "overflow-wrap": "anywhere"
+    },
+    ".avrel-streaming-message > :first-child": {
+      "margin-top": "0"
+    },
+    ".avrel-streaming-message :is(p, ul, ol, blockquote, .avrel-streaming-message__table)": {
+      "margin-block": "0 var(--avrel-space-3)"
+    },
+    ".avrel-streaming-message :is(ul, ol)": {
+      "padding-inline-start": "var(--avrel-space-6)"
+    },
+    ".avrel-streaming-message :is(h1, h2, h3, h4, h5, h6)": {
+      "margin-block": "var(--avrel-space-4) var(--avrel-space-2)",
+      "line-height": "var(--avrel-line-height-tight)",
+      "font-weight": "var(--avrel-font-semibold)"
+    },
+    ".avrel-streaming-message h1": {
+      "font-size": "var(--avrel-text-xl)"
+    },
+    ".avrel-streaming-message h2": {
+      "font-size": "var(--avrel-text-lg)"
+    },
+    ".avrel-streaming-message :is(h3, h4, h5, h6)": {
+      "font-size": "var(--avrel-text-md)"
+    },
+    ".avrel-streaming-message a": {
+      "color": "var(--avrel-accent)",
+      "text-decoration": "underline",
+      "text-underline-offset": "0.15em"
+    },
+    ".avrel-streaming-message blockquote": {
+      "padding-inline-start": "var(--avrel-space-4)",
+      "border-inline-start": "3px solid var(--avrel-border-strong)",
+      "color": "var(--avrel-fg-muted)"
+    },
+    ".avrel-streaming-message hr": {
+      "border": "0",
+      "border-top": "var(--avrel-border-width) solid var(--avrel-border)",
+      "margin-block": "var(--avrel-space-4)"
+    },
+    ".avrel-streaming-message img": {
+      "max-width": "100%",
+      "height": "auto",
+      "border-radius": "var(--avrel-radius-md)"
+    },
+    ".avrel-streaming-message__inline-code": {
+      "padding": "0.1em 0.3em",
+      "border-radius": "var(--avrel-radius-sm)",
+      "background": "var(--avrel-surface-subtle)",
+      "font-family": "var(--avrel-font-mono)",
+      "font-size": "0.9em"
+    },
+    ".avrel-streaming-message__table": {
+      "max-width": "100%",
+      "overflow-x": "auto"
+    },
+    ".avrel-streaming-message table": {
+      "width": "100%",
+      "border-collapse": "collapse",
+      "font-size": "var(--avrel-text-sm)"
+    },
+    ".avrel-streaming-message :is(th, td)": {
+      "padding": "var(--avrel-space-2) var(--avrel-space-3)",
+      "border": "var(--avrel-border-width) solid var(--avrel-border)",
+      "text-align": "start"
+    },
+    ".avrel-streaming-message th": {
+      "background": "var(--avrel-surface-subtle)"
+    },
+    ".avrel-streaming-message [data-align=\"center\"]": {
+      "text-align": "center"
+    },
+    ".avrel-streaming-message [data-align=\"right\"]": {
+      "text-align": "right"
+    },
+    ".avrel-streaming-message__task": {
+      "margin-inline-end": "var(--avrel-space-2)",
+      "accent-color": "var(--avrel-accent)"
+    },
+    ".avrel-streaming-message__citation": {
+      "display": "inline-flex",
+      "align-items": "center",
+      "justify-content": "center",
+      "min-width": "1.25rem",
+      "min-height": "1.25rem",
+      "margin-inline": "0.15em",
+      "padding": "0 var(--avrel-space-1)",
+      "border": "var(--avrel-border-width) solid var(--avrel-border-strong)",
+      "border-radius": "var(--avrel-radius-sm)",
+      "background": "var(--avrel-accent-soft)",
+      "color": "var(--avrel-fg)",
+      "font-family": "var(--avrel-font-meta)",
+      "font-size": "var(--avrel-text-xs)",
+      "line-height": "1",
+      "vertical-align": "0.15em",
+      "cursor": "pointer"
+    },
+    ".avrel-streaming-message__caret": {
+      "display": "inline-block",
+      "width": "0.5em",
+      "height": "1em",
+      "vertical-align": "text-bottom",
+      "background": "var(--avrel-accent)",
+      "animation": "avrel-caret var(--avrel-duration-caret) steps(2, start) infinite"
+    },
+    "@keyframes avrel-caret": {
+      "to": {
+        "visibility": "hidden"
+      }
+    },
+    ".avrel-streaming-message__error": {
+      "display": "flex",
+      "flex-wrap": "wrap",
+      "align-items": "center",
+      "justify-content": "space-between",
+      "gap": "var(--avrel-space-2)",
+      "margin-top": "var(--avrel-space-2)",
+      "padding": "var(--avrel-space-3)",
+      "border": "var(--avrel-border-width) solid var(--avrel-status-error-border)",
+      "border-radius": "var(--avrel-radius-md)",
+      "background": "var(--avrel-status-error-bg)",
+      "color": "var(--avrel-status-error)",
+      "font-size": "var(--avrel-text-sm)"
+    },
+    ".avrel-streaming-message__code": {
+      "min-width": "0",
+      "margin-block": "var(--avrel-space-3)"
+    },
+    ".avrel-code-block": {
+      "min-width": "0",
+      "max-width": "100%",
+      "overflow": "hidden",
+      "border": "var(--avrel-border-width) solid var(--avrel-border)",
+      "border-radius": "var(--avrel-radius-md)",
+      "background": "var(--avrel-surface)"
+    },
+    ".avrel-code-block__header": {
+      "display": "flex",
+      "align-items": "center",
+      "justify-content": "space-between",
+      "gap": "var(--avrel-space-2)",
+      "padding": "var(--avrel-space-1) var(--avrel-space-2) var(--avrel-space-1) var(--avrel-space-3)",
+      "border-bottom": "var(--avrel-border-width) solid var(--avrel-border)",
+      "color": "var(--avrel-fg-muted)",
+      "font-family": "var(--avrel-font-mono)",
+      "font-size": "var(--avrel-text-xs)"
+    },
+    ".avrel-code-block__language": {
+      "min-width": "0",
+      "overflow-wrap": "anywhere"
+    },
+    ".avrel-code-block__pre": {
+      "margin": "0",
+      "padding": "var(--avrel-space-3)",
+      "overflow": "auto",
+      "color": "var(--avrel-fg)",
+      "font-family": "var(--avrel-font-mono)",
+      "font-size": "var(--avrel-text-sm)",
+      "line-height": "var(--avrel-line-height)",
+      "tab-size": "2",
+      "white-space": "pre",
+      "overflow-wrap": "normal"
+    },
+    ".avrel-code-block__token[data-syntax=\"keyword\"]": {
+      "color": "var(--avrel-syntax-keyword)"
+    },
+    ".avrel-code-block__token[data-syntax=\"string\"]": {
+      "color": "var(--avrel-syntax-string)"
+    },
+    ".avrel-code-block__token[data-syntax=\"comment\"]": {
+      "color": "var(--avrel-syntax-comment)"
+    },
+    ".avrel-code-block__token[data-syntax=\"number\"]": {
+      "color": "var(--avrel-syntax-number)"
+    },
+    ".avrel-code-block__token[data-syntax=\"function\"]": {
+      "color": "var(--avrel-syntax-function)"
+    },
+    ".avrel-code-block__token[data-syntax=\"type\"]": {
+      "color": "var(--avrel-syntax-type)"
+    },
+    ".avrel-code-block__token[data-custom=\"true\"]": {
+      "color": "var(--avrel-code-light, var(--avrel-fg))"
+    },
+    "[data-avrel-mode=\"dark\"] .avrel-code-block__token[data-custom=\"true\"]": {
+      "color": "var(--avrel-code-dark, var(--avrel-fg))"
+    }
+  },
+  "docs": "Import the project's global stylesheet from the application entry point to load Avrel styles.",
+  "cssVars": {
+    "theme": {
+      "color-avrel-bg": "var(--avrel-bg)",
+      "color-avrel-surface": "var(--avrel-surface)",
+      "color-avrel-surface-elevated": "var(--avrel-surface-elevated)",
+      "color-avrel-surface-subtle": "var(--avrel-surface-subtle)",
+      "color-avrel-border": "var(--avrel-border)",
+      "color-avrel-border-strong": "var(--avrel-border-strong)",
+      "color-avrel-ring": "var(--avrel-ring)",
+      "color-avrel-fg": "var(--avrel-fg)",
+      "color-avrel-fg-muted": "var(--avrel-fg-muted)",
+      "color-avrel-fg-subtle": "var(--avrel-fg-subtle)",
+      "color-avrel-accent": "var(--avrel-accent)",
+      "color-avrel-accent-fg": "var(--avrel-accent-fg)",
+      "color-avrel-accent-soft": "var(--avrel-accent-soft)",
+      "color-avrel-status-running": "var(--avrel-status-running)",
+      "color-avrel-status-running-bg": "var(--avrel-status-running-bg)",
+      "color-avrel-status-running-border": "var(--avrel-status-running-border)",
+      "color-avrel-status-success": "var(--avrel-status-success)",
+      "color-avrel-status-success-bg": "var(--avrel-status-success-bg)",
+      "color-avrel-status-success-border": "var(--avrel-status-success-border)",
+      "color-avrel-status-error": "var(--avrel-status-error)",
+      "color-avrel-status-error-bg": "var(--avrel-status-error-bg)",
+      "color-avrel-status-error-border": "var(--avrel-status-error-border)",
+      "color-avrel-status-warn": "var(--avrel-status-warn)",
+      "color-avrel-status-warn-bg": "var(--avrel-status-warn-bg)",
+      "color-avrel-status-warn-border": "var(--avrel-status-warn-border)",
+      "radius-avrel-sm": "var(--avrel-radius-sm)",
+      "radius-avrel-md": "var(--avrel-radius-md)",
+      "radius-avrel-lg": "var(--avrel-radius-lg)",
+      "font-avrel-sans": "var(--avrel-font-sans)",
+      "font-avrel-mono": "var(--avrel-font-mono)",
+      "shadow-avrel-sm": "var(--avrel-shadow-sm)",
+      "shadow-avrel-md": "var(--avrel-shadow-md)",
+      "ease-avrel": "var(--avrel-easing)"
+    }
+  }
+}

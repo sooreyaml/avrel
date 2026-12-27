@@ -12,7 +12,7 @@
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
-    "lint": "turbo run lint",
+    "lint": "turbo run lint && eslint scripts",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "turbo run typecheck",
@@ -21,7 +21,10 @@
     "registry:build": "turbo run registry:build",
     "size": "turbo run size",
     "deps:guard": "node scripts/check-provider-sdks.mjs",
-    "changeset": "changeset"
+    "changeset": "changeset",
+    "registry:check": "tsc -p packages/registry-builder/tsconfig.build.json && node packages/registry-builder/dist/index.js --check",
+    "registry:validate": "tsc -p packages/registry-builder/tsconfig.build.json && node packages/registry-builder/dist/index.js --validate",
+    "test:consumers": "node scripts/smoke-test-consumers.mjs"
   },
   "devDependencies": {
     "@changesets/cli": "^3.2.0",

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avrel-primitive-controls",
+  "type": "registry:lib",
+  "title": "Avrel Primitive Controls",
+  "description": "Shared Avrel Primitive Controls",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.7.3"
+  ],
+  "devDependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "packages/ui/src/primitives/controls.tsx",
+      "content": "\"use client\";\n\nimport {\n  forwardRef,\n  type ButtonHTMLAttributes,\n  type InputHTMLAttributes,\n  type SelectHTMLAttributes,\n  type TextareaHTMLAttributes,\n} from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nexport interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {\n  variant?: \"default\" | \"primary\" | \"ghost\" | \"danger\";\n  size?: \"default\" | \"icon\" | \"sm\";\n}\n\nexport const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(\n  { variant = \"default\", size = \"default\", className, type = \"button\", ...props },\n  ref,\n) {\n  return (\n    <button\n      {...props}\n      ref={ref}\n      type={type}\n      data-avrel-component=\"button\"\n      data-variant={variant}\n      data-size={size}\n      data-state={props.disabled ? \"disabled\" : \"enabled\"}\n      className={cn(\"avrel-button\", className)}\n    />\n  );\n});\n\nexport const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(\n  function Input({ className, ...props }, ref) {\n    return (\n      <input\n        {...props}\n        ref={ref}\n        data-avrel-component=\"input\"\n        className={cn(\"avrel-field\", className)}\n      />\n    );\n  },\n);\n\nexport const Textarea = forwardRef<\n  HTMLTextAreaElement,\n  TextareaHTMLAttributes<HTMLTextAreaElement>\n>(function Textarea({ className, ...props }, ref) {\n  return (\n    <textarea\n      {...props}\n      ref={ref}\n      data-avrel-component=\"textarea\"\n      className={cn(\"avrel-field\", className)}\n    />\n  );\n});\n\nexport const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSelectElement>>(\n  function Select({ className, ...props }, ref) {\n    return (\n      <select\n        {...props}\n        ref={ref}\n        data-avrel-component=\"select\"\n        className={cn(\"avrel-field\", className)}\n      />\n    );\n  },\n);\n",
+      "type": "registry:component",
+      "target": "@components/avrel/_primitives/controls.tsx"
+    },
+    {
+      "path": "packages/ui/src/lib/cn.ts",
+      "content": "import { clsx, type ClassValue } from \"clsx\";\nimport { extendTailwindMerge } from \"tailwind-merge\";\n\nconst twMerge = extendTailwindMerge({\n  extend: {\n    theme: {\n      color: [\n        \"avrel-bg\",\n        \"avrel-surface\",\n        \"avrel-surface-elevated\",\n        \"avrel-surface-subtle\",\n        \"avrel-border\",\n        \"avrel-border-strong\",\n        \"avrel-ring\",\n        \"avrel-fg\",\n        \"avrel-fg-muted\",\n        \"avrel-fg-subtle\",\n        \"avrel-accent\",\n        \"avrel-accent-fg\",\n        \"avrel-accent-soft\",\n      ],\n      radius: [\"avrel-sm\", \"avrel-md\", \"avrel-lg\"],\n      shadow: [\"avrel-sm\", \"avrel-md\"],\n    },\n  },\n});\n\nexport function cn(...inputs: ClassValue[]): string {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:lib",
+      "target": "@lib/utils.ts"
+    }
+  ],
+  "categories": [
+    "Shared"
+  ],
+  "meta": {
+    "avrel": {
+      "kind": "shared",
+      "registryDependencies": [
+        "avrel-utils"
+      ],
+      "owners": {
+        "@components/avrel/_primitives/controls.tsx": "avrel-primitive-controls",
+        "@lib/utils.ts": "avrel-utils"
+      }
+    }
+  },
+  "docs": "Import the project's global stylesheet from the application entry point to load Avrel styles."
+}

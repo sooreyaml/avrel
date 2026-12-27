@@ -1,0 +1,1128 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "composer",
+  "type": "registry:ui",
+  "title": "Composer",
+  "description": "Avrel Composer component",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.7.3"
+  ],
+  "devDependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "packages/ui/src/tokens/base.css",
+      "content": "/* Shared Avrel tokens. Palette values live exclusively in src/themes/. */\n:root,\n[data-avrel-theme],\n[data-avrel-preset] {\n  --avrel-duration-fast: 120ms;\n  --avrel-duration-normal: 200ms;\n  --avrel-duration-caret: 1s;\n  --avrel-easing: cubic-bezier(0.2, 0, 0, 1);\n\n  --avrel-space-1: 0.25rem;\n  --avrel-space-2: 0.5rem;\n  --avrel-space-3: 0.75rem;\n  --avrel-space-4: 1rem;\n  --avrel-space-5: 1.25rem;\n  --avrel-space-6: 1.5rem;\n  --avrel-space-8: 2rem;\n\n  --avrel-text-xs: 0.75rem;\n  --avrel-text-sm: 0.875rem;\n  --avrel-text-md: 1rem;\n  --avrel-text-lg: 1.125rem;\n  --avrel-text-xl: 1.375rem;\n  --avrel-line-height: 1.6;\n  --avrel-line-height-tight: 1.3;\n  --avrel-font-regular: 400;\n  --avrel-font-medium: 500;\n  --avrel-font-semibold: 650;\n\n  --avrel-border-width: 1px;\n  --avrel-focus-width: 2px;\n  --avrel-control-size: 2.5rem;\n  --avrel-content-width: 48rem;\n  --avrel-sidebar-width: 18rem;\n  --avrel-sidebar-rail-width: 3.75rem;\n  --avrel-composer-max-height: 12rem;\n  --avrel-thread-height: 32rem;\n  --avrel-disabled-opacity: 0.5;\n\n  --avrel-safe-top: env(safe-area-inset-top, 0px);\n  --avrel-safe-right: env(safe-area-inset-right, 0px);\n  --avrel-safe-bottom: env(safe-area-inset-bottom, 0px);\n  --avrel-safe-left: env(safe-area-inset-left, 0px);\n  --avrel-viewport-height: 100dvh;\n  --avrel-viewport-top: 0px;\n  --avrel-bottom-bar-height: 0px;\n\n  /* Single central stacking scale. */\n  --avrel-z-content: 0;\n  --avrel-z-sticky: 10;\n  --avrel-z-nav: 20;\n  --avrel-z-sheet-backdrop: 30;\n  --avrel-z-sheet: 40;\n  --avrel-z-popover: 50;\n  --avrel-z-gate-backdrop: 60;\n  --avrel-z-gate: 70;\n  --avrel-z-toast: 80;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  :root,\n  [data-avrel-theme],\n  [data-avrel-preset] {\n    --avrel-duration-fast: 0ms;\n    --avrel-duration-normal: 0ms;\n    --avrel-duration-caret: 0ms;\n  }\n}\n\n@theme inline {\n  --color-avrel-bg: var(--avrel-bg);\n  --color-avrel-surface: var(--avrel-surface);\n  --color-avrel-surface-elevated: var(--avrel-surface-elevated);\n  --color-avrel-surface-subtle: var(--avrel-surface-subtle);\n  --color-avrel-border: var(--avrel-border);\n  --color-avrel-border-strong: var(--avrel-border-strong);\n  --color-avrel-ring: var(--avrel-ring);\n  --color-avrel-fg: var(--avrel-fg);\n  --color-avrel-fg-muted: var(--avrel-fg-muted);\n  --color-avrel-fg-subtle: var(--avrel-fg-subtle);\n  --color-avrel-accent: var(--avrel-accent);\n  --color-avrel-accent-fg: var(--avrel-accent-fg);\n  --color-avrel-accent-soft: var(--avrel-accent-soft);\n  --color-avrel-status-running: var(--avrel-status-running);\n  --color-avrel-status-running-bg: var(--avrel-status-running-bg);\n  --color-avrel-status-running-border: var(--avrel-status-running-border);\n  --color-avrel-status-success: var(--avrel-status-success);\n  --color-avrel-status-success-bg: var(--avrel-status-success-bg);\n  --color-avrel-status-success-border: var(--avrel-status-success-border);\n  --color-avrel-status-error: var(--avrel-status-error);\n  --color-avrel-status-error-bg: var(--avrel-status-error-bg);\n  --color-avrel-status-error-border: var(--avrel-status-error-border);\n  --color-avrel-status-warn: var(--avrel-status-warn);\n  --color-avrel-status-warn-bg: var(--avrel-status-warn-bg);\n  --color-avrel-status-warn-border: var(--avrel-status-warn-border);\n  --radius-avrel-sm: var(--avrel-radius-sm);\n  --radius-avrel-md: var(--avrel-radius-md);\n  --radius-avrel-lg: var(--avrel-radius-lg);\n  --font-avrel-sans: var(--avrel-font-sans);\n  --font-avrel-mono: var(--avrel-font-mono);\n  --shadow-avrel-sm: var(--avrel-shadow-sm);\n  --shadow-avrel-md: var(--avrel-shadow-md);\n  --ease-avrel: var(--avrel-easing);\n}\n",
+      "type": "registry:component",
+      "target": "@components/avrel/_styles/tokens/base.css"
+    },
+    {
+      "path": "packages/ui/src/themes/minimal.css",
+      "content": "/* Avrel Minimal preset: light and dark palettes. */\n:root:not([data-avrel-theme], [data-avrel-preset]),\n[data-avrel-theme=\"minimal\"],\n[data-avrel-preset=\"minimal\"] {\n  color-scheme: light;\n  --avrel-bg: #ffffff;\n  --avrel-surface: #f8fafc;\n  --avrel-surface-elevated: #ffffff;\n  --avrel-surface-subtle: #f1f5f9;\n  --avrel-border: #e2e8f0;\n  --avrel-border-strong: #64748b;\n  --avrel-ring: #2563eb;\n  --avrel-fg: #0f172a;\n  --avrel-fg-muted: #475569;\n  --avrel-fg-subtle: #526077;\n  --avrel-accent: #0f172a;\n  --avrel-accent-fg: #ffffff;\n  --avrel-accent-soft: #e2e8f0;\n  --avrel-status-running: #1d4ed8;\n  --avrel-status-running-bg: #eff6ff;\n  --avrel-status-running-border: #2563eb;\n  --avrel-status-success: #166534;\n  --avrel-status-success-bg: #f0fdf4;\n  --avrel-status-success-border: #15803d;\n  --avrel-status-warn: #92400e;\n  --avrel-status-warn-bg: #fffbeb;\n  --avrel-status-warn-border: #b45309;\n  --avrel-status-error: #b91c1c;\n  --avrel-status-error-bg: #fef2f2;\n  --avrel-status-error-border: #dc2626;\n  --avrel-syntax-keyword: #7e22ce;\n  --avrel-syntax-string: #166534;\n  --avrel-syntax-comment: #526077;\n  --avrel-syntax-number: #9a3412;\n  --avrel-syntax-function: #1d4ed8;\n  --avrel-syntax-type: #115e59;\n  --avrel-overlay: rgb(0 0 0 / 55%);\n  --avrel-shadow-sm: 0 1px 2px rgb(0 0 0 / 8%);\n  --avrel-shadow-md: 0 8px 24px rgb(0 0 0 / 14%);\n  --avrel-radius-sm: 0.375rem;\n  --avrel-radius-md: 0.5rem;\n  --avrel-radius-lg: 0.75rem;\n  --avrel-radius-full: 999px;\n  --avrel-font-sans: \"Inter\", system-ui, -apple-system, \"Segoe UI\", sans-serif;\n  --avrel-font-mono: \"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\n  --avrel-font-body: \"Inter\", system-ui, -apple-system, \"Segoe UI\", sans-serif;\n  --avrel-font-meta: \"Inter\", system-ui, -apple-system, \"Segoe UI\", sans-serif;\n  --avrel-message-gap: 1.5rem;\n}\n\n[data-avrel-theme=\"minimal\"][data-avrel-mode=\"dark\"],\n[data-avrel-preset=\"minimal\"][data-avrel-mode=\"dark\"],\n:root:not([data-avrel-theme], [data-avrel-preset])[data-avrel-mode=\"dark\"] {\n  color-scheme: dark;\n  --avrel-bg: #0b0f19;\n  --avrel-surface: #111827;\n  --avrel-surface-elevated: #1a2233;\n  --avrel-surface-subtle: #151d2c;\n  --avrel-border: #2b3648;\n  --avrel-border-strong: #94a3b8;\n  --avrel-ring: #93c5fd;\n  --avrel-fg: #f8fafc;\n  --avrel-fg-muted: #cbd5e1;\n  --avrel-fg-subtle: #a8b4c5;\n  --avrel-accent: #f8fafc;\n  --avrel-accent-fg: #0f172a;\n  --avrel-accent-soft: #263247;\n  --avrel-status-running: #93c5fd;\n  --avrel-status-running-bg: #132440;\n  --avrel-status-running-border: #60a5fa;\n  --avrel-status-success: #86efac;\n  --avrel-status-success-bg: #102d1d;\n  --avrel-status-success-border: #4ade80;\n  --avrel-status-warn: #fcd34d;\n  --avrel-status-warn-bg: #382a10;\n  --avrel-status-warn-border: #fbbf24;\n  --avrel-status-error: #fca5a5;\n  --avrel-status-error-bg: #3d1818;\n  --avrel-status-error-border: #f87171;\n  --avrel-syntax-keyword: #e9b8ff;\n  --avrel-syntax-string: #86efac;\n  --avrel-syntax-comment: #b0b8c4;\n  --avrel-syntax-number: #fdba74;\n  --avrel-syntax-function: #93c5fd;\n  --avrel-syntax-type: #5eead4;\n  --avrel-overlay: rgb(0 0 0 / 55%);\n  --avrel-shadow-sm: 0 1px 2px rgb(0 0 0 / 40%);\n  --avrel-shadow-md: 0 8px 24px rgb(0 0 0 / 50%);\n  --avrel-radius-sm: 0.375rem;\n  --avrel-radius-md: 0.5rem;\n  --avrel-radius-lg: 0.75rem;\n  --avrel-radius-full: 999px;\n  --avrel-font-sans: \"Inter\", system-ui, -apple-system, \"Segoe UI\", sans-serif;\n  --avrel-font-mono: \"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\n  --avrel-font-body: \"Inter\", system-ui, -apple-system, \"Segoe UI\", sans-serif;\n  --avrel-font-meta: \"Inter\", system-ui, -apple-system, \"Segoe UI\", sans-serif;\n  --avrel-message-gap: 1.5rem;\n}\n\n@media (prefers-color-scheme: dark) {\n  [data-avrel-theme=\"minimal\"][data-avrel-mode=\"system\"],\n  [data-avrel-preset=\"minimal\"][data-avrel-mode=\"system\"],\n  :root:not([data-avrel-theme], [data-avrel-preset])[data-avrel-mode=\"system\"] {\n    color-scheme: dark;\n    --avrel-bg: #0b0f19;\n    --avrel-surface: #111827;\n    --avrel-surface-elevated: #1a2233;\n    --avrel-surface-subtle: #151d2c;\n    --avrel-border: #2b3648;\n    --avrel-border-strong: #94a3b8;\n    --avrel-ring: #93c5fd;\n    --avrel-fg: #f8fafc;\n    --avrel-fg-muted: #cbd5e1;\n    --avrel-fg-subtle: #a8b4c5;\n    --avrel-accent: #f8fafc;\n    --avrel-accent-fg: #0f172a;\n    --avrel-accent-soft: #263247;\n    --avrel-status-running: #93c5fd;\n    --avrel-status-running-bg: #132440;\n    --avrel-status-running-border: #60a5fa;\n    --avrel-status-success: #86efac;\n    --avrel-status-success-bg: #102d1d;\n    --avrel-status-success-border: #4ade80;\n    --avrel-status-warn: #fcd34d;\n    --avrel-status-warn-bg: #382a10;\n    --avrel-status-warn-border: #fbbf24;\n    --avrel-status-error: #fca5a5;\n    --avrel-status-error-bg: #3d1818;\n    --avrel-status-error-border: #f87171;\n    --avrel-syntax-keyword: #e9b8ff;\n    --avrel-syntax-string: #86efac;\n    --avrel-syntax-comment: #b0b8c4;\n    --avrel-syntax-number: #fdba74;\n    --avrel-syntax-function: #93c5fd;\n    --avrel-syntax-type: #5eead4;\n    --avrel-overlay: rgb(0 0 0 / 55%);\n    --avrel-shadow-sm: 0 1px 2px rgb(0 0 0 / 40%);\n    --avrel-shadow-md: 0 8px 24px rgb(0 0 0 / 50%);\n    --avrel-radius-sm: 0.375rem;\n    --avrel-radius-md: 0.5rem;\n    --avrel-radius-lg: 0.75rem;\n    --avrel-radius-full: 999px;\n    --avrel-font-sans: \"Inter\", system-ui, -apple-system, \"Segoe UI\", sans-serif;\n    --avrel-font-mono: \"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\n    --avrel-font-body: \"Inter\", system-ui, -apple-system, \"Segoe UI\", sans-serif;\n    --avrel-font-meta: \"Inter\", system-ui, -apple-system, \"Segoe UI\", sans-serif;\n    --avrel-message-gap: 1.5rem;\n  }\n}\n",
+      "type": "registry:component",
+      "target": "@components/avrel/_styles/themes/minimal.css"
+    },
+    {
+      "path": "packages/ui/src/primitives/primitives.css",
+      "content": "/* Shared Avrel primitives. */\n.avrel-theme,\n.avrel-dialog,\n.avrel-popover {\n  box-sizing: border-box;\n  min-width: 0;\n  color: var(--avrel-fg);\n  background-color: var(--avrel-bg);\n  font-family: var(--avrel-font-body);\n  font-size: var(--avrel-text-md);\n  line-height: var(--avrel-line-height);\n}\n\n.avrel-theme *,\n.avrel-theme *::before,\n.avrel-theme *::after,\n.avrel-dialog *,\n.avrel-popover * {\n  box-sizing: border-box;\n}\n\n.avrel-visually-hidden {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  padding: 0;\n  margin: -1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n  border: 0;\n}\n\n.avrel-icon {\n  display: inline-block;\n  flex: none;\n  width: 1.125rem;\n  height: 1.125rem;\n  vertical-align: middle;\n}\n\n.avrel-button {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: var(--avrel-space-2);\n  min-width: 0;\n  min-height: var(--avrel-control-size);\n  padding: var(--avrel-space-2) var(--avrel-space-3);\n  border: var(--avrel-border-width) solid var(--avrel-border-strong);\n  border-radius: var(--avrel-radius-md);\n  background: var(--avrel-surface-elevated);\n  color: var(--avrel-fg);\n  font: inherit;\n  font-size: var(--avrel-text-sm);\n  font-weight: var(--avrel-font-medium);\n  line-height: var(--avrel-line-height-tight);\n  cursor: pointer;\n  transition:\n    background-color var(--avrel-duration-fast) var(--avrel-easing),\n    border-color var(--avrel-duration-fast) var(--avrel-easing);\n}\n\n.avrel-button:hover:not(:disabled) {\n  background: var(--avrel-surface-subtle);\n}\n\n.avrel-button[data-variant=\"primary\"] {\n  background: var(--avrel-accent);\n  border-color: var(--avrel-accent);\n  color: var(--avrel-accent-fg);\n}\n\n.avrel-button[data-variant=\"primary\"]:hover:not(:disabled) {\n  background: var(--avrel-accent);\n  filter: brightness(0.94);\n}\n\n.avrel-button[data-variant=\"ghost\"] {\n  background: transparent;\n  border-color: transparent;\n}\n\n.avrel-button[data-variant=\"danger\"] {\n  background: var(--avrel-status-error-bg);\n  border-color: var(--avrel-status-error-border);\n  color: var(--avrel-status-error);\n}\n\n.avrel-button[data-size=\"icon\"] {\n  width: var(--avrel-control-size);\n  flex: none;\n  padding: 0;\n}\n\n.avrel-button[data-size=\"sm\"] {\n  min-height: 2rem;\n  padding: var(--avrel-space-1) var(--avrel-space-2);\n  font-size: var(--avrel-text-xs);\n}\n\n.avrel-button:disabled {\n  opacity: var(--avrel-disabled-opacity);\n  cursor: not-allowed;\n}\n\n:where(.avrel-theme, .avrel-dialog, .avrel-popover, [data-avrel-component])\n  :is(button, a, input, textarea, select, pre, [tabindex], [role=\"log\"]):focus-visible,\n:is(.avrel-button, .avrel-field):focus-visible {\n  outline: var(--avrel-focus-width) solid var(--avrel-ring);\n  outline-offset: var(--avrel-focus-width);\n}\n\n.avrel-field,\n[data-avrel-component] :is(input, textarea, select),\n[data-avrel-theme] :is(input, textarea, select) {\n  font-size: max(16px, 1em);\n}\n\n.avrel-field {\n  display: block;\n  width: 100%;\n  min-width: 0;\n  min-height: var(--avrel-control-size);\n  padding: var(--avrel-space-2) var(--avrel-space-3);\n  border: var(--avrel-border-width) solid var(--avrel-border-strong);\n  border-radius: var(--avrel-radius-md);\n  background: var(--avrel-surface-elevated);\n  color: var(--avrel-fg);\n  font-family: inherit;\n  line-height: var(--avrel-line-height);\n}\n\n.avrel-field::placeholder {\n  color: var(--avrel-fg-subtle);\n  opacity: 1;\n}\n\n.avrel-field:disabled {\n  opacity: var(--avrel-disabled-opacity);\n  cursor: not-allowed;\n}\n\n.avrel-skeleton {\n  height: 2.5rem;\n  margin-block: var(--avrel-space-2);\n  border-radius: var(--avrel-radius-md);\n  background: var(--avrel-surface-subtle);\n  animation: avrel-pulse 1.4s ease-in-out infinite alternate;\n}\n\n@keyframes avrel-pulse {\n  from {\n    opacity: 0.55;\n  }\n  to {\n    opacity: 1;\n  }\n}\n\n.avrel-collapsible {\n  min-width: 0;\n}\n\n.avrel-collapsible__trigger {\n  padding: var(--avrel-space-2) 0;\n  border: 0;\n  background: transparent;\n  color: var(--avrel-fg);\n  font: inherit;\n  cursor: pointer;\n  text-align: start;\n}\n\n.avrel-collapsible__content {\n  color: var(--avrel-fg-muted);\n}\n\n.avrel-dialog__overlay {\n  position: fixed;\n  inset: 0;\n  z-index: var(--avrel-z-gate-backdrop);\n  background: var(--avrel-overlay);\n}\n\n.avrel-dialog__overlay[data-variant=\"drawer\"] {\n  z-index: var(--avrel-z-sheet-backdrop);\n}\n\n.avrel-dialog {\n  position: fixed;\n  top: calc(var(--avrel-viewport-top) + var(--avrel-viewport-height) / 2);\n  left: 50%;\n  z-index: var(--avrel-z-gate);\n  transform: translate(-50%, -50%);\n  width: calc(100% - 2 * var(--avrel-space-4));\n  max-width: 32rem;\n  max-height: calc(\n    var(--avrel-viewport-height) - var(--avrel-safe-top) - var(--avrel-safe-bottom) - 2 *\n      var(--avrel-space-4)\n  );\n  overflow: auto;\n  padding: var(--avrel-space-5);\n  padding-inline-end: calc(var(--avrel-space-5) + var(--avrel-safe-right));\n  border: var(--avrel-border-width) solid var(--avrel-border);\n  border-radius: var(--avrel-radius-lg);\n  background: var(--avrel-surface-elevated);\n  box-shadow: var(--avrel-shadow-md);\n}\n\n.avrel-dialog[data-variant=\"drawer\"] {\n  top: var(--avrel-viewport-top);\n  left: 0;\n  z-index: var(--avrel-z-sheet);\n  transform: none;\n  width: min(var(--avrel-sidebar-width), calc(100% - var(--avrel-space-8)));\n  max-width: none;\n  height: var(--avrel-viewport-height);\n  max-height: var(--avrel-viewport-height);\n  padding: calc(var(--avrel-space-3) + var(--avrel-safe-top)) var(--avrel-space-3)\n    calc(var(--avrel-space-3) + var(--avrel-safe-bottom))\n    calc(var(--avrel-space-3) + var(--avrel-safe-left));\n  border-radius: 0;\n  background: var(--avrel-surface);\n  display: flex;\n  flex-direction: column;\n}\n\n.avrel-dialog__title {\n  margin: 0 0 var(--avrel-space-2);\n  padding-inline-end: var(--avrel-control-size);\n  font-size: var(--avrel-text-lg);\n}\n\n.avrel-dialog__description {\n  margin: 0 0 var(--avrel-space-4);\n  color: var(--avrel-fg-muted);\n  font-size: var(--avrel-text-sm);\n}\n\n.avrel-dialog__close {\n  position: absolute;\n  top: calc(var(--avrel-space-3) + var(--avrel-safe-top));\n  right: calc(var(--avrel-space-3) + var(--avrel-safe-right));\n}\n\n.avrel-popover {\n  z-index: var(--avrel-z-popover);\n  width: 16rem;\n  max-width: calc(100vw - 2 * var(--avrel-space-4));\n  padding: var(--avrel-space-3);\n  border: var(--avrel-border-width) solid var(--avrel-border-strong);\n  border-radius: var(--avrel-radius-md);\n  background: var(--avrel-surface-elevated);\n  box-shadow: var(--avrel-shadow-md);\n  font-size: var(--avrel-text-sm);\n}\n\n.avrel-tabs {\n  min-width: 0;\n}\n\n.avrel-tabs__list {\n  display: flex;\n  flex-wrap: wrap;\n  gap: var(--avrel-space-1);\n  border-bottom: var(--avrel-border-width) solid var(--avrel-border);\n}\n\n.avrel-tabs__trigger {\n  min-height: var(--avrel-control-size);\n  padding: var(--avrel-space-2) var(--avrel-space-3);\n  border: 0;\n  border-bottom: var(--avrel-focus-width) solid transparent;\n  background: transparent;\n  color: var(--avrel-fg-muted);\n  font: inherit;\n  font-size: var(--avrel-text-sm);\n  cursor: pointer;\n}\n\n.avrel-tabs__trigger[data-state=\"active\"] {\n  border-bottom-color: var(--avrel-accent);\n  color: var(--avrel-fg);\n}\n\n.avrel-tabs__content {\n  padding-block: var(--avrel-space-3);\n}\n\n.avrel-radio-group {\n  display: flex;\n  flex-direction: column;\n  gap: var(--avrel-space-2);\n}\n\n.avrel-checkbox,\n.avrel-radio {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  justify-content: center;\n  width: 1.25rem;\n  height: 1.25rem;\n  padding: 0;\n  border: var(--avrel-border-width) solid var(--avrel-border-strong);\n  background: var(--avrel-surface-elevated);\n  color: var(--avrel-accent-fg);\n  cursor: pointer;\n}\n\n.avrel-checkbox {\n  border-radius: var(--avrel-radius-sm);\n}\n\n.avrel-radio {\n  border-radius: var(--avrel-radius-full);\n}\n\n.avrel-checkbox[data-state=\"checked\"],\n.avrel-radio[data-state=\"checked\"] {\n  border-color: var(--avrel-accent);\n  background: var(--avrel-accent);\n}\n\n.avrel-checkbox:disabled,\n.avrel-radio:disabled {\n  opacity: var(--avrel-disabled-opacity);\n  cursor: not-allowed;\n}\n\n.avrel-checkbox__indicator {\n  display: flex;\n}\n\n.avrel-radio__indicator {\n  width: 0.5rem;\n  height: 0.5rem;\n  border-radius: var(--avrel-radius-full);\n  background: var(--avrel-accent-fg);\n}\n\n.avrel-scroll-area {\n  overflow: hidden;\n  border-radius: var(--avrel-radius-md);\n}\n\n.avrel-scroll-area__viewport {\n  width: 100%;\n  height: 100%;\n}\n\n.avrel-scroll-area__scrollbar {\n  display: flex;\n  padding: 2px;\n  touch-action: none;\n  user-select: none;\n}\n\n.avrel-scroll-area__scrollbar[data-orientation=\"vertical\"] {\n  width: 0.5rem;\n}\n\n.avrel-scroll-area__scrollbar[data-orientation=\"horizontal\"] {\n  flex-direction: column;\n  height: 0.5rem;\n}\n\n.avrel-scroll-area__thumb {\n  flex: 1;\n  border-radius: var(--avrel-radius-full);\n  background: var(--avrel-border-strong);\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .avrel-skeleton {\n    animation: none;\n  }\n}\n\n/* Generic surfaces and feedback shared by components. */\n.avrel-panel {\n  box-sizing: border-box;\n  display: flex;\n  flex-direction: column;\n  gap: var(--avrel-space-3);\n  width: 100%;\n  min-width: 0;\n  padding: var(--avrel-space-4);\n  border: var(--avrel-border-width) solid var(--avrel-border);\n  border-radius: var(--avrel-radius-lg);\n  background: var(--avrel-surface-elevated);\n  color: var(--avrel-fg);\n  font-family: var(--avrel-font-body);\n  font-size: var(--avrel-text-sm);\n  line-height: var(--avrel-line-height);\n  overflow-wrap: anywhere;\n}\n\n.avrel-panel *,\n.avrel-panel *::before,\n.avrel-panel *::after {\n  box-sizing: border-box;\n}\n\n.avrel-panel[data-state=\"error\"],\n.avrel-panel[data-state=\"failed\"] {\n  border-color: var(--avrel-status-error-border);\n}\n\n.avrel-panel-header {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: space-between;\n  gap: var(--avrel-space-2);\n  min-width: 0;\n}\n\n.avrel-panel-title {\n  margin: 0;\n  min-width: 0;\n  color: var(--avrel-fg);\n  font-size: var(--avrel-text-md);\n  font-weight: var(--avrel-font-semibold);\n  line-height: var(--avrel-line-height-tight);\n}\n\n.avrel-panel-body {\n  display: flex;\n  flex-direction: column;\n  gap: var(--avrel-space-3);\n  min-width: 0;\n}\n\n.avrel-panel-body[data-disclosure] {\n  padding-top: var(--avrel-space-3);\n}\n\n.avrel-panel-trigger {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: var(--avrel-space-2);\n  width: 100%;\n  min-width: 0;\n  min-height: 2rem;\n  padding: 0;\n  border-radius: var(--avrel-radius-sm);\n  color: var(--avrel-fg);\n  font-weight: var(--avrel-font-medium);\n  text-align: start;\n  overflow-wrap: anywhere;\n}\n\n.avrel-panel-trigger::before {\n  content: \"\";\n  flex: none;\n  width: 0.45rem;\n  height: 0.45rem;\n  margin-inline: 0.15rem;\n  border-right: var(--avrel-focus-width) solid var(--avrel-fg-muted);\n  border-bottom: var(--avrel-focus-width) solid var(--avrel-fg-muted);\n  transform: rotate(-45deg);\n  transition: transform var(--avrel-duration-fast) var(--avrel-easing);\n}\n\n.avrel-panel-trigger[data-state=\"open\"]::before {\n  transform: rotate(45deg);\n}\n\n.avrel-panel-text {\n  margin: 0;\n  color: var(--avrel-fg-muted);\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n}\n\n.avrel-panel-label {\n  margin: 0;\n  color: var(--avrel-fg-muted);\n  font-family: var(--avrel-font-meta);\n  font-size: var(--avrel-text-xs);\n  font-weight: var(--avrel-font-medium);\n}\n\n.avrel-panel-actions {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: var(--avrel-space-2);\n  min-width: 0;\n}\n\n.avrel-panel-actions[data-align=\"end\"] {\n  justify-content: flex-end;\n}\n\n.avrel-panel-code {\n  margin: 0;\n  min-width: 0;\n  max-width: 100%;\n  padding: var(--avrel-space-3);\n  overflow: auto;\n  border: var(--avrel-border-width) solid var(--avrel-border);\n  border-radius: var(--avrel-radius-md);\n  background: var(--avrel-surface);\n  color: var(--avrel-fg);\n  font-family: var(--avrel-font-mono);\n  font-size: var(--avrel-text-xs);\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n}\n\n.avrel-panel-summary {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);\n  gap: var(--avrel-space-2) var(--avrel-space-3);\n  margin: 0;\n}\n\n.avrel-panel-summary dt {\n  color: var(--avrel-fg-muted);\n}\n\n.avrel-panel-summary dd {\n  margin: 0;\n  min-width: 0;\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n}\n\n.avrel-status-badge {\n  display: inline-flex;\n  align-items: center;\n  gap: var(--avrel-space-1);\n  max-width: 100%;\n  padding: 0.1rem var(--avrel-space-2);\n  border: var(--avrel-border-width) solid var(--avrel-border);\n  border-radius: var(--avrel-radius-full);\n  background: var(--avrel-surface-subtle);\n  color: var(--avrel-fg-muted);\n  font-family: var(--avrel-font-meta);\n  font-size: var(--avrel-text-xs);\n  font-weight: var(--avrel-font-medium);\n  line-height: var(--avrel-line-height);\n}\n\n.avrel-status-badge__dot {\n  flex: none;\n  width: 0.4rem;\n  height: 0.4rem;\n  border-radius: var(--avrel-radius-full);\n  background: currentColor;\n}\n\n.avrel-status-badge[data-tone=\"running\"] {\n  color: var(--avrel-status-running);\n  background: var(--avrel-status-running-bg);\n  border-color: var(--avrel-status-running-border);\n}\n\n.avrel-status-badge[data-tone=\"success\"] {\n  color: var(--avrel-status-success);\n  background: var(--avrel-status-success-bg);\n  border-color: var(--avrel-status-success-border);\n}\n\n.avrel-status-badge[data-tone=\"warn\"] {\n  color: var(--avrel-status-warn);\n  background: var(--avrel-status-warn-bg);\n  border-color: var(--avrel-status-warn-border);\n}\n\n.avrel-status-badge[data-tone=\"error\"] {\n  color: var(--avrel-status-error);\n  background: var(--avrel-status-error-bg);\n  border-color: var(--avrel-status-error-border);\n}\n\n.avrel-status-badge__dot[data-pulse=\"true\"],\n.avrel-spinner {\n  animation: avrel-pulse var(--avrel-duration-caret) ease-in-out infinite alternate;\n}\n\n.avrel-spinner {\n  display: inline-block;\n  flex: none;\n  width: 0.75rem;\n  height: 0.75rem;\n  border: var(--avrel-focus-width) solid currentColor;\n  border-right-color: transparent;\n  border-radius: var(--avrel-radius-full);\n  animation: avrel-spin var(--avrel-duration-caret) linear infinite;\n}\n\n@keyframes avrel-spin {\n  to {\n    transform: rotate(360deg);\n  }\n}\n\n.avrel-error-banner {\n  padding: var(--avrel-space-2) var(--avrel-space-3);\n  border: var(--avrel-border-width) solid var(--avrel-status-error-border);\n  border-radius: var(--avrel-radius-md);\n  background: var(--avrel-status-error-bg);\n  color: var(--avrel-status-error);\n  overflow-wrap: anywhere;\n}\n\n.avrel-form-field {\n  display: flex;\n  flex-direction: column;\n  gap: var(--avrel-space-1);\n  min-width: 0;\n  margin: 0;\n  padding: 0;\n  border: 0;\n}\n\n.avrel-form-field__label {\n  padding: 0;\n  color: var(--avrel-fg);\n  font-size: var(--avrel-text-sm);\n  font-weight: var(--avrel-font-medium);\n}\n\n.avrel-form-field__error {\n  margin: 0;\n  color: var(--avrel-status-error);\n  font-size: var(--avrel-text-sm);\n}\n\n.avrel-field[aria-invalid=\"true\"] {\n  border-color: var(--avrel-status-error-border);\n}\n\n.avrel-panel textarea.avrel-field {\n  resize: vertical;\n}\n\n.avrel-button[aria-disabled=\"true\"] {\n  opacity: var(--avrel-disabled-opacity);\n  cursor: not-allowed;\n}\n\n.avrel-choice {\n  display: flex;\n  align-items: flex-start;\n  gap: var(--avrel-space-3);\n  min-width: 0;\n  padding: var(--avrel-space-2) var(--avrel-space-3);\n  border: var(--avrel-border-width) solid var(--avrel-border);\n  border-radius: var(--avrel-radius-md);\n  background: var(--avrel-surface);\n}\n\n.avrel-choice[data-selected=\"true\"] {\n  border-color: var(--avrel-accent);\n  background: var(--avrel-accent-soft);\n}\n\n.avrel-choice > :is(.avrel-checkbox, .avrel-radio) {\n  margin-top: 0.15rem;\n}\n\n.avrel-choice__label {\n  flex: 1;\n  min-width: 0;\n  cursor: pointer;\n}\n\n.avrel-choice__description {\n  display: block;\n  color: var(--avrel-fg-muted);\n  font-size: var(--avrel-text-xs);\n}\n\n.avrel-dialog.avrel-gate {\n  max-width: 40rem;\n  padding-top: calc(var(--avrel-space-5) + var(--avrel-control-size));\n  background: var(--avrel-surface-elevated);\n}\n\n.avrel-gate > .avrel-panel {\n  padding: 0;\n  border: 0;\n}\n\n@media (max-width: 767px) {\n  .avrel-panel {\n    padding: var(--avrel-space-3);\n  }\n\n  .avrel-dialog.avrel-gate {\n    padding: calc(var(--avrel-space-3) + var(--avrel-control-size)) var(--avrel-space-3)\n      var(--avrel-space-3);\n  }\n\n  .avrel-panel-summary {\n    grid-template-columns: minmax(0, 1fr);\n    gap: var(--avrel-space-1);\n  }\n\n  .avrel-panel-summary dd:not(:last-child) {\n    margin-bottom: var(--avrel-space-2);\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .avrel-panel-trigger::before {\n    transition: none;\n  }\n\n  .avrel-status-badge__dot[data-pulse=\"true\"],\n  .avrel-spinner {\n    animation: none;\n  }\n}\n\n.avrel-panel .avrel-button:not(.avrel-panel-trigger):not([role=\"tab\"]) {\n  flex-shrink: 0;\n  max-width: 100%;\n  overflow-wrap: normal;\n}\n",
+      "type": "registry:component",
+      "target": "@components/avrel/_primitives/primitives.css"
+    },
+    {
+      "path": "packages/ui/src/components/composer/composer.css",
+      "content": ".avrel-composer {\n  position: relative;\n  display: flex;\n  flex-direction: column;\n  gap: var(--avrel-space-2);\n  width: 100%;\n  max-width: var(--avrel-content-width);\n  min-width: 0;\n  margin-inline: auto;\n  padding: var(--avrel-space-3);\n  border: var(--avrel-border-width) solid var(--avrel-border-strong);\n  border-radius: var(--avrel-radius-lg);\n  background: var(--avrel-surface-elevated);\n  color: var(--avrel-fg);\n  font-family: var(--avrel-font-body);\n  box-shadow: var(--avrel-shadow-sm);\n  box-sizing: border-box;\n}\n\n.avrel-composer:focus-within {\n  outline: var(--avrel-focus-width) solid var(--avrel-ring);\n  outline-offset: var(--avrel-focus-width);\n}\n\n.avrel-composer[data-state=\"drag-over\"] {\n  border-color: var(--avrel-accent);\n  background: var(--avrel-accent-soft);\n}\n\n.avrel-composer[data-state=\"disabled\"] {\n  background: var(--avrel-surface-subtle);\n}\n\n.avrel-composer .avrel-composer__textarea {\n  min-height: 2.75rem;\n  max-height: var(--avrel-composer-max-height);\n  padding: var(--avrel-space-1);\n  border: 0;\n  background: transparent;\n  font-size: max(16px, 1em);\n  resize: none;\n  overflow-y: auto;\n}\n\n.avrel-composer .avrel-composer__textarea:focus-visible {\n  outline: none;\n}\n\n.avrel-composer__toolbar {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: var(--avrel-space-2);\n  min-width: 0;\n}\n\n.avrel-composer__tools {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: var(--avrel-space-1);\n  min-width: 0;\n}\n\n.avrel-composer__file-input {\n  display: none;\n}\n\n.avrel-composer__hint {\n  flex: 1;\n  min-width: 0;\n  color: var(--avrel-fg-subtle);\n  font-family: var(--avrel-font-meta);\n  font-size: var(--avrel-text-xs);\n  text-align: end;\n}\n\n.avrel-composer__attachments {\n  display: flex;\n  flex-wrap: wrap;\n  gap: var(--avrel-space-2);\n  margin: 0;\n  padding: 0;\n  list-style: none;\n}\n\n.avrel-composer__attachment {\n  display: flex;\n  align-items: center;\n  gap: var(--avrel-space-1);\n  max-width: 100%;\n  min-width: 0;\n  padding-inline-start: var(--avrel-space-2);\n  border: var(--avrel-border-width) solid var(--avrel-border);\n  border-radius: var(--avrel-radius-md);\n  background: var(--avrel-surface);\n  font-size: var(--avrel-text-sm);\n}\n\n.avrel-composer__attachment[data-status=\"error\"] {\n  border-color: var(--avrel-status-error-border);\n  background: var(--avrel-status-error-bg);\n  color: var(--avrel-status-error);\n}\n\n.avrel-composer__attachment[data-status=\"uploading\"] {\n  border-color: var(--avrel-status-running-border);\n  background: var(--avrel-status-running-bg);\n  color: var(--avrel-status-running);\n}\n\n.avrel-composer__attachment-name {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.avrel-composer__attachment-meta {\n  flex: none;\n  max-width: 10rem;\n  overflow-wrap: anywhere;\n  font-family: var(--avrel-font-meta);\n  font-size: var(--avrel-text-xs);\n}\n\n.avrel-composer__drop {\n  color: var(--avrel-fg);\n  font-size: var(--avrel-text-sm);\n  text-align: center;\n}\n\n.avrel-composer__error {\n  padding: var(--avrel-space-2);\n  border: var(--avrel-border-width) solid var(--avrel-status-error-border);\n  border-radius: var(--avrel-radius-sm);\n  background: var(--avrel-status-error-bg);\n  color: var(--avrel-status-error);\n  font-size: var(--avrel-text-sm);\n  overflow-wrap: anywhere;\n}\n\n.avrel-slash-menu {\n  position: absolute;\n  bottom: calc(100% + var(--avrel-space-2));\n  left: 0;\n  z-index: var(--avrel-z-popover);\n  width: 100%;\n  max-height: 15rem;\n  margin: 0;\n  padding: var(--avrel-space-1);\n  overflow-y: auto;\n  list-style: none;\n  border: var(--avrel-border-width) solid var(--avrel-border-strong);\n  border-radius: var(--avrel-radius-md);\n  background: var(--avrel-surface-elevated);\n  box-shadow: var(--avrel-shadow-md);\n}\n\n.avrel-slash-menu__option {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: baseline;\n  gap: var(--avrel-space-1) var(--avrel-space-3);\n  padding: var(--avrel-space-2) var(--avrel-space-3);\n  border-radius: var(--avrel-radius-sm);\n  cursor: pointer;\n  overflow-wrap: anywhere;\n}\n\n.avrel-slash-menu__option[data-active=\"true\"] {\n  background: var(--avrel-accent-soft);\n}\n\n.avrel-slash-menu__option[aria-disabled=\"true\"] {\n  opacity: var(--avrel-disabled-opacity);\n  cursor: not-allowed;\n}\n\n.avrel-slash-menu__name {\n  color: var(--avrel-fg);\n  font-family: var(--avrel-font-mono);\n  font-size: var(--avrel-text-sm);\n}\n\n.avrel-slash-menu__description {\n  color: var(--avrel-fg-muted);\n  font-size: var(--avrel-text-sm);\n}\n\n@media (max-width: 767px) {\n  .avrel-composer__hint {\n    position: absolute;\n    width: 1px;\n    height: 1px;\n    overflow: hidden;\n    clip-path: inset(50%);\n    white-space: nowrap;\n  }\n\n  .avrel-composer__tools {\n    flex: 1;\n  }\n}\n",
+      "type": "registry:component",
+      "target": "@components/avrel/composer/composer.css"
+    },
+    {
+      "path": "packages/ui/src/primitives/controls.tsx",
+      "content": "\"use client\";\n\nimport {\n  forwardRef,\n  type ButtonHTMLAttributes,\n  type InputHTMLAttributes,\n  type SelectHTMLAttributes,\n  type TextareaHTMLAttributes,\n} from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nexport interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {\n  variant?: \"default\" | \"primary\" | \"ghost\" | \"danger\";\n  size?: \"default\" | \"icon\" | \"sm\";\n}\n\nexport const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(\n  { variant = \"default\", size = \"default\", className, type = \"button\", ...props },\n  ref,\n) {\n  return (\n    <button\n      {...props}\n      ref={ref}\n      type={type}\n      data-avrel-component=\"button\"\n      data-variant={variant}\n      data-size={size}\n      data-state={props.disabled ? \"disabled\" : \"enabled\"}\n      className={cn(\"avrel-button\", className)}\n    />\n  );\n});\n\nexport const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(\n  function Input({ className, ...props }, ref) {\n    return (\n      <input\n        {...props}\n        ref={ref}\n        data-avrel-component=\"input\"\n        className={cn(\"avrel-field\", className)}\n      />\n    );\n  },\n);\n\nexport const Textarea = forwardRef<\n  HTMLTextAreaElement,\n  TextareaHTMLAttributes<HTMLTextAreaElement>\n>(function Textarea({ className, ...props }, ref) {\n  return (\n    <textarea\n      {...props}\n      ref={ref}\n      data-avrel-component=\"textarea\"\n      className={cn(\"avrel-field\", className)}\n    />\n  );\n});\n\nexport const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSelectElement>>(\n  function Select({ className, ...props }, ref) {\n    return (\n      <select\n        {...props}\n        ref={ref}\n        data-avrel-component=\"select\"\n        className={cn(\"avrel-field\", className)}\n      />\n    );\n  },\n);\n",
+      "type": "registry:component",
+      "target": "@components/avrel/_primitives/controls.tsx"
+    },
+    {
+      "path": "packages/ui/src/primitives/icons.tsx",
+      "content": "import type { ReactElement } from \"react\";\n\nconst paths = {\n  attach: \"M21 11.5 12.5 20a6 6 0 0 1-8.5-8.5l9-9a4 4 0 0 1 5.7 5.7l-9 9a2 2 0 0 1-2.8-2.8l8.3-8.3\",\n  send: \"M12 19V5m-6 6 6-6 6 6\",\n  stop: \"M7 7h10v10H7z\",\n  close: \"M6 6l12 12M18 6 6 18\",\n  down: \"M12 5v14m-6-6 6 6 6-6\",\n  plus: \"M12 5v14M5 12h14\",\n  trash: \"M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3\",\n  sidebar: \"M4 4h16v16H4zM9 4v16\",\n  copy: \"M9 9h11v11H9zM15 9V4H4v11h5\",\n  check: \"m5 12 4 4L19 6\",\n  file: \"M6 3h8l4 4v14H6zM14 3v5h4\",\n  search: \"M21 21l-5-5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0\",\n  chat: \"M4 4h16v12H9l-5 4z\",\n} as const;\n\nexport type IconName = keyof typeof paths;\n\nexport function Icon({ name }: { name: IconName }): ReactElement {\n  return (\n    <svg\n      className=\"avrel-icon\"\n      viewBox=\"0 0 24 24\"\n      width=\"18\"\n      height=\"18\"\n      fill={name === \"stop\" ? \"currentColor\" : \"none\"}\n      stroke=\"currentColor\"\n      strokeWidth=\"1.8\"\n      strokeLinecap=\"round\"\n      strokeLinejoin=\"round\"\n      aria-hidden=\"true\"\n      focusable=\"false\"\n    >\n      <path d={paths[name]} />\n    </svg>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/avrel/_primitives/icons.tsx"
+    },
+    {
+      "path": "packages/ui/src/components/composer/index.tsx",
+      "content": "\"use client\";\n\nimport {\n  forwardRef,\n  useCallback,\n  useId,\n  useMemo,\n  useRef,\n  useState,\n  type DragEvent,\n  type FormHTMLAttributes,\n  type KeyboardEvent,\n  type ReactNode,\n} from \"react\";\n\nimport { cn } from \"@/lib/utils\";\nimport { assignRef, useIsomorphicLayoutEffect } from \"@/lib/avrel/hooks\";\nimport { Button, Input, Textarea } from \"@/components/avrel/_primitives/controls\";\nimport { Icon } from \"@/components/avrel/_primitives/icons\";\nimport { commandName, SlashMenu, type SlashCommand } from \"@/components/avrel/composer/slash-menu\";\n\nexport type { SlashCommand } from \"@/components/avrel/composer/slash-menu\";\n\nexport interface AttachmentItem {\n  id: string;\n  name: string;\n  size?: number;\n  type?: string;\n  status?: \"ready\" | \"uploading\" | \"error\";\n  error?: string;\n  file?: File;\n  url?: string;\n}\n\nexport interface ComposerPayload {\n  content: string;\n  attachments: AttachmentItem[];\n}\n\nexport interface AttachmentRejection {\n  file: File;\n  reason: \"too-large\" | \"too-many\" | \"invalid-type\";\n  message: string;\n}\n\nexport interface ComposerProps extends Omit<\n  HTMLAttributesForm,\n  \"onChange\" | \"onSubmit\" | \"onError\" | \"children\"\n> {\n  value?: string;\n  defaultValue?: string;\n  onChange?: (value: string) => void;\n  onSend: (payload: ComposerPayload) => void | Promise<void>;\n  onStop?: () => void;\n  isRunning?: boolean;\n  slashCommands?: readonly SlashCommand[];\n  onSlashCommand?: (command: SlashCommand) => void;\n  attachments?: readonly AttachmentItem[];\n  onAttach?: (files: File[]) => void;\n  onRemoveAttachment?: (id: string) => void;\n  onAttachmentReject?: (rejections: AttachmentRejection[]) => void;\n  maxFiles?: number;\n  maxFileSizeBytes?: number;\n  accept?: string;\n  disabled?: boolean;\n  placeholder?: string;\n  toolbarSlot?: ReactNode;\n  submitOn?: \"enter\" | \"mod-enter\";\n  label?: string;\n  error?: string | null;\n}\n\ntype HTMLAttributesForm = FormHTMLAttributes<HTMLFormElement>;\n\nconst EMPTY_ATTACHMENTS: readonly AttachmentItem[] = [];\nconst EMPTY_COMMANDS: readonly SlashCommand[] = [];\nlet attachmentCounter = 0;\n\nfunction formatSize(bytes: number): string {\n  if (bytes < 1024) return `${bytes} B`;\n  if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;\n  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;\n}\n\nfunction matchesAccept(file: File, accept: string | undefined): boolean {\n  if (!accept) return true;\n  const name = file.name.toLowerCase();\n  const type = file.type.toLowerCase();\n  return accept.split(\",\").some((entry) => {\n    const rule = entry.trim().toLowerCase();\n    if (!rule) return false;\n    if (rule.startsWith(\".\")) return name.endsWith(rule);\n    if (rule.endsWith(\"/*\")) return type.startsWith(rule.slice(0, -1));\n    return type === rule;\n  });\n}\n\nexport const Composer = forwardRef<HTMLFormElement, ComposerProps>(function Composer(\n  {\n    value: valueProp,\n    defaultValue = \"\",\n    onChange,\n    onSend,\n    onStop,\n    isRunning = false,\n    slashCommands = EMPTY_COMMANDS,\n    onSlashCommand,\n    attachments: attachmentsProp,\n    onAttach,\n    onRemoveAttachment,\n    onAttachmentReject,\n    maxFiles = 5,\n    maxFileSizeBytes = 10 * 1024 * 1024,\n    accept,\n    disabled = false,\n    placeholder = \"Send a message…\",\n    toolbarSlot,\n    submitOn = \"enter\",\n    label = \"Message\",\n    error = null,\n    className,\n    ...rest\n  },\n  ref,\n) {\n  const [internalValue, setInternalValue] = useState(defaultValue);\n  const [internalAttachments, setInternalAttachments] =\n    useState<readonly AttachmentItem[]>(EMPTY_ATTACHMENTS);\n  const value = valueProp ?? internalValue;\n  const attachments = attachmentsProp ?? internalAttachments;\n  const [dismissedFor, setDismissedFor] = useState<string | null>(null);\n  const [activeIndex, setActiveIndex] = useState(0);\n  const [dragOver, setDragOver] = useState(false);\n  const [rejections, setRejections] = useState<AttachmentRejection[]>([]);\n  const [sendError, setSendError] = useState<string | null>(null);\n  const [sending, setSending] = useState(false);\n  const sendingRef = useRef(false);\n  const textareaRef = useRef<HTMLTextAreaElement | null>(null);\n  const fileInputRef = useRef<HTMLInputElement | null>(null);\n  const formRef = useRef<HTMLFormElement | null>(null);\n  const dragDepth = useRef(0);\n  const listId = useId();\n  const hintId = useId();\n  const errorId = useId();\n\n  const latest = useRef({ value, attachments });\n  useIsomorphicLayoutEffect(() => {\n    latest.current = { value, attachments };\n  });\n\n  const setFormRef = useCallback(\n    (node: HTMLFormElement | null) => {\n      formRef.current = node;\n      assignRef(ref, node);\n    },\n    [ref],\n  );\n\n  useIsomorphicLayoutEffect(() => {\n    const textarea = textareaRef.current;\n    if (!textarea) return;\n    textarea.style.height = \"auto\";\n    if (textarea.scrollHeight > 0) textarea.style.height = `${textarea.scrollHeight}px`;\n  }, [value]);\n\n  useIsomorphicLayoutEffect(() => {\n    const form = formRef.current;\n    if (!form || typeof ResizeObserver === \"undefined\") return;\n    const parent = form.parentElement;\n    if (!parent) return;\n    const update = () =>\n      parent.style.setProperty(\"--avrel-bottom-bar-height\", `${form.offsetHeight}px`);\n    update();\n    const observer = new ResizeObserver(update);\n    observer.observe(form);\n    return () => {\n      observer.disconnect();\n      parent.style.removeProperty(\"--avrel-bottom-bar-height\");\n    };\n  }, []);\n\n  const slashMatch = /^\\/([^\\s]*)$/.exec(value);\n  const filteredCommands = useMemo(() => {\n    if (!slashMatch) return EMPTY_COMMANDS;\n    const query = (slashMatch[1] ?? \"\").toLowerCase();\n    return slashCommands.filter(\n      (command) =>\n        commandName(command).toLowerCase().includes(query) ||\n        (command.description?.toLowerCase().includes(query) ?? false),\n    );\n    // slashMatch is derived from value.\n    // eslint-disable-next-line react-hooks/exhaustive-deps\n  }, [value, slashCommands]);\n\n  const menuOpen =\n    !disabled && slashMatch !== null && filteredCommands.length > 0 && dismissedFor !== value;\n  const safeActiveIndex =\n    filteredCommands[activeIndex] && !filteredCommands[activeIndex]?.disabled\n      ? activeIndex\n      : Math.max(\n          0,\n          filteredCommands.findIndex((command) => !command.disabled),\n        );\n\n  const setValue = (next: string) => {\n    if (valueProp === undefined) setInternalValue(next);\n    setDismissedFor(null);\n    setActiveIndex(0);\n    onChange?.(next);\n  };\n\n  const selectCommand = (command: SlashCommand) => {\n    if (command.disabled) return;\n    setValue(`/${commandName(command)} `);\n    onSlashCommand?.(command);\n    textareaRef.current?.focus();\n  };\n\n  const uploading = attachments.some((attachment) => attachment.status === \"uploading\");\n  const attachmentFailed = attachments.some((attachment) => attachment.status === \"error\");\n  const hasContent = value.trim().length > 0 || attachments.length > 0;\n  const canSend =\n    !disabled && !isRunning && !sending && !uploading && !attachmentFailed && hasContent;\n\n  const clearAfterSend = (sentValue: string, sentAttachments: readonly AttachmentItem[]) => {\n    if (latest.current.value === sentValue) {\n      if (valueProp === undefined) setInternalValue(\"\");\n      onChange?.(\"\");\n    }\n    const sentIds = new Set(sentAttachments.map((attachment) => attachment.id));\n    if (attachmentsProp === undefined) {\n      setInternalAttachments((current) => current.filter((item) => !sentIds.has(item.id)));\n    }\n    for (const attachment of sentAttachments) {\n      if (attachmentsProp !== undefined) onRemoveAttachment?.(attachment.id);\n    }\n  };\n\n  const submit = () => {\n    if (!canSend || sendingRef.current) return;\n    const sentValue = value;\n    const sentAttachments = attachments;\n    setSendError(null);\n    setRejections([]);\n    try {\n      const result = onSend({ content: sentValue.trim(), attachments: [...sentAttachments] });\n      if (result && typeof (result as Promise<void>).then === \"function\") {\n        sendingRef.current = true;\n        setSending(true);\n        void Promise.resolve(result)\n          .then(() => clearAfterSend(sentValue, sentAttachments))\n          .catch((reason: unknown) => {\n            setSendError(\n              reason instanceof Error\n                ? reason.message\n                : \"Unable to send message. Your draft was kept.\",\n            );\n          })\n          .finally(() => {\n            sendingRef.current = false;\n            setSending(false);\n          });\n      } else {\n        clearAfterSend(sentValue, sentAttachments);\n      }\n    } catch (reason) {\n      setSendError(\n        reason instanceof Error ? reason.message : \"Unable to send message. Your draft was kept.\",\n      );\n    }\n  };\n\n  const moveActive = (direction: 1 | -1) => {\n    const count = filteredCommands.length;\n    for (let step = 1; step <= count; step++) {\n      const index = (safeActiveIndex + direction * step + count * step) % count;\n      if (!filteredCommands[index]?.disabled) {\n        setActiveIndex(index);\n        return;\n      }\n    }\n  };\n\n  const onKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {\n    if (event.nativeEvent.isComposing || event.keyCode === 229) return;\n    if (menuOpen) {\n      if (event.key === \"ArrowDown\" || event.key === \"ArrowUp\") {\n        event.preventDefault();\n        moveActive(event.key === \"ArrowDown\" ? 1 : -1);\n        return;\n      }\n      if (event.key === \"Enter\" && !event.shiftKey) {\n        const command = filteredCommands[safeActiveIndex];\n        if (command && !command.disabled) {\n          event.preventDefault();\n          selectCommand(command);\n          return;\n        }\n      }\n      if (event.key === \"Escape\") {\n        event.preventDefault();\n        event.stopPropagation();\n        setDismissedFor(value);\n        return;\n      }\n    }\n    if (event.key === \"Enter\" && !event.shiftKey) {\n      const modified = event.metaKey || event.ctrlKey;\n      if (submitOn === \"enter\" || modified) {\n        event.preventDefault();\n        submit();\n      }\n    }\n  };\n\n  const addFiles = (files: File[]) => {\n    if (disabled || files.length === 0) return;\n    const accepted: File[] = [];\n    const rejected: AttachmentRejection[] = [];\n    let count = attachments.length;\n    for (const file of files) {\n      if (file.size > maxFileSizeBytes) {\n        rejected.push({\n          file,\n          reason: \"too-large\",\n          message: `${file.name} exceeds the ${formatSize(maxFileSizeBytes)} file size limit.`,\n        });\n      } else if (!matchesAccept(file, accept)) {\n        rejected.push({\n          file,\n          reason: \"invalid-type\",\n          message: `${file.name} is not a supported file type.`,\n        });\n      } else if (count >= maxFiles) {\n        rejected.push({\n          file,\n          reason: \"too-many\",\n          message: `${file.name} was not attached. You can attach up to ${maxFiles} files.`,\n        });\n      } else {\n        accepted.push(file);\n        count++;\n      }\n    }\n    setRejections(rejected);\n    if (rejected.length > 0) onAttachmentReject?.(rejected);\n    if (accepted.length > 0) {\n      if (attachmentsProp === undefined) {\n        const added = accepted.map((file): AttachmentItem => {\n          attachmentCounter++;\n          return {\n            id: `attachment-${attachmentCounter}`,\n            name: file.name,\n            size: file.size,\n            type: file.type,\n            status: \"ready\",\n            file,\n          };\n        });\n        setInternalAttachments((current) => [...current, ...added]);\n      }\n      onAttach?.(accepted);\n    }\n  };\n\n  const removeAttachment = (id: string) => {\n    if (attachmentsProp === undefined) {\n      setInternalAttachments((current) => current.filter((item) => item.id !== id));\n    }\n    onRemoveAttachment?.(id);\n  };\n\n  const hasFiles = (event: DragEvent) =>\n    Array.from(event.dataTransfer?.types ?? []).includes(\"Files\");\n\n  const state = disabled\n    ? \"disabled\"\n    : dragOver\n      ? \"drag-over\"\n      : menuOpen\n        ? \"slash-menu-open\"\n        : uploading\n          ? \"uploading\"\n          : isRunning\n            ? \"running\"\n            : value.length > 0 || attachments.length > 0\n              ? \"composing\"\n              : \"idle\";\n\n  const visibleError = error ?? sendError;\n  const attachmentsEnabled = maxFiles > 0;\n\n  return (\n    <form\n      {...rest}\n      ref={setFormRef}\n      className={cn(\"avrel-composer\", className)}\n      data-avrel-component=\"composer\"\n      data-state={state}\n      onSubmit={(event) => {\n        event.preventDefault();\n        submit();\n      }}\n      onDragEnter={(event) => {\n        if (!hasFiles(event)) return;\n        event.preventDefault();\n        if (disabled || !attachmentsEnabled) return;\n        dragDepth.current++;\n        setDragOver(true);\n      }}\n      onDragOver={(event) => {\n        if (hasFiles(event)) event.preventDefault();\n      }}\n      onDragLeave={(event) => {\n        if (!hasFiles(event)) return;\n        dragDepth.current = Math.max(0, dragDepth.current - 1);\n        if (dragDepth.current === 0) setDragOver(false);\n      }}\n      onDrop={(event) => {\n        if (!hasFiles(event)) return;\n        event.preventDefault();\n        dragDepth.current = 0;\n        setDragOver(false);\n        if (attachmentsEnabled) addFiles(Array.from(event.dataTransfer.files));\n      }}\n    >\n      {menuOpen ? (\n        <SlashMenu\n          id={listId}\n          commands={filteredCommands}\n          activeIndex={safeActiveIndex}\n          onSelect={selectCommand}\n          onActiveChange={setActiveIndex}\n        />\n      ) : null}\n\n      {attachments.length > 0 ? (\n        <ul className=\"avrel-composer__attachments\" aria-label=\"Attachments\">\n          {attachments.map((attachment) => (\n            <li\n              key={attachment.id}\n              className=\"avrel-composer__attachment\"\n              data-status={attachment.status ?? \"ready\"}\n            >\n              <Icon name=\"file\" />\n              <span className=\"avrel-composer__attachment-name\" title={attachment.name}>\n                {attachment.name}\n              </span>\n              <span className=\"avrel-composer__attachment-meta\">\n                {attachment.status === \"uploading\"\n                  ? \"Uploading…\"\n                  : attachment.status === \"error\"\n                    ? (attachment.error ?? \"Upload failed\")\n                    : attachment.size !== undefined\n                      ? formatSize(attachment.size)\n                      : null}\n              </span>\n              <Button\n                variant=\"ghost\"\n                size=\"icon\"\n                aria-label={`Remove ${attachment.name}`}\n                disabled={disabled || sending}\n                onClick={() => removeAttachment(attachment.id)}\n              >\n                <Icon name=\"close\" />\n              </Button>\n            </li>\n          ))}\n        </ul>\n      ) : null}\n\n      <Textarea\n        ref={textareaRef}\n        className=\"avrel-composer__textarea\"\n        aria-label={label}\n        aria-describedby={`${hintId}${visibleError || rejections.length ? ` ${errorId}` : \"\"}`}\n        aria-autocomplete={slashCommands.length > 0 ? \"list\" : undefined}\n        aria-controls={menuOpen ? listId : undefined}\n        aria-activedescendant={menuOpen ? `${listId}-option-${safeActiveIndex}` : undefined}\n        value={value}\n        rows={1}\n        disabled={disabled}\n        placeholder={placeholder}\n        onChange={(event) => setValue(event.target.value)}\n        onKeyDown={onKeyDown}\n        onPaste={(event) => {\n          const files = Array.from(event.clipboardData?.files ?? []);\n          if (files.length > 0 && attachmentsEnabled) {\n            event.preventDefault();\n            addFiles(files);\n          }\n        }}\n      />\n\n      {dragOver ? (\n        <div className=\"avrel-composer__drop\" aria-hidden=\"true\">\n          Drop files to attach\n        </div>\n      ) : null}\n\n      {visibleError || rejections.length > 0 ? (\n        <div id={errorId} className=\"avrel-composer__error\" role=\"alert\">\n          {visibleError ? <div>{visibleError}</div> : null}\n          {rejections.map((rejection, index) => (\n            <div key={index}>{rejection.message}</div>\n          ))}\n        </div>\n      ) : null}\n\n      <div className=\"avrel-composer__toolbar\">\n        <div className=\"avrel-composer__tools\">\n          {attachmentsEnabled ? (\n            <>\n              <Input\n                ref={fileInputRef}\n                type=\"file\"\n                className=\"avrel-composer__file-input\"\n                multiple={maxFiles > 1}\n                accept={accept}\n                disabled={disabled}\n                hidden\n                tabIndex={-1}\n                aria-label=\"Choose attachments\"\n                onChange={(event) => {\n                  addFiles(Array.from(event.target.files ?? []));\n                  event.target.value = \"\";\n                }}\n              />\n              <Button\n                variant=\"ghost\"\n                size=\"icon\"\n                aria-label=\"Attach files\"\n                disabled={disabled || sending}\n                onClick={() => fileInputRef.current?.click()}\n              >\n                <Icon name=\"attach\" />\n              </Button>\n            </>\n          ) : null}\n          {toolbarSlot}\n        </div>\n        <span id={hintId} className=\"avrel-composer__hint\">\n          {submitOn === \"mod-enter\" ? \"Ctrl/⌘ + Enter to send\" : \"Enter to send\"} · Shift + Enter\n          for a new line\n        </span>\n        {isRunning ? (\n          <Button\n            key=\"stop\"\n            variant=\"primary\"\n            size=\"icon\"\n            aria-label=\"Stop generating\"\n            disabled={disabled}\n            onClick={() => onStop?.()}\n            onKeyDown={(event) => {\n              if (event.key === \"Escape\") {\n                event.preventDefault();\n                onStop?.();\n              }\n            }}\n          >\n            <Icon name=\"stop\" />\n          </Button>\n        ) : (\n          <Button\n            key=\"send\"\n            type=\"submit\"\n            variant=\"primary\"\n            size=\"icon\"\n            aria-label=\"Send message\"\n            disabled={!canSend}\n          >\n            <Icon name=\"send\" />\n          </Button>\n        )}\n      </div>\n    </form>\n  );\n});\n",
+      "type": "registry:component",
+      "target": "@components/avrel/composer/index.tsx"
+    },
+    {
+      "path": "packages/ui/src/components/composer/slash-menu.tsx",
+      "content": "\"use client\";\n\nimport { forwardRef } from \"react\";\n\nexport interface SlashCommand {\n  /** Command name, with or without the leading slash. */\n  name: string;\n  description?: string;\n  disabled?: boolean;\n}\n\nexport interface SlashMenuProps {\n  id: string;\n  commands: readonly SlashCommand[];\n  activeIndex: number;\n  onSelect: (command: SlashCommand) => void;\n  onActiveChange?: (index: number) => void;\n}\n\nexport function commandName(command: SlashCommand): string {\n  return command.name.replace(/^\\//, \"\");\n}\n\nexport const SlashMenu = forwardRef<HTMLUListElement, SlashMenuProps>(function SlashMenu(\n  { id, commands, activeIndex, onSelect, onActiveChange },\n  ref,\n) {\n  return (\n    <ul\n      ref={ref}\n      id={id}\n      role=\"listbox\"\n      aria-label=\"Slash commands\"\n      className=\"avrel-slash-menu\"\n      data-avrel-component=\"slash-menu\"\n      data-state=\"open\"\n    >\n      {commands.map((command, index) => (\n        // Keyboard selection is handled by the textarea through aria-activedescendant.\n        // eslint-disable-next-line jsx-a11y/click-events-have-key-events\n        <li\n          key={command.name}\n          id={`${id}-option-${index}`}\n          role=\"option\"\n          aria-selected={index === activeIndex}\n          aria-disabled={command.disabled || undefined}\n          className=\"avrel-slash-menu__option\"\n          data-active={index === activeIndex ? \"true\" : \"false\"}\n          onMouseDown={(event) => event.preventDefault()}\n          onMouseEnter={() => {\n            if (!command.disabled) onActiveChange?.(index);\n          }}\n          onClick={() => {\n            if (!command.disabled) onSelect(command);\n          }}\n        >\n          <span className=\"avrel-slash-menu__name\">/{commandName(command)}</span>\n          {command.description ? (\n            <span className=\"avrel-slash-menu__description\">{command.description}</span>\n          ) : null}\n        </li>\n      ))}\n    </ul>\n  );\n});\n",
+      "type": "registry:component",
+      "target": "@components/avrel/composer/slash-menu.tsx"
+    },
+    {
+      "path": "packages/ui/src/components/theme-provider/index.tsx",
+      "content": "\"use client\";\n\nimport {\n  createContext,\n  forwardRef,\n  useCallback,\n  useContext,\n  useMemo,\n  useState,\n  type CSSProperties,\n  type HTMLAttributes,\n} from \"react\";\n\nimport { cn } from \"@/lib/utils\";\nimport { useIsomorphicLayoutEffect, useMediaQuery } from \"@/lib/avrel/hooks\";\nimport {\n  AVREL_THEMES,\n  AVREL_TOKEN_NAMES,\n  type AvrelMode,\n  type AvrelResolvedMode,\n  type AvrelTheme,\n  type AvrelTokenName,\n  type AvrelTokenOverrides,\n} from \"@/lib/avrel/tokens\";\n\nexport type ThemeTokenMap = Partial<Record<AvrelTokenName, string>>;\n\nexport interface AvrelThemeContextValue {\n  theme: AvrelTheme;\n  mode: AvrelMode;\n  resolvedMode: AvrelResolvedMode;\n  tokens: ThemeTokenMap;\n  setTheme: (theme: AvrelTheme) => void;\n  setMode: (mode: AvrelMode) => void;\n}\n\nconst defaultContext: AvrelThemeContextValue = {\n  theme: \"minimal\",\n  mode: \"light\",\n  resolvedMode: \"light\",\n  tokens: {},\n  setTheme: () => {},\n  setMode: () => {},\n};\n\nexport const AvrelThemeContext = createContext<AvrelThemeContextValue>(defaultContext);\n\nexport function useAvrelTheme(): AvrelThemeContextValue {\n  return useContext(AvrelThemeContext);\n}\n\nexport interface ThemeProviderProps extends Omit<HTMLAttributes<HTMLDivElement>, \"style\"> {\n  /** Preset name. Unspecified values inherit from a parent provider, then default to minimal. */\n  theme?: AvrelTheme;\n  /** Alias for `theme`. `theme` takes precedence when both are provided. */\n  preset?: AvrelTheme;\n  defaultTheme?: AvrelTheme;\n  mode?: AvrelMode;\n  defaultMode?: AvrelMode;\n  tokens?: AvrelTokenOverrides;\n  scope?: \"local\" | \"document\";\n  style?: CSSProperties;\n  onThemeChange?: (theme: AvrelTheme) => void;\n  onModeChange?: (mode: AvrelMode) => void;\n}\n\nconst knownTokens = new Set<string>(AVREL_TOKEN_NAMES);\n\nfunction normalizeTokens(tokens: AvrelTokenOverrides | undefined): ThemeTokenMap {\n  const out: ThemeTokenMap = {};\n  if (!tokens) return out;\n  for (const [key, value] of Object.entries(tokens)) {\n    const name = key.startsWith(\"--avrel-\") ? key : `--avrel-${key}`;\n    if (knownTokens.has(name) && typeof value === \"string\") {\n      out[name as AvrelTokenName] = value;\n    }\n  }\n  return out;\n}\n\nfunction validTheme(theme: AvrelTheme | undefined): AvrelTheme | undefined {\n  return theme !== undefined && AVREL_THEMES.includes(theme) ? theme : undefined;\n}\n\nexport function themeAttributes(context: Pick<AvrelThemeContextValue, \"theme\" | \"mode\">) {\n  return {\n    \"data-avrel-theme\": context.theme,\n    \"data-avrel-preset\": context.theme,\n    \"data-avrel-mode\": context.mode,\n  };\n}\n\nexport function themeStyle(tokens: ThemeTokenMap): CSSProperties {\n  return { ...tokens } as CSSProperties;\n}\n\nexport const ThemeProvider = forwardRef<HTMLDivElement, ThemeProviderProps>(function ThemeProvider(\n  {\n    theme: themeProp,\n    preset,\n    defaultTheme,\n    mode: modeProp,\n    defaultMode,\n    tokens,\n    scope = \"local\",\n    onThemeChange,\n    onModeChange,\n    className,\n    style,\n    children,\n    ...rest\n  },\n  ref,\n) {\n  const parent = useContext(AvrelThemeContext);\n  const [localTheme, setLocalTheme] = useState<AvrelTheme | undefined>(defaultTheme);\n  const [localMode, setLocalMode] = useState<AvrelMode | undefined>(defaultMode);\n\n  const theme =\n    validTheme(themeProp) ?? validTheme(preset) ?? validTheme(localTheme) ?? parent.theme;\n  const mode = modeProp ?? localMode ?? parent.mode;\n  const prefersDark = useMediaQuery(\"(prefers-color-scheme: dark)\");\n  const resolvedMode: AvrelResolvedMode =\n    mode === \"system\" ? (prefersDark ? \"dark\" : \"light\") : mode;\n\n  const tokenKey = JSON.stringify(normalizeTokens(tokens));\n  const mergedTokens = useMemo<ThemeTokenMap>(\n    () => ({ ...parent.tokens, ...(JSON.parse(tokenKey) as ThemeTokenMap) }),\n    [parent.tokens, tokenKey],\n  );\n\n  const setTheme = useCallback(\n    (next: AvrelTheme) => {\n      if (themeProp === undefined && preset === undefined) setLocalTheme(next);\n      onThemeChange?.(next);\n    },\n    [themeProp, preset, onThemeChange],\n  );\n  const setMode = useCallback(\n    (next: AvrelMode) => {\n      if (modeProp === undefined) setLocalMode(next);\n      onModeChange?.(next);\n    },\n    [modeProp, onModeChange],\n  );\n\n  useIsomorphicLayoutEffect(() => {\n    if (scope !== \"document\") return;\n    const element = document.documentElement;\n    const attributes = themeAttributes({ theme, mode });\n    const previousAttributes = Object.keys(attributes).map(\n      (key) => [key, element.getAttribute(key)] as const,\n    );\n    const previousTokens = Object.keys(mergedTokens).map(\n      (key) =>\n        [key, element.style.getPropertyValue(key), element.style.getPropertyPriority(key)] as const,\n    );\n    for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);\n    for (const [key, value] of Object.entries(mergedTokens)) {\n      if (value !== undefined) element.style.setProperty(key, value);\n    }\n    return () => {\n      for (const [key, value] of previousAttributes) {\n        if (value === null) element.removeAttribute(key);\n        else element.setAttribute(key, value);\n      }\n      for (const [key, value, priority] of previousTokens) {\n        if (value) element.style.setProperty(key, value, priority);\n        else element.style.removeProperty(key);\n      }\n    };\n  }, [scope, theme, mode, mergedTokens]);\n\n  const context = useMemo<AvrelThemeContextValue>(\n    () => ({ theme, mode, resolvedMode, tokens: mergedTokens, setTheme, setMode }),\n    [theme, mode, resolvedMode, mergedTokens, setTheme, setMode],\n  );\n\n  const hasOverrides = Object.keys(mergedTokens).length > 0;\n  return (\n    <AvrelThemeContext.Provider value={context}>\n      <div\n        {...rest}\n        ref={ref}\n        className={cn(\"avrel-theme\", className)}\n        data-avrel-component=\"theme-provider\"\n        data-scope={scope}\n        data-state={hasOverrides ? \"custom-override\" : mode}\n        {...themeAttributes(context)}\n        style={{ ...themeStyle(mergedTokens), ...style }}\n      >\n        {children}\n      </div>\n    </AvrelThemeContext.Provider>\n  );\n});\n",
+      "type": "registry:component",
+      "target": "@components/avrel/theme-provider/index.tsx"
+    },
+    {
+      "path": "packages/ui/src/lib/hooks.ts",
+      "content": "\"use client\";\n\nimport {\n  useCallback,\n  useEffect,\n  useLayoutEffect,\n  useRef,\n  useState,\n  useSyncExternalStore,\n  type MutableRefObject,\n  type Ref,\n} from \"react\";\n\nexport const useIsomorphicLayoutEffect =\n  typeof window === \"undefined\" ? useEffect : useLayoutEffect;\n\nconst noopSubscribe = () => () => {};\n\n/** Subscribe to a media query without accessing browser APIs during SSR. */\nexport function useMediaQuery(query: string, serverValue = false): boolean {\n  const subscribe = useCallback(\n    (onChange: () => void) => {\n      if (typeof window === \"undefined\" || typeof window.matchMedia !== \"function\") {\n        return noopSubscribe();\n      }\n      const media = window.matchMedia(query);\n      if (typeof media.addEventListener === \"function\") {\n        media.addEventListener(\"change\", onChange);\n        return () => media.removeEventListener(\"change\", onChange);\n      }\n      media.addListener(onChange);\n      return () => media.removeListener(onChange);\n    },\n    [query],\n  );\n  const getSnapshot = useCallback(() => {\n    if (typeof window === \"undefined\" || typeof window.matchMedia !== \"function\") {\n      return serverValue;\n    }\n    return window.matchMedia(query).matches;\n  }, [query, serverValue]);\n  const getServerSnapshot = useCallback(() => serverValue, [serverValue]);\n  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);\n}\n\nexport function useControllableState<T>(\n  value: T | undefined,\n  defaultValue: T,\n  onChange?: (value: T) => void,\n): [T, (value: T) => void] {\n  const [internal, setInternal] = useState(defaultValue);\n  const current = value !== undefined ? value : internal;\n  const latest = useRef({ value, onChange });\n  useIsomorphicLayoutEffect(() => {\n    latest.current = { value, onChange };\n  });\n  const set = useCallback((next: T) => {\n    if (latest.current.value === undefined) setInternal(() => next);\n    latest.current.onChange?.(next);\n  }, []);\n  return [current, set];\n}\n\nexport function assignRef<T>(ref: Ref<T> | undefined, value: T | null): void {\n  if (typeof ref === \"function\") ref(value);\n  else if (ref) (ref as MutableRefObject<T | null>).current = value;\n}\n",
+      "type": "registry:lib",
+      "target": "@lib/avrel/hooks.ts"
+    },
+    {
+      "path": "packages/ui/src/lib/tokens.ts",
+      "content": "export const AVREL_THEMES = [\"minimal\", \"studio\", \"terminal\"] as const;\nexport type AvrelTheme = (typeof AVREL_THEMES)[number];\nexport type AvrelMode = \"light\" | \"dark\" | \"system\";\nexport type AvrelResolvedMode = \"light\" | \"dark\";\n\nexport const AVREL_TOKEN_NAMES = [\n  \"--avrel-bg\",\n  \"--avrel-surface\",\n  \"--avrel-surface-elevated\",\n  \"--avrel-surface-subtle\",\n  \"--avrel-border\",\n  \"--avrel-border-strong\",\n  \"--avrel-ring\",\n  \"--avrel-fg\",\n  \"--avrel-fg-muted\",\n  \"--avrel-fg-subtle\",\n  \"--avrel-accent\",\n  \"--avrel-accent-fg\",\n  \"--avrel-accent-soft\",\n  \"--avrel-status-running\",\n  \"--avrel-status-running-bg\",\n  \"--avrel-status-running-border\",\n  \"--avrel-status-success\",\n  \"--avrel-status-success-bg\",\n  \"--avrel-status-success-border\",\n  \"--avrel-status-warn\",\n  \"--avrel-status-warn-bg\",\n  \"--avrel-status-warn-border\",\n  \"--avrel-status-error\",\n  \"--avrel-status-error-bg\",\n  \"--avrel-status-error-border\",\n  \"--avrel-syntax-keyword\",\n  \"--avrel-syntax-string\",\n  \"--avrel-syntax-comment\",\n  \"--avrel-syntax-number\",\n  \"--avrel-syntax-function\",\n  \"--avrel-syntax-type\",\n  \"--avrel-overlay\",\n  \"--avrel-shadow-sm\",\n  \"--avrel-shadow-md\",\n  \"--avrel-radius-sm\",\n  \"--avrel-radius-md\",\n  \"--avrel-radius-lg\",\n  \"--avrel-radius-full\",\n  \"--avrel-font-sans\",\n  \"--avrel-font-mono\",\n  \"--avrel-font-body\",\n  \"--avrel-font-meta\",\n  \"--avrel-message-gap\",\n  \"--avrel-duration-fast\",\n  \"--avrel-duration-normal\",\n  \"--avrel-duration-caret\",\n  \"--avrel-easing\",\n  \"--avrel-space-1\",\n  \"--avrel-space-2\",\n  \"--avrel-space-3\",\n  \"--avrel-space-4\",\n  \"--avrel-space-5\",\n  \"--avrel-space-6\",\n  \"--avrel-space-8\",\n  \"--avrel-text-xs\",\n  \"--avrel-text-sm\",\n  \"--avrel-text-md\",\n  \"--avrel-text-lg\",\n  \"--avrel-text-xl\",\n  \"--avrel-line-height\",\n  \"--avrel-line-height-tight\",\n  \"--avrel-font-regular\",\n  \"--avrel-font-medium\",\n  \"--avrel-font-semibold\",\n  \"--avrel-border-width\",\n  \"--avrel-focus-width\",\n  \"--avrel-control-size\",\n  \"--avrel-content-width\",\n  \"--avrel-sidebar-width\",\n  \"--avrel-sidebar-rail-width\",\n  \"--avrel-composer-max-height\",\n  \"--avrel-thread-height\",\n  \"--avrel-disabled-opacity\",\n  \"--avrel-safe-top\",\n  \"--avrel-safe-right\",\n  \"--avrel-safe-bottom\",\n  \"--avrel-safe-left\",\n  \"--avrel-viewport-height\",\n  \"--avrel-viewport-top\",\n  \"--avrel-bottom-bar-height\",\n  \"--avrel-z-content\",\n  \"--avrel-z-sticky\",\n  \"--avrel-z-nav\",\n  \"--avrel-z-sheet-backdrop\",\n  \"--avrel-z-sheet\",\n  \"--avrel-z-popover\",\n  \"--avrel-z-gate-backdrop\",\n  \"--avrel-z-gate\",\n  \"--avrel-z-toast\",\n] as const;\n\nexport type AvrelTokenName = (typeof AVREL_TOKEN_NAMES)[number];\nexport type AvrelThemeTokens = { [K in AvrelTokenName]: string };\nexport type AvrelShortTokenName = AvrelTokenName extends infer K\n  ? K extends `--avrel-${infer S}`\n    ? S\n    : never\n  : never;\nexport type AvrelTokenOverrides = Partial<AvrelThemeTokens> &\n  Partial<Record<AvrelShortTokenName, string>>;\n",
+      "type": "registry:lib",
+      "target": "@lib/avrel/tokens.ts"
+    },
+    {
+      "path": "packages/ui/src/lib/cn.ts",
+      "content": "import { clsx, type ClassValue } from \"clsx\";\nimport { extendTailwindMerge } from \"tailwind-merge\";\n\nconst twMerge = extendTailwindMerge({\n  extend: {\n    theme: {\n      color: [\n        \"avrel-bg\",\n        \"avrel-surface\",\n        \"avrel-surface-elevated\",\n        \"avrel-surface-subtle\",\n        \"avrel-border\",\n        \"avrel-border-strong\",\n        \"avrel-ring\",\n        \"avrel-fg\",\n        \"avrel-fg-muted\",\n        \"avrel-fg-subtle\",\n        \"avrel-accent\",\n        \"avrel-accent-fg\",\n        \"avrel-accent-soft\",\n      ],\n      radius: [\"avrel-sm\", \"avrel-md\", \"avrel-lg\"],\n      shadow: [\"avrel-sm\", \"avrel-md\"],\n    },\n  },\n});\n\nexport function cn(...inputs: ClassValue[]): string {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:lib",
+      "target": "@lib/utils.ts"
+    }
+  ],
+  "categories": [
+    "Chat & Streaming"
+  ],
+  "meta": {
+    "avrel": {
+      "kind": "component",
+      "layer": "Chat & Streaming",
+      "component": "composer",
+      "registryDependencies": [
+        "avrel-lib-hooks",
+        "avrel-primitive-controls",
+        "avrel-primitive-icons",
+        "avrel-styles",
+        "avrel-utils",
+        "theme-minimal",
+        "theme-provider"
+      ],
+      "owners": {
+        "@components/avrel/_primitives/controls.tsx": "avrel-primitive-controls",
+        "@components/avrel/_primitives/icons.tsx": "avrel-primitive-icons",
+        "@components/avrel/_primitives/primitives.css": "avrel-styles",
+        "@components/avrel/_styles/themes/minimal.css": "theme-minimal",
+        "@components/avrel/_styles/tokens/base.css": "avrel-tokens",
+        "@components/avrel/composer/composer.css": "composer",
+        "@components/avrel/composer/index.tsx": "composer",
+        "@components/avrel/composer/slash-menu.tsx": "composer",
+        "@components/avrel/theme-provider/index.tsx": "theme-provider",
+        "@lib/avrel/hooks.ts": "avrel-lib-hooks",
+        "@lib/avrel/tokens.ts": "avrel-lib-tokens",
+        "@lib/utils.ts": "avrel-utils"
+      }
+    }
+  },
+  "css": {
+    ".avrel-theme, .avrel-dialog, .avrel-popover": {
+      "box-sizing": "border-box",
+      "min-width": "0",
+      "color": "var(--avrel-fg)",
+      "background-color": "var(--avrel-bg)",
+      "font-family": "var(--avrel-font-body)",
+      "font-size": "var(--avrel-text-md)",
+      "line-height": "var(--avrel-line-height)"
+    },
+    ".avrel-theme *, .avrel-theme *::before, .avrel-theme *::after, .avrel-dialog *, .avrel-popover *": {
+      "box-sizing": "border-box"
+    },
+    ".avrel-visually-hidden": {
+      "position": "absolute",
+      "width": "1px",
+      "height": "1px",
+      "padding": "0",
+      "margin": "-1px",
+      "overflow": "hidden",
+      "clip-path": "inset(50%)",
+      "white-space": "nowrap",
+      "border": "0"
+    },
+    ".avrel-icon": {
+      "display": "inline-block",
+      "flex": "none",
+      "width": "1.125rem",
+      "height": "1.125rem",
+      "vertical-align": "middle"
+    },
+    ".avrel-button": {
+      "display": "inline-flex",
+      "align-items": "center",
+      "justify-content": "center",
+      "gap": "var(--avrel-space-2)",
+      "min-width": "0",
+      "min-height": "var(--avrel-control-size)",
+      "padding": "var(--avrel-space-2) var(--avrel-space-3)",
+      "border": "var(--avrel-border-width) solid var(--avrel-border-strong)",
+      "border-radius": "var(--avrel-radius-md)",
+      "background": "var(--avrel-surface-elevated)",
+      "color": "var(--avrel-fg)",
+      "font": "inherit",
+      "font-size": "var(--avrel-text-sm)",
+      "font-weight": "var(--avrel-font-medium)",
+      "line-height": "var(--avrel-line-height-tight)",
+      "cursor": "pointer",
+      "transition": "background-color var(--avrel-duration-fast) var(--avrel-easing),\n    border-color var(--avrel-duration-fast) var(--avrel-easing)"
+    },
+    ".avrel-button:hover:not(:disabled)": {
+      "background": "var(--avrel-surface-subtle)"
+    },
+    ".avrel-button[data-variant=\"primary\"]": {
+      "background": "var(--avrel-accent)",
+      "border-color": "var(--avrel-accent)",
+      "color": "var(--avrel-accent-fg)"
+    },
+    ".avrel-button[data-variant=\"primary\"]:hover:not(:disabled)": {
+      "background": "var(--avrel-accent)",
+      "filter": "brightness(0.94)"
+    },
+    ".avrel-button[data-variant=\"ghost\"]": {
+      "background": "transparent",
+      "border-color": "transparent"
+    },
+    ".avrel-button[data-variant=\"danger\"]": {
+      "background": "var(--avrel-status-error-bg)",
+      "border-color": "var(--avrel-status-error-border)",
+      "color": "var(--avrel-status-error)"
+    },
+    ".avrel-button[data-size=\"icon\"]": {
+      "width": "var(--avrel-control-size)",
+      "flex": "none",
+      "padding": "0"
+    },
+    ".avrel-button[data-size=\"sm\"]": {
+      "min-height": "2rem",
+      "padding": "var(--avrel-space-1) var(--avrel-space-2)",
+      "font-size": "var(--avrel-text-xs)"
+    },
+    ".avrel-button:disabled": {
+      "opacity": "var(--avrel-disabled-opacity)",
+      "cursor": "not-allowed"
+    },
+    ":where(.avrel-theme, .avrel-dialog, .avrel-popover, [data-avrel-component]) :is(button, a, input, textarea, select, pre, [tabindex], [role=\"log\"]):focus-visible, :is(.avrel-button, .avrel-field):focus-visible": {
+      "outline": "var(--avrel-focus-width) solid var(--avrel-ring)",
+      "outline-offset": "var(--avrel-focus-width)"
+    },
+    ".avrel-field, [data-avrel-component] :is(input, textarea, select), [data-avrel-theme] :is(input, textarea, select)": {
+      "font-size": "max(16px, 1em)"
+    },
+    ".avrel-field": {
+      "display": "block",
+      "width": "100%",
+      "min-width": "0",
+      "min-height": "var(--avrel-control-size)",
+      "padding": "var(--avrel-space-2) var(--avrel-space-3)",
+      "border": "var(--avrel-border-width) solid var(--avrel-border-strong)",
+      "border-radius": "var(--avrel-radius-md)",
+      "background": "var(--avrel-surface-elevated)",
+      "color": "var(--avrel-fg)",
+      "font-family": "inherit",
+      "line-height": "var(--avrel-line-height)"
+    },
+    ".avrel-field::placeholder": {
+      "color": "var(--avrel-fg-subtle)",
+      "opacity": "1"
+    },
+    ".avrel-field:disabled": {
+      "opacity": "var(--avrel-disabled-opacity)",
+      "cursor": "not-allowed"
+    },
+    ".avrel-skeleton": {
+      "height": "2.5rem",
+      "margin-block": "var(--avrel-space-2)",
+      "border-radius": "var(--avrel-radius-md)",
+      "background": "var(--avrel-surface-subtle)",
+      "animation": "avrel-pulse 1.4s ease-in-out infinite alternate"
+    },
+    "@keyframes avrel-pulse": {
+      "from": {
+        "opacity": "0.55"
+      },
+      "to": {
+        "opacity": "1"
+      }
+    },
+    ".avrel-collapsible": {
+      "min-width": "0"
+    },
+    ".avrel-collapsible__trigger": {
+      "padding": "var(--avrel-space-2) 0",
+      "border": "0",
+      "background": "transparent",
+      "color": "var(--avrel-fg)",
+      "font": "inherit",
+      "cursor": "pointer",
+      "text-align": "start"
+    },
+    ".avrel-collapsible__content": {
+      "color": "var(--avrel-fg-muted)"
+    },
+    ".avrel-dialog__overlay": {
+      "position": "fixed",
+      "inset": "0",
+      "z-index": "var(--avrel-z-gate-backdrop)",
+      "background": "var(--avrel-overlay)"
+    },
+    ".avrel-dialog__overlay[data-variant=\"drawer\"]": {
+      "z-index": "var(--avrel-z-sheet-backdrop)"
+    },
+    ".avrel-dialog": {
+      "position": "fixed",
+      "top": "calc(var(--avrel-viewport-top) + var(--avrel-viewport-height) / 2)",
+      "left": "50%",
+      "z-index": "var(--avrel-z-gate)",
+      "transform": "translate(-50%, -50%)",
+      "width": "calc(100% - 2 * var(--avrel-space-4))",
+      "max-width": "32rem",
+      "max-height": "calc(\n    var(--avrel-viewport-height) - var(--avrel-safe-top) - var(--avrel-safe-bottom) - 2 *\n      var(--avrel-space-4)\n  )",
+      "overflow": "auto",
+      "padding": "var(--avrel-space-5)",
+      "padding-inline-end": "calc(var(--avrel-space-5) + var(--avrel-safe-right))",
+      "border": "var(--avrel-border-width) solid var(--avrel-border)",
+      "border-radius": "var(--avrel-radius-lg)",
+      "background": "var(--avrel-surface-elevated)",
+      "box-shadow": "var(--avrel-shadow-md)"
+    },
+    ".avrel-dialog[data-variant=\"drawer\"]": {
+      "top": "var(--avrel-viewport-top)",
+      "left": "0",
+      "z-index": "var(--avrel-z-sheet)",
+      "transform": "none",
+      "width": "min(var(--avrel-sidebar-width), calc(100% - var(--avrel-space-8)))",
+      "max-width": "none",
+      "height": "var(--avrel-viewport-height)",
+      "max-height": "var(--avrel-viewport-height)",
+      "padding": "calc(var(--avrel-space-3) + var(--avrel-safe-top)) var(--avrel-space-3)\n    calc(var(--avrel-space-3) + var(--avrel-safe-bottom))\n    calc(var(--avrel-space-3) + var(--avrel-safe-left))",
+      "border-radius": "0",
+      "background": "var(--avrel-surface)",
+      "display": "flex",
+      "flex-direction": "column"
+    },
+    ".avrel-dialog__title": {
+      "margin": "0 0 var(--avrel-space-2)",
+      "padding-inline-end": "var(--avrel-control-size)",
+      "font-size": "var(--avrel-text-lg)"
+    },
+    ".avrel-dialog__description": {
+      "margin": "0 0 var(--avrel-space-4)",
+      "color": "var(--avrel-fg-muted)",
+      "font-size": "var(--avrel-text-sm)"
+    },
+    ".avrel-dialog__close": {
+      "position": "absolute",
+      "top": "calc(var(--avrel-space-3) + var(--avrel-safe-top))",
+      "right": "calc(var(--avrel-space-3) + var(--avrel-safe-right))"
+    },
+    ".avrel-popover": {
+      "z-index": "var(--avrel-z-popover)",
+      "width": "16rem",
+      "max-width": "calc(100vw - 2 * var(--avrel-space-4))",
+      "padding": "var(--avrel-space-3)",
+      "border": "var(--avrel-border-width) solid var(--avrel-border-strong)",
+      "border-radius": "var(--avrel-radius-md)",
+      "background": "var(--avrel-surface-elevated)",
+      "box-shadow": "var(--avrel-shadow-md)",
+      "font-size": "var(--avrel-text-sm)"
+    },
+    ".avrel-tabs": {
+      "min-width": "0"
+    },
+    ".avrel-tabs__list": {
+      "display": "flex",
+      "flex-wrap": "wrap",
+      "gap": "var(--avrel-space-1)",
+      "border-bottom": "var(--avrel-border-width) solid var(--avrel-border)"
+    },
+    ".avrel-tabs__trigger": {
+      "min-height": "var(--avrel-control-size)",
+      "padding": "var(--avrel-space-2) var(--avrel-space-3)",
+      "border": "0",
+      "border-bottom": "var(--avrel-focus-width) solid transparent",
+      "background": "transparent",
+      "color": "var(--avrel-fg-muted)",
+      "font": "inherit",
+      "font-size": "var(--avrel-text-sm)",
+      "cursor": "pointer"
+    },
+    ".avrel-tabs__trigger[data-state=\"active\"]": {
+      "border-bottom-color": "var(--avrel-accent)",
+      "color": "var(--avrel-fg)"
+    },
+    ".avrel-tabs__content": {
+      "padding-block": "var(--avrel-space-3)"
+    },
+    ".avrel-radio-group": {
+      "display": "flex",
+      "flex-direction": "column",
+      "gap": "var(--avrel-space-2)"
+    },
+    ".avrel-checkbox, .avrel-radio": {
+      "display": "inline-flex",
+      "flex": "none",
+      "align-items": "center",
+      "justify-content": "center",
+      "width": "1.25rem",
+      "height": "1.25rem",
+      "padding": "0",
+      "border": "var(--avrel-border-width) solid var(--avrel-border-strong)",
+      "background": "var(--avrel-surface-elevated)",
+      "color": "var(--avrel-accent-fg)",
+      "cursor": "pointer"
+    },
+    ".avrel-checkbox": {
+      "border-radius": "var(--avrel-radius-sm)"
+    },
+    ".avrel-radio": {
+      "border-radius": "var(--avrel-radius-full)"
+    },
+    ".avrel-checkbox[data-state=\"checked\"], .avrel-radio[data-state=\"checked\"]": {
+      "border-color": "var(--avrel-accent)",
+      "background": "var(--avrel-accent)"
+    },
+    ".avrel-checkbox:disabled, .avrel-radio:disabled": {
+      "opacity": "var(--avrel-disabled-opacity)",
+      "cursor": "not-allowed"
+    },
+    ".avrel-checkbox__indicator": {
+      "display": "flex"
+    },
+    ".avrel-radio__indicator": {
+      "width": "0.5rem",
+      "height": "0.5rem",
+      "border-radius": "var(--avrel-radius-full)",
+      "background": "var(--avrel-accent-fg)"
+    },
+    ".avrel-scroll-area": {
+      "overflow": "hidden",
+      "border-radius": "var(--avrel-radius-md)"
+    },
+    ".avrel-scroll-area__viewport": {
+      "width": "100%",
+      "height": "100%"
+    },
+    ".avrel-scroll-area__scrollbar": {
+      "display": "flex",
+      "padding": "2px",
+      "touch-action": "none",
+      "user-select": "none"
+    },
+    ".avrel-scroll-area__scrollbar[data-orientation=\"vertical\"]": {
+      "width": "0.5rem"
+    },
+    ".avrel-scroll-area__scrollbar[data-orientation=\"horizontal\"]": {
+      "flex-direction": "column",
+      "height": "0.5rem"
+    },
+    ".avrel-scroll-area__thumb": {
+      "flex": "1",
+      "border-radius": "var(--avrel-radius-full)",
+      "background": "var(--avrel-border-strong)"
+    },
+    "@media (prefers-reduced-motion: reduce)": {
+      ".avrel-skeleton": {
+        "animation": "none"
+      },
+      ".avrel-panel-trigger::before": {
+        "transition": "none"
+      },
+      ".avrel-status-badge__dot[data-pulse=\"true\"], .avrel-spinner": {
+        "animation": "none"
+      },
+      ":root, [data-avrel-theme], [data-avrel-preset]": {
+        "--avrel-duration-fast": "0ms",
+        "--avrel-duration-normal": "0ms",
+        "--avrel-duration-caret": "0ms"
+      }
+    },
+    ".avrel-panel": {
+      "box-sizing": "border-box",
+      "display": "flex",
+      "flex-direction": "column",
+      "gap": "var(--avrel-space-3)",
+      "width": "100%",
+      "min-width": "0",
+      "padding": "var(--avrel-space-4)",
+      "border": "var(--avrel-border-width) solid var(--avrel-border)",
+      "border-radius": "var(--avrel-radius-lg)",
+      "background": "var(--avrel-surface-elevated)",
+      "color": "var(--avrel-fg)",
+      "font-family": "var(--avrel-font-body)",
+      "font-size": "var(--avrel-text-sm)",
+      "line-height": "var(--avrel-line-height)",
+      "overflow-wrap": "anywhere"
+    },
+    ".avrel-panel *, .avrel-panel *::before, .avrel-panel *::after": {
+      "box-sizing": "border-box"
+    },
+    ".avrel-panel[data-state=\"error\"], .avrel-panel[data-state=\"failed\"]": {
+      "border-color": "var(--avrel-status-error-border)"
+    },
+    ".avrel-panel-header": {
+      "display": "flex",
+      "flex-wrap": "wrap",
+      "align-items": "center",
+      "justify-content": "space-between",
+      "gap": "var(--avrel-space-2)",
+      "min-width": "0"
+    },
+    ".avrel-panel-title": {
+      "margin": "0",
+      "min-width": "0",
+      "color": "var(--avrel-fg)",
+      "font-size": "var(--avrel-text-md)",
+      "font-weight": "var(--avrel-font-semibold)",
+      "line-height": "var(--avrel-line-height-tight)"
+    },
+    ".avrel-panel-body": {
+      "display": "flex",
+      "flex-direction": "column",
+      "gap": "var(--avrel-space-3)",
+      "min-width": "0"
+    },
+    ".avrel-panel-body[data-disclosure]": {
+      "padding-top": "var(--avrel-space-3)"
+    },
+    ".avrel-panel-trigger": {
+      "display": "flex",
+      "flex-wrap": "wrap",
+      "align-items": "center",
+      "gap": "var(--avrel-space-2)",
+      "width": "100%",
+      "min-width": "0",
+      "min-height": "2rem",
+      "padding": "0",
+      "border-radius": "var(--avrel-radius-sm)",
+      "color": "var(--avrel-fg)",
+      "font-weight": "var(--avrel-font-medium)",
+      "text-align": "start",
+      "overflow-wrap": "anywhere"
+    },
+    ".avrel-panel-trigger::before": {
+      "content": "\"\"",
+      "flex": "none",
+      "width": "0.45rem",
+      "height": "0.45rem",
+      "margin-inline": "0.15rem",
+      "border-right": "var(--avrel-focus-width) solid var(--avrel-fg-muted)",
+      "border-bottom": "var(--avrel-focus-width) solid var(--avrel-fg-muted)",
+      "transform": "rotate(-45deg)",
+      "transition": "transform var(--avrel-duration-fast) var(--avrel-easing)"
+    },
+    ".avrel-panel-trigger[data-state=\"open\"]::before": {
+      "transform": "rotate(45deg)"
+    },
+    ".avrel-panel-text": {
+      "margin": "0",
+      "color": "var(--avrel-fg-muted)",
+      "white-space": "pre-wrap",
+      "overflow-wrap": "anywhere"
+    },
+    ".avrel-panel-label": {
+      "margin": "0",
+      "color": "var(--avrel-fg-muted)",
+      "font-family": "var(--avrel-font-meta)",
+      "font-size": "var(--avrel-text-xs)",
+      "font-weight": "var(--avrel-font-medium)"
+    },
+    ".avrel-panel-actions": {
+      "display": "flex",
+      "flex-wrap": "wrap",
+      "align-items": "center",
+      "gap": "var(--avrel-space-2)",
+      "min-width": "0"
+    },
+    ".avrel-panel-actions[data-align=\"end\"]": {
+      "justify-content": "flex-end"
+    },
+    ".avrel-panel-code": {
+      "margin": "0",
+      "min-width": "0",
+      "max-width": "100%",
+      "padding": "var(--avrel-space-3)",
+      "overflow": "auto",
+      "border": "var(--avrel-border-width) solid var(--avrel-border)",
+      "border-radius": "var(--avrel-radius-md)",
+      "background": "var(--avrel-surface)",
+      "color": "var(--avrel-fg)",
+      "font-family": "var(--avrel-font-mono)",
+      "font-size": "var(--avrel-text-xs)",
+      "white-space": "pre-wrap",
+      "overflow-wrap": "anywhere"
+    },
+    ".avrel-panel-summary": {
+      "display": "grid",
+      "grid-template-columns": "minmax(0, 1fr) minmax(0, 2fr)",
+      "gap": "var(--avrel-space-2) var(--avrel-space-3)",
+      "margin": "0"
+    },
+    ".avrel-panel-summary dt": {
+      "color": "var(--avrel-fg-muted)"
+    },
+    ".avrel-panel-summary dd": {
+      "margin": "0",
+      "min-width": "0",
+      "white-space": "pre-wrap",
+      "overflow-wrap": "anywhere"
+    },
+    ".avrel-status-badge": {
+      "display": "inline-flex",
+      "align-items": "center",
+      "gap": "var(--avrel-space-1)",
+      "max-width": "100%",
+      "padding": "0.1rem var(--avrel-space-2)",
+      "border": "var(--avrel-border-width) solid var(--avrel-border)",
+      "border-radius": "var(--avrel-radius-full)",
+      "background": "var(--avrel-surface-subtle)",
+      "color": "var(--avrel-fg-muted)",
+      "font-family": "var(--avrel-font-meta)",
+      "font-size": "var(--avrel-text-xs)",
+      "font-weight": "var(--avrel-font-medium)",
+      "line-height": "var(--avrel-line-height)"
+    },
+    ".avrel-status-badge__dot": {
+      "flex": "none",
+      "width": "0.4rem",
+      "height": "0.4rem",
+      "border-radius": "var(--avrel-radius-full)",
+      "background": "currentColor"
+    },
+    ".avrel-status-badge[data-tone=\"running\"]": {
+      "color": "var(--avrel-status-running)",
+      "background": "var(--avrel-status-running-bg)",
+      "border-color": "var(--avrel-status-running-border)"
+    },
+    ".avrel-status-badge[data-tone=\"success\"]": {
+      "color": "var(--avrel-status-success)",
+      "background": "var(--avrel-status-success-bg)",
+      "border-color": "var(--avrel-status-success-border)"
+    },
+    ".avrel-status-badge[data-tone=\"warn\"]": {
+      "color": "var(--avrel-status-warn)",
+      "background": "var(--avrel-status-warn-bg)",
+      "border-color": "var(--avrel-status-warn-border)"
+    },
+    ".avrel-status-badge[data-tone=\"error\"]": {
+      "color": "var(--avrel-status-error)",
+      "background": "var(--avrel-status-error-bg)",
+      "border-color": "var(--avrel-status-error-border)"
+    },
+    ".avrel-status-badge__dot[data-pulse=\"true\"], .avrel-spinner": {
+      "animation": "avrel-pulse var(--avrel-duration-caret) ease-in-out infinite alternate"
+    },
+    ".avrel-spinner": {
+      "display": "inline-block",
+      "flex": "none",
+      "width": "0.75rem",
+      "height": "0.75rem",
+      "border": "var(--avrel-focus-width) solid currentColor",
+      "border-right-color": "transparent",
+      "border-radius": "var(--avrel-radius-full)",
+      "animation": "avrel-spin var(--avrel-duration-caret) linear infinite"
+    },
+    "@keyframes avrel-spin": {
+      "to": {
+        "transform": "rotate(360deg)"
+      }
+    },
+    ".avrel-error-banner": {
+      "padding": "var(--avrel-space-2) var(--avrel-space-3)",
+      "border": "var(--avrel-border-width) solid var(--avrel-status-error-border)",
+      "border-radius": "var(--avrel-radius-md)",
+      "background": "var(--avrel-status-error-bg)",
+      "color": "var(--avrel-status-error)",
+      "overflow-wrap": "anywhere"
+    },
+    ".avrel-form-field": {
+      "display": "flex",
+      "flex-direction": "column",
+      "gap": "var(--avrel-space-1)",
+      "min-width": "0",
+      "margin": "0",
+      "padding": "0",
+      "border": "0"
+    },
+    ".avrel-form-field__label": {
+      "padding": "0",
+      "color": "var(--avrel-fg)",
+      "font-size": "var(--avrel-text-sm)",
+      "font-weight": "var(--avrel-font-medium)"
+    },
+    ".avrel-form-field__error": {
+      "margin": "0",
+      "color": "var(--avrel-status-error)",
+      "font-size": "var(--avrel-text-sm)"
+    },
+    ".avrel-field[aria-invalid=\"true\"]": {
+      "border-color": "var(--avrel-status-error-border)"
+    },
+    ".avrel-panel textarea.avrel-field": {
+      "resize": "vertical"
+    },
+    ".avrel-button[aria-disabled=\"true\"]": {
+      "opacity": "var(--avrel-disabled-opacity)",
+      "cursor": "not-allowed"
+    },
+    ".avrel-choice": {
+      "display": "flex",
+      "align-items": "flex-start",
+      "gap": "var(--avrel-space-3)",
+      "min-width": "0",
+      "padding": "var(--avrel-space-2) var(--avrel-space-3)",
+      "border": "var(--avrel-border-width) solid var(--avrel-border)",
+      "border-radius": "var(--avrel-radius-md)",
+      "background": "var(--avrel-surface)"
+    },
+    ".avrel-choice[data-selected=\"true\"]": {
+      "border-color": "var(--avrel-accent)",
+      "background": "var(--avrel-accent-soft)"
+    },
+    ".avrel-choice > :is(.avrel-checkbox, .avrel-radio)": {
+      "margin-top": "0.15rem"
+    },
+    ".avrel-choice__label": {
+      "flex": "1",
+      "min-width": "0",
+      "cursor": "pointer"
+    },
+    ".avrel-choice__description": {
+      "display": "block",
+      "color": "var(--avrel-fg-muted)",
+      "font-size": "var(--avrel-text-xs)"
+    },
+    ".avrel-dialog.avrel-gate": {
+      "max-width": "40rem",
+      "padding-top": "calc(var(--avrel-space-5) + var(--avrel-control-size))",
+      "background": "var(--avrel-surface-elevated)"
+    },
+    ".avrel-gate > .avrel-panel": {
+      "padding": "0",
+      "border": "0"
+    },
+    "@media (max-width: 767px)": {
+      ".avrel-panel": {
+        "padding": "var(--avrel-space-3)"
+      },
+      ".avrel-dialog.avrel-gate": {
+        "padding": "calc(var(--avrel-space-3) + var(--avrel-control-size)) var(--avrel-space-3)\n      var(--avrel-space-3)"
+      },
+      ".avrel-panel-summary": {
+        "grid-template-columns": "minmax(0, 1fr)",
+        "gap": "var(--avrel-space-1)"
+      },
+      ".avrel-panel-summary dd:not(:last-child)": {
+        "margin-bottom": "var(--avrel-space-2)"
+      },
+      ".avrel-composer__hint": {
+        "position": "absolute",
+        "width": "1px",
+        "height": "1px",
+        "overflow": "hidden",
+        "clip-path": "inset(50%)",
+        "white-space": "nowrap"
+      },
+      ".avrel-composer__tools": {
+        "flex": "1"
+      }
+    },
+    ".avrel-panel .avrel-button:not(.avrel-panel-trigger):not([role=\"tab\"])": {
+      "flex-shrink": "0",
+      "max-width": "100%",
+      "overflow-wrap": "normal"
+    },
+    ":root, [data-avrel-theme], [data-avrel-preset]": {
+      "--avrel-duration-fast": "120ms",
+      "--avrel-duration-normal": "200ms",
+      "--avrel-duration-caret": "1s",
+      "--avrel-easing": "cubic-bezier(0.2, 0, 0, 1)",
+      "--avrel-space-1": "0.25rem",
+      "--avrel-space-2": "0.5rem",
+      "--avrel-space-3": "0.75rem",
+      "--avrel-space-4": "1rem",
+      "--avrel-space-5": "1.25rem",
+      "--avrel-space-6": "1.5rem",
+      "--avrel-space-8": "2rem",
+      "--avrel-text-xs": "0.75rem",
+      "--avrel-text-sm": "0.875rem",
+      "--avrel-text-md": "1rem",
+      "--avrel-text-lg": "1.125rem",
+      "--avrel-text-xl": "1.375rem",
+      "--avrel-line-height": "1.6",
+      "--avrel-line-height-tight": "1.3",
+      "--avrel-font-regular": "400",
+      "--avrel-font-medium": "500",
+      "--avrel-font-semibold": "650",
+      "--avrel-border-width": "1px",
+      "--avrel-focus-width": "2px",
+      "--avrel-control-size": "2.5rem",
+      "--avrel-content-width": "48rem",
+      "--avrel-sidebar-width": "18rem",
+      "--avrel-sidebar-rail-width": "3.75rem",
+      "--avrel-composer-max-height": "12rem",
+      "--avrel-thread-height": "32rem",
+      "--avrel-disabled-opacity": "0.5",
+      "--avrel-safe-top": "env(safe-area-inset-top, 0px)",
+      "--avrel-safe-right": "env(safe-area-inset-right, 0px)",
+      "--avrel-safe-bottom": "env(safe-area-inset-bottom, 0px)",
+      "--avrel-safe-left": "env(safe-area-inset-left, 0px)",
+      "--avrel-viewport-height": "100dvh",
+      "--avrel-viewport-top": "0px",
+      "--avrel-bottom-bar-height": "0px",
+      "--avrel-z-content": "0",
+      "--avrel-z-sticky": "10",
+      "--avrel-z-nav": "20",
+      "--avrel-z-sheet-backdrop": "30",
+      "--avrel-z-sheet": "40",
+      "--avrel-z-popover": "50",
+      "--avrel-z-gate-backdrop": "60",
+      "--avrel-z-gate": "70",
+      "--avrel-z-toast": "80"
+    },
+    ":root:not([data-avrel-theme], [data-avrel-preset]), [data-avrel-theme=\"minimal\"], [data-avrel-preset=\"minimal\"]": {
+      "color-scheme": "light",
+      "--avrel-bg": "#ffffff",
+      "--avrel-surface": "#f8fafc",
+      "--avrel-surface-elevated": "#ffffff",
+      "--avrel-surface-subtle": "#f1f5f9",
+      "--avrel-border": "#e2e8f0",
+      "--avrel-border-strong": "#64748b",
+      "--avrel-ring": "#2563eb",
+      "--avrel-fg": "#0f172a",
+      "--avrel-fg-muted": "#475569",
+      "--avrel-fg-subtle": "#526077",
+      "--avrel-accent": "#0f172a",
+      "--avrel-accent-fg": "#ffffff",
+      "--avrel-accent-soft": "#e2e8f0",
+      "--avrel-status-running": "#1d4ed8",
+      "--avrel-status-running-bg": "#eff6ff",
+      "--avrel-status-running-border": "#2563eb",
+      "--avrel-status-success": "#166534",
+      "--avrel-status-success-bg": "#f0fdf4",
+      "--avrel-status-success-border": "#15803d",
+      "--avrel-status-warn": "#92400e",
+      "--avrel-status-warn-bg": "#fffbeb",
+      "--avrel-status-warn-border": "#b45309",
+      "--avrel-status-error": "#b91c1c",
+      "--avrel-status-error-bg": "#fef2f2",
+      "--avrel-status-error-border": "#dc2626",
+      "--avrel-syntax-keyword": "#7e22ce",
+      "--avrel-syntax-string": "#166534",
+      "--avrel-syntax-comment": "#526077",
+      "--avrel-syntax-number": "#9a3412",
+      "--avrel-syntax-function": "#1d4ed8",
+      "--avrel-syntax-type": "#115e59",
+      "--avrel-overlay": "rgb(0 0 0 / 55%)",
+      "--avrel-shadow-sm": "0 1px 2px rgb(0 0 0 / 8%)",
+      "--avrel-shadow-md": "0 8px 24px rgb(0 0 0 / 14%)",
+      "--avrel-radius-sm": "0.375rem",
+      "--avrel-radius-md": "0.5rem",
+      "--avrel-radius-lg": "0.75rem",
+      "--avrel-radius-full": "999px",
+      "--avrel-font-sans": "\"Inter\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "--avrel-font-mono": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+      "--avrel-font-body": "\"Inter\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "--avrel-font-meta": "\"Inter\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "--avrel-message-gap": "1.5rem"
+    },
+    "[data-avrel-theme=\"minimal\"][data-avrel-mode=\"dark\"], [data-avrel-preset=\"minimal\"][data-avrel-mode=\"dark\"], :root:not([data-avrel-theme], [data-avrel-preset])[data-avrel-mode=\"dark\"]": {
+      "color-scheme": "dark",
+      "--avrel-bg": "#0b0f19",
+      "--avrel-surface": "#111827",
+      "--avrel-surface-elevated": "#1a2233",
+      "--avrel-surface-subtle": "#151d2c",
+      "--avrel-border": "#2b3648",
+      "--avrel-border-strong": "#94a3b8",
+      "--avrel-ring": "#93c5fd",
+      "--avrel-fg": "#f8fafc",
+      "--avrel-fg-muted": "#cbd5e1",
+      "--avrel-fg-subtle": "#a8b4c5",
+      "--avrel-accent": "#f8fafc",
+      "--avrel-accent-fg": "#0f172a",
+      "--avrel-accent-soft": "#263247",
+      "--avrel-status-running": "#93c5fd",
+      "--avrel-status-running-bg": "#132440",
+      "--avrel-status-running-border": "#60a5fa",
+      "--avrel-status-success": "#86efac",
+      "--avrel-status-success-bg": "#102d1d",
+      "--avrel-status-success-border": "#4ade80",
+      "--avrel-status-warn": "#fcd34d",
+      "--avrel-status-warn-bg": "#382a10",
+      "--avrel-status-warn-border": "#fbbf24",
+      "--avrel-status-error": "#fca5a5",
+      "--avrel-status-error-bg": "#3d1818",
+      "--avrel-status-error-border": "#f87171",
+      "--avrel-syntax-keyword": "#e9b8ff",
+      "--avrel-syntax-string": "#86efac",
+      "--avrel-syntax-comment": "#b0b8c4",
+      "--avrel-syntax-number": "#fdba74",
+      "--avrel-syntax-function": "#93c5fd",
+      "--avrel-syntax-type": "#5eead4",
+      "--avrel-overlay": "rgb(0 0 0 / 55%)",
+      "--avrel-shadow-sm": "0 1px 2px rgb(0 0 0 / 40%)",
+      "--avrel-shadow-md": "0 8px 24px rgb(0 0 0 / 50%)",
+      "--avrel-radius-sm": "0.375rem",
+      "--avrel-radius-md": "0.5rem",
+      "--avrel-radius-lg": "0.75rem",
+      "--avrel-radius-full": "999px",
+      "--avrel-font-sans": "\"Inter\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "--avrel-font-mono": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+      "--avrel-font-body": "\"Inter\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "--avrel-font-meta": "\"Inter\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "--avrel-message-gap": "1.5rem"
+    },
+    "@media (prefers-color-scheme: dark)": {
+      "[data-avrel-theme=\"minimal\"][data-avrel-mode=\"system\"], [data-avrel-preset=\"minimal\"][data-avrel-mode=\"system\"], :root:not([data-avrel-theme], [data-avrel-preset])[data-avrel-mode=\"system\"]": {
+        "color-scheme": "dark",
+        "--avrel-bg": "#0b0f19",
+        "--avrel-surface": "#111827",
+        "--avrel-surface-elevated": "#1a2233",
+        "--avrel-surface-subtle": "#151d2c",
+        "--avrel-border": "#2b3648",
+        "--avrel-border-strong": "#94a3b8",
+        "--avrel-ring": "#93c5fd",
+        "--avrel-fg": "#f8fafc",
+        "--avrel-fg-muted": "#cbd5e1",
+        "--avrel-fg-subtle": "#a8b4c5",
+        "--avrel-accent": "#f8fafc",
+        "--avrel-accent-fg": "#0f172a",
+        "--avrel-accent-soft": "#263247",
+        "--avrel-status-running": "#93c5fd",
+        "--avrel-status-running-bg": "#132440",
+        "--avrel-status-running-border": "#60a5fa",
+        "--avrel-status-success": "#86efac",
+        "--avrel-status-success-bg": "#102d1d",
+        "--avrel-status-success-border": "#4ade80",
+        "--avrel-status-warn": "#fcd34d",
+        "--avrel-status-warn-bg": "#382a10",
+        "--avrel-status-warn-border": "#fbbf24",
+        "--avrel-status-error": "#fca5a5",
+        "--avrel-status-error-bg": "#3d1818",
+        "--avrel-status-error-border": "#f87171",
+        "--avrel-syntax-keyword": "#e9b8ff",
+        "--avrel-syntax-string": "#86efac",
+        "--avrel-syntax-comment": "#b0b8c4",
+        "--avrel-syntax-number": "#fdba74",
+        "--avrel-syntax-function": "#93c5fd",
+        "--avrel-syntax-type": "#5eead4",
+        "--avrel-overlay": "rgb(0 0 0 / 55%)",
+        "--avrel-shadow-sm": "0 1px 2px rgb(0 0 0 / 40%)",
+        "--avrel-shadow-md": "0 8px 24px rgb(0 0 0 / 50%)",
+        "--avrel-radius-sm": "0.375rem",
+        "--avrel-radius-md": "0.5rem",
+        "--avrel-radius-lg": "0.75rem",
+        "--avrel-radius-full": "999px",
+        "--avrel-font-sans": "\"Inter\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "--avrel-font-mono": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+        "--avrel-font-body": "\"Inter\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "--avrel-font-meta": "\"Inter\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "--avrel-message-gap": "1.5rem"
+      }
+    },
+    ".avrel-composer": {
+      "position": "relative",
+      "display": "flex",
+      "flex-direction": "column",
+      "gap": "var(--avrel-space-2)",
+      "width": "100%",
+      "max-width": "var(--avrel-content-width)",
+      "min-width": "0",
+      "margin-inline": "auto",
+      "padding": "var(--avrel-space-3)",
+      "border": "var(--avrel-border-width) solid var(--avrel-border-strong)",
+      "border-radius": "var(--avrel-radius-lg)",
+      "background": "var(--avrel-surface-elevated)",
+      "color": "var(--avrel-fg)",
+      "font-family": "var(--avrel-font-body)",
+      "box-shadow": "var(--avrel-shadow-sm)",
+      "box-sizing": "border-box"
+    },
+    ".avrel-composer:focus-within": {
+      "outline": "var(--avrel-focus-width) solid var(--avrel-ring)",
+      "outline-offset": "var(--avrel-focus-width)"
+    },
+    ".avrel-composer[data-state=\"drag-over\"]": {
+      "border-color": "var(--avrel-accent)",
+      "background": "var(--avrel-accent-soft)"
+    },
+    ".avrel-composer[data-state=\"disabled\"]": {
+      "background": "var(--avrel-surface-subtle)"
+    },
+    ".avrel-composer .avrel-composer__textarea": {
+      "min-height": "2.75rem",
+      "max-height": "var(--avrel-composer-max-height)",
+      "padding": "var(--avrel-space-1)",
+      "border": "0",
+      "background": "transparent",
+      "font-size": "max(16px, 1em)",
+      "resize": "none",
+      "overflow-y": "auto"
+    },
+    ".avrel-composer .avrel-composer__textarea:focus-visible": {
+      "outline": "none"
+    },
+    ".avrel-composer__toolbar": {
+      "display": "flex",
+      "flex-wrap": "wrap",
+      "align-items": "center",
+      "gap": "var(--avrel-space-2)",
+      "min-width": "0"
+    },
+    ".avrel-composer__tools": {
+      "display": "flex",
+      "flex-wrap": "wrap",
+      "align-items": "center",
+      "gap": "var(--avrel-space-1)",
+      "min-width": "0"
+    },
+    ".avrel-composer__file-input": {
+      "display": "none"
+    },
+    ".avrel-composer__hint": {
+      "flex": "1",
+      "min-width": "0",
+      "color": "var(--avrel-fg-subtle)",
+      "font-family": "var(--avrel-font-meta)",
+      "font-size": "var(--avrel-text-xs)",
+      "text-align": "end"
+    },
+    ".avrel-composer__attachments": {
+      "display": "flex",
+      "flex-wrap": "wrap",
+      "gap": "var(--avrel-space-2)",
+      "margin": "0",
+      "padding": "0",
+      "list-style": "none"
+    },
+    ".avrel-composer__attachment": {
+      "display": "flex",
+      "align-items": "center",
+      "gap": "var(--avrel-space-1)",
+      "max-width": "100%",
+      "min-width": "0",
+      "padding-inline-start": "var(--avrel-space-2)",
+      "border": "var(--avrel-border-width) solid var(--avrel-border)",
+      "border-radius": "var(--avrel-radius-md)",
+      "background": "var(--avrel-surface)",
+      "font-size": "var(--avrel-text-sm)"
+    },
+    ".avrel-composer__attachment[data-status=\"error\"]": {
+      "border-color": "var(--avrel-status-error-border)",
+      "background": "var(--avrel-status-error-bg)",
+      "color": "var(--avrel-status-error)"
+    },
+    ".avrel-composer__attachment[data-status=\"uploading\"]": {
+      "border-color": "var(--avrel-status-running-border)",
+      "background": "var(--avrel-status-running-bg)",
+      "color": "var(--avrel-status-running)"
+    },
+    ".avrel-composer__attachment-name": {
+      "min-width": "0",
+      "overflow": "hidden",
+      "text-overflow": "ellipsis",
+      "white-space": "nowrap"
+    },
+    ".avrel-composer__attachment-meta": {
+      "flex": "none",
+      "max-width": "10rem",
+      "overflow-wrap": "anywhere",
+      "font-family": "var(--avrel-font-meta)",
+      "font-size": "var(--avrel-text-xs)"
+    },
+    ".avrel-composer__drop": {
+      "color": "var(--avrel-fg)",
+      "font-size": "var(--avrel-text-sm)",
+      "text-align": "center"
+    },
+    ".avrel-composer__error": {
+      "padding": "var(--avrel-space-2)",
+      "border": "var(--avrel-border-width) solid var(--avrel-status-error-border)",
+      "border-radius": "var(--avrel-radius-sm)",
+      "background": "var(--avrel-status-error-bg)",
+      "color": "var(--avrel-status-error)",
+      "font-size": "var(--avrel-text-sm)",
+      "overflow-wrap": "anywhere"
+    },
+    ".avrel-slash-menu": {
+      "position": "absolute",
+      "bottom": "calc(100% + var(--avrel-space-2))",
+      "left": "0",
+      "z-index": "var(--avrel-z-popover)",
+      "width": "100%",
+      "max-height": "15rem",
+      "margin": "0",
+      "padding": "var(--avrel-space-1)",
+      "overflow-y": "auto",
+      "list-style": "none",
+      "border": "var(--avrel-border-width) solid var(--avrel-border-strong)",
+      "border-radius": "var(--avrel-radius-md)",
+      "background": "var(--avrel-surface-elevated)",
+      "box-shadow": "var(--avrel-shadow-md)"
+    },
+    ".avrel-slash-menu__option": {
+      "display": "flex",
+      "flex-wrap": "wrap",
+      "align-items": "baseline",
+      "gap": "var(--avrel-space-1) var(--avrel-space-3)",
+      "padding": "var(--avrel-space-2) var(--avrel-space-3)",
+      "border-radius": "var(--avrel-radius-sm)",
+      "cursor": "pointer",
+      "overflow-wrap": "anywhere"
+    },
+    ".avrel-slash-menu__option[data-active=\"true\"]": {
+      "background": "var(--avrel-accent-soft)"
+    },
+    ".avrel-slash-menu__option[aria-disabled=\"true\"]": {
+      "opacity": "var(--avrel-disabled-opacity)",
+      "cursor": "not-allowed"
+    },
+    ".avrel-slash-menu__name": {
+      "color": "var(--avrel-fg)",
+      "font-family": "var(--avrel-font-mono)",
+      "font-size": "var(--avrel-text-sm)"
+    },
+    ".avrel-slash-menu__description": {
+      "color": "var(--avrel-fg-muted)",
+      "font-size": "var(--avrel-text-sm)"
+    }
+  },
+  "docs": "Import the project's global stylesheet from the application entry point to load Avrel styles.",
+  "cssVars": {
+    "theme": {
+      "color-avrel-bg": "var(--avrel-bg)",
+      "color-avrel-surface": "var(--avrel-surface)",
+      "color-avrel-surface-elevated": "var(--avrel-surface-elevated)",
+      "color-avrel-surface-subtle": "var(--avrel-surface-subtle)",
+      "color-avrel-border": "var(--avrel-border)",
+      "color-avrel-border-strong": "var(--avrel-border-strong)",
+      "color-avrel-ring": "var(--avrel-ring)",
+      "color-avrel-fg": "var(--avrel-fg)",
+      "color-avrel-fg-muted": "var(--avrel-fg-muted)",
+      "color-avrel-fg-subtle": "var(--avrel-fg-subtle)",
+      "color-avrel-accent": "var(--avrel-accent)",
+      "color-avrel-accent-fg": "var(--avrel-accent-fg)",
+      "color-avrel-accent-soft": "var(--avrel-accent-soft)",
+      "color-avrel-status-running": "var(--avrel-status-running)",
+      "color-avrel-status-running-bg": "var(--avrel-status-running-bg)",
+      "color-avrel-status-running-border": "var(--avrel-status-running-border)",
+      "color-avrel-status-success": "var(--avrel-status-success)",
+      "color-avrel-status-success-bg": "var(--avrel-status-success-bg)",
+      "color-avrel-status-success-border": "var(--avrel-status-success-border)",
+      "color-avrel-status-error": "var(--avrel-status-error)",
+      "color-avrel-status-error-bg": "var(--avrel-status-error-bg)",
+      "color-avrel-status-error-border": "var(--avrel-status-error-border)",
+      "color-avrel-status-warn": "var(--avrel-status-warn)",
+      "color-avrel-status-warn-bg": "var(--avrel-status-warn-bg)",
+      "color-avrel-status-warn-border": "var(--avrel-status-warn-border)",
+      "radius-avrel-sm": "var(--avrel-radius-sm)",
+      "radius-avrel-md": "var(--avrel-radius-md)",
+      "radius-avrel-lg": "var(--avrel-radius-lg)",
+      "font-avrel-sans": "var(--avrel-font-sans)",
+      "font-avrel-mono": "var(--avrel-font-mono)",
+      "shadow-avrel-sm": "var(--avrel-shadow-sm)",
+      "shadow-avrel-md": "var(--avrel-shadow-md)",
+      "ease-avrel": "var(--avrel-easing)"
+    }
+  }
+}

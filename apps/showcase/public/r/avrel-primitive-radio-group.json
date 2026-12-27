@@ -1,0 +1,44 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avrel-primitive-radio-group",
+  "type": "registry:lib",
+  "title": "Avrel Primitive Radio Group",
+  "description": "Shared Avrel Primitive Radio Group",
+  "dependencies": [
+    "@radix-ui/react-radio-group@^1.5.7",
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.7.3"
+  ],
+  "devDependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "packages/ui/src/primitives/radio-group.tsx",
+      "content": "\"use client\";\n\nimport * as RadioGroupPrimitive from \"@radix-ui/react-radio-group\";\nimport { forwardRef, type ComponentPropsWithoutRef, type ElementRef } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nexport const RadioGroup = forwardRef<\n  ElementRef<typeof RadioGroupPrimitive.Root>,\n  ComponentPropsWithoutRef<typeof RadioGroupPrimitive.Root>\n>(function RadioGroup({ className, ...props }, ref) {\n  return (\n    <RadioGroupPrimitive.Root\n      {...props}\n      ref={ref}\n      data-avrel-component=\"radio-group\"\n      className={cn(\"avrel-radio-group\", className)}\n    />\n  );\n});\n\nexport const RadioGroupItem = forwardRef<\n  ElementRef<typeof RadioGroupPrimitive.Item>,\n  ComponentPropsWithoutRef<typeof RadioGroupPrimitive.Item>\n>(function RadioGroupItem({ className, ...props }, ref) {\n  return (\n    <RadioGroupPrimitive.Item\n      {...props}\n      ref={ref}\n      data-avrel-component=\"radio-group-item\"\n      className={cn(\"avrel-radio\", className)}\n    >\n      <RadioGroupPrimitive.Indicator className=\"avrel-radio__indicator\" />\n    </RadioGroupPrimitive.Item>\n  );\n});\n",
+      "type": "registry:component",
+      "target": "@components/avrel/_primitives/radio-group.tsx"
+    },
+    {
+      "path": "packages/ui/src/lib/cn.ts",
+      "content": "import { clsx, type ClassValue } from \"clsx\";\nimport { extendTailwindMerge } from \"tailwind-merge\";\n\nconst twMerge = extendTailwindMerge({\n  extend: {\n    theme: {\n      color: [\n        \"avrel-bg\",\n        \"avrel-surface\",\n        \"avrel-surface-elevated\",\n        \"avrel-surface-subtle\",\n        \"avrel-border\",\n        \"avrel-border-strong\",\n        \"avrel-ring\",\n        \"avrel-fg\",\n        \"avrel-fg-muted\",\n        \"avrel-fg-subtle\",\n        \"avrel-accent\",\n        \"avrel-accent-fg\",\n        \"avrel-accent-soft\",\n      ],\n      radius: [\"avrel-sm\", \"avrel-md\", \"avrel-lg\"],\n      shadow: [\"avrel-sm\", \"avrel-md\"],\n    },\n  },\n});\n\nexport function cn(...inputs: ClassValue[]): string {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:lib",
+      "target": "@lib/utils.ts"
+    }
+  ],
+  "categories": [
+    "Shared"
+  ],
+  "meta": {
+    "avrel": {
+      "kind": "shared",
+      "registryDependencies": [
+        "avrel-utils"
+      ],
+      "owners": {
+        "@components/avrel/_primitives/radio-group.tsx": "avrel-primitive-radio-group",
+        "@lib/utils.ts": "avrel-utils"
+      }
+    }
+  },
+  "docs": "Import the project's global stylesheet from the application entry point to load Avrel styles."
+}

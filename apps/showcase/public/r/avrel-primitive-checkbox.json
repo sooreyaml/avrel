@@ -1,0 +1,52 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avrel-primitive-checkbox",
+  "type": "registry:lib",
+  "title": "Avrel Primitive Checkbox",
+  "description": "Shared Avrel Primitive Checkbox",
+  "dependencies": [
+    "@radix-ui/react-checkbox@^1.4.7",
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.7.3"
+  ],
+  "devDependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "packages/ui/src/primitives/checkbox.tsx",
+      "content": "\"use client\";\n\nimport * as CheckboxPrimitive from \"@radix-ui/react-checkbox\";\nimport { forwardRef, type ComponentPropsWithoutRef, type ElementRef } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\nimport { Icon } from \"@/components/avrel/_primitives/icons\";\n\nexport const Checkbox = forwardRef<\n  ElementRef<typeof CheckboxPrimitive.Root>,\n  ComponentPropsWithoutRef<typeof CheckboxPrimitive.Root>\n>(function Checkbox({ className, ...props }, ref) {\n  return (\n    <CheckboxPrimitive.Root\n      {...props}\n      ref={ref}\n      data-avrel-component=\"checkbox\"\n      className={cn(\"avrel-checkbox\", className)}\n    >\n      <CheckboxPrimitive.Indicator className=\"avrel-checkbox__indicator\">\n        <Icon name=\"check\" />\n      </CheckboxPrimitive.Indicator>\n    </CheckboxPrimitive.Root>\n  );\n});\n",
+      "type": "registry:component",
+      "target": "@components/avrel/_primitives/checkbox.tsx"
+    },
+    {
+      "path": "packages/ui/src/primitives/icons.tsx",
+      "content": "import type { ReactElement } from \"react\";\n\nconst paths = {\n  attach: \"M21 11.5 12.5 20a6 6 0 0 1-8.5-8.5l9-9a4 4 0 0 1 5.7 5.7l-9 9a2 2 0 0 1-2.8-2.8l8.3-8.3\",\n  send: \"M12 19V5m-6 6 6-6 6 6\",\n  stop: \"M7 7h10v10H7z\",\n  close: \"M6 6l12 12M18 6 6 18\",\n  down: \"M12 5v14m-6-6 6 6 6-6\",\n  plus: \"M12 5v14M5 12h14\",\n  trash: \"M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3\",\n  sidebar: \"M4 4h16v16H4zM9 4v16\",\n  copy: \"M9 9h11v11H9zM15 9V4H4v11h5\",\n  check: \"m5 12 4 4L19 6\",\n  file: \"M6 3h8l4 4v14H6zM14 3v5h4\",\n  search: \"M21 21l-5-5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0\",\n  chat: \"M4 4h16v12H9l-5 4z\",\n} as const;\n\nexport type IconName = keyof typeof paths;\n\nexport function Icon({ name }: { name: IconName }): ReactElement {\n  return (\n    <svg\n      className=\"avrel-icon\"\n      viewBox=\"0 0 24 24\"\n      width=\"18\"\n      height=\"18\"\n      fill={name === \"stop\" ? \"currentColor\" : \"none\"}\n      stroke=\"currentColor\"\n      strokeWidth=\"1.8\"\n      strokeLinecap=\"round\"\n      strokeLinejoin=\"round\"\n      aria-hidden=\"true\"\n      focusable=\"false\"\n    >\n      <path d={paths[name]} />\n    </svg>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/avrel/_primitives/icons.tsx"
+    },
+    {
+      "path": "packages/ui/src/lib/cn.ts",
+      "content": "import { clsx, type ClassValue } from \"clsx\";\nimport { extendTailwindMerge } from \"tailwind-merge\";\n\nconst twMerge = extendTailwindMerge({\n  extend: {\n    theme: {\n      color: [\n        \"avrel-bg\",\n        \"avrel-surface\",\n        \"avrel-surface-elevated\",\n        \"avrel-surface-subtle\",\n        \"avrel-border\",\n        \"avrel-border-strong\",\n        \"avrel-ring\",\n        \"avrel-fg\",\n        \"avrel-fg-muted\",\n        \"avrel-fg-subtle\",\n        \"avrel-accent\",\n        \"avrel-accent-fg\",\n        \"avrel-accent-soft\",\n      ],\n      radius: [\"avrel-sm\", \"avrel-md\", \"avrel-lg\"],\n      shadow: [\"avrel-sm\", \"avrel-md\"],\n    },\n  },\n});\n\nexport function cn(...inputs: ClassValue[]): string {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:lib",
+      "target": "@lib/utils.ts"
+    }
+  ],
+  "categories": [
+    "Shared"
+  ],
+  "meta": {
+    "avrel": {
+      "kind": "shared",
+      "registryDependencies": [
+        "avrel-primitive-icons",
+        "avrel-utils"
+      ],
+      "owners": {
+        "@components/avrel/_primitives/checkbox.tsx": "avrel-primitive-checkbox",
+        "@components/avrel/_primitives/icons.tsx": "avrel-primitive-icons",
+        "@lib/utils.ts": "avrel-utils"
+      }
+    }
+  },
+  "docs": "Import the project's global stylesheet from the application entry point to load Avrel styles."
+}

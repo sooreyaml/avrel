@@ -4,7 +4,11 @@
   "tasks": {
     "registry:build": {
       "dependsOn": ["build"],
-      "outputs": []
+      "outputs": ["../../apps/showcase/public/r/**"]
+    },
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**", "../../apps/showcase/public/r/**"]
     }
   }
 }

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avrel-tailwind-preset",
+  "type": "registry:lib",
+  "title": "Avrel Tailwind Preset",
+  "description": "Shared Avrel Tailwind Preset",
+  "dependencies": [],
+  "devDependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "packages/ui/src/tailwind-preset.ts",
+      "content": "const v = (name: string): string => `var(--avrel-${name})`;\nconst status = (name: string) => ({\n  DEFAULT: v(`status-${name}`),\n  bg: v(`status-${name}-bg`),\n  border: v(`status-${name}-border`),\n});\n\n/** Tailwind CSS v3 preset. */\nexport const avrelTailwindPreset = {\n  darkMode: [\"selector\", '[data-avrel-mode=\"dark\"]'] as [string, string],\n  theme: {\n    extend: {\n      colors: {\n        avrel: {\n          bg: v(\"bg\"),\n          surface: {\n            DEFAULT: v(\"surface\"),\n            elevated: v(\"surface-elevated\"),\n            subtle: v(\"surface-subtle\"),\n          },\n          \"surface-elevated\": v(\"surface-elevated\"),\n          \"surface-subtle\": v(\"surface-subtle\"),\n          border: { DEFAULT: v(\"border\"), strong: v(\"border-strong\") },\n          \"border-strong\": v(\"border-strong\"),\n          ring: v(\"ring\"),\n          fg: { DEFAULT: v(\"fg\"), muted: v(\"fg-muted\"), subtle: v(\"fg-subtle\") },\n          \"fg-muted\": v(\"fg-muted\"),\n          \"fg-subtle\": v(\"fg-subtle\"),\n          accent: { DEFAULT: v(\"accent\"), fg: v(\"accent-fg\"), soft: v(\"accent-soft\") },\n          \"accent-fg\": v(\"accent-fg\"),\n          \"accent-soft\": v(\"accent-soft\"),\n          status: {\n            running: status(\"running\"),\n            success: status(\"success\"),\n            warn: status(\"warn\"),\n            error: status(\"error\"),\n          },\n        },\n      },\n      borderRadius: {\n        \"avrel-sm\": v(\"radius-sm\"),\n        \"avrel-md\": v(\"radius-md\"),\n        \"avrel-lg\": v(\"radius-lg\"),\n      },\n      fontFamily: {\n        \"avrel-sans\": [v(\"font-sans\")],\n        \"avrel-mono\": [v(\"font-mono\")],\n      },\n      transitionDuration: {\n        \"avrel-fast\": v(\"duration-fast\"),\n        \"avrel-normal\": v(\"duration-normal\"),\n      },\n      boxShadow: {\n        \"avrel-sm\": v(\"shadow-sm\"),\n        \"avrel-md\": v(\"shadow-md\"),\n      },\n      zIndex: {\n        \"avrel-content\": v(\"z-content\"),\n        \"avrel-sticky\": v(\"z-sticky\"),\n        \"avrel-nav\": v(\"z-nav\"),\n        \"avrel-sheet\": v(\"z-sheet\"),\n        \"avrel-gate\": v(\"z-gate\"),\n        \"avrel-toast\": v(\"z-toast\"),\n      },\n    },\n  },\n};\n\nexport default avrelTailwindPreset;\n",
+      "type": "registry:lib",
+      "target": "@lib/avrel/tailwind-preset.ts"
+    }
+  ],
+  "categories": [
+    "Shared"
+  ],
+  "meta": {
+    "avrel": {
+      "kind": "shared",
+      "registryDependencies": [],
+      "owners": {
+        "@lib/avrel/tailwind-preset.ts": "avrel-tailwind-preset"
+      }
+    }
+  },
+  "docs": "Import the project's global stylesheet from the application entry point to load Avrel styles."
+}

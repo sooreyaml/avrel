@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avrel-lib-hooks",
+  "type": "registry:lib",
+  "title": "Avrel Lib Hooks",
+  "description": "Shared Avrel Lib Hooks",
+  "dependencies": [],
+  "devDependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "packages/ui/src/lib/hooks.ts",
+      "content": "\"use client\";\n\nimport {\n  useCallback,\n  useEffect,\n  useLayoutEffect,\n  useRef,\n  useState,\n  useSyncExternalStore,\n  type MutableRefObject,\n  type Ref,\n} from \"react\";\n\nexport const useIsomorphicLayoutEffect =\n  typeof window === \"undefined\" ? useEffect : useLayoutEffect;\n\nconst noopSubscribe = () => () => {};\n\n/** Subscribe to a media query without accessing browser APIs during SSR. */\nexport function useMediaQuery(query: string, serverValue = false): boolean {\n  const subscribe = useCallback(\n    (onChange: () => void) => {\n      if (typeof window === \"undefined\" || typeof window.matchMedia !== \"function\") {\n        return noopSubscribe();\n      }\n      const media = window.matchMedia(query);\n      if (typeof media.addEventListener === \"function\") {\n        media.addEventListener(\"change\", onChange);\n        return () => media.removeEventListener(\"change\", onChange);\n      }\n      media.addListener(onChange);\n      return () => media.removeListener(onChange);\n    },\n    [query],\n  );\n  const getSnapshot = useCallback(() => {\n    if (typeof window === \"undefined\" || typeof window.matchMedia !== \"function\") {\n      return serverValue;\n    }\n    return window.matchMedia(query).matches;\n  }, [query, serverValue]);\n  const getServerSnapshot = useCallback(() => serverValue, [serverValue]);\n  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);\n}\n\nexport function useControllableState<T>(\n  value: T | undefined,\n  defaultValue: T,\n  onChange?: (value: T) => void,\n): [T, (value: T) => void] {\n  const [internal, setInternal] = useState(defaultValue);\n  const current = value !== undefined ? value : internal;\n  const latest = useRef({ value, onChange });\n  useIsomorphicLayoutEffect(() => {\n    latest.current = { value, onChange };\n  });\n  const set = useCallback((next: T) => {\n    if (latest.current.value === undefined) setInternal(() => next);\n    latest.current.onChange?.(next);\n  }, []);\n  return [current, set];\n}\n\nexport function assignRef<T>(ref: Ref<T> | undefined, value: T | null): void {\n  if (typeof ref === \"function\") ref(value);\n  else if (ref) (ref as MutableRefObject<T | null>).current = value;\n}\n",
+      "type": "registry:lib",
+      "target": "@lib/avrel/hooks.ts"
+    }
+  ],
+  "categories": [
+    "Shared"
+  ],
+  "meta": {
+    "avrel": {
+      "kind": "shared",
+      "registryDependencies": [],
+      "owners": {
+        "@lib/avrel/hooks.ts": "avrel-lib-hooks"
+      }
+    }
+  },
+  "docs": "Import the project's global stylesheet from the application entry point to load Avrel styles."
+}
