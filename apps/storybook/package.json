@@ -9,7 +9,7 @@
     "build": "storybook build -o storybook-static",
     "lint": "eslint .",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run --root ../.. --project node"
+    "test": "vitest run --root ../.. --project node apps/storybook/"
   },
   "dependencies": {
     "@avrel/adapters": "workspace:*",

@@ -15,7 +15,7 @@
     "build": "tsc -p tsconfig.build.json && node scripts/bundle-registry.mjs",
     "lint": "eslint .",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run --root ../.. --project node"
+    "test": "vitest run --root ../.. --project node packages/cli/"
   },
   "dependencies": {
     "@avrel/protocol": "workspace:*",

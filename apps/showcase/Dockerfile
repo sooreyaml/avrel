@@ -20,7 +20,9 @@ COPY --from=pruner /repo/out/full/ .
 COPY tsconfig.base.json ./tsconfig.base.json
 COPY fixtures ./fixtures
 ARG AVREL_RELEASE_TAG=""
-ENV AVREL_RELEASE_TAG=$AVREL_RELEASE_TAG
+ARG NEXT_PUBLIC_API_URL=""
+ENV AVREL_RELEASE_TAG=$AVREL_RELEASE_TAG \
+    NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
 RUN pnpm exec turbo run build --filter=@avrel/showcase
 
 FROM node:22-alpine AS runner
@@ -33,6 +35,8 @@ COPY --from=builder --chown=node:node /repo/apps/showcase/.next/standalone ./
 COPY --from=builder --chown=node:node /repo/apps/showcase/.next/static ./apps/showcase/.next/static
 COPY --from=builder --chown=node:node /repo/apps/showcase/public ./apps/showcase/public
 COPY --from=builder --chown=node:node /repo/fixtures ./fixtures
+ARG NEXT_PUBLIC_API_URL=""
+ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
 USER node
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \

@@ -9,7 +9,7 @@
     "build": "tsc -p tsconfig.build.json && node dist/index.js",
     "lint": "eslint .",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run --root ../.. --project node",
+    "test": "vitest run --root ../.. --project node packages/registry-builder/",
     "registry:build": "node dist/index.js",
     "registry:check": "node dist/index.js --check"
   },

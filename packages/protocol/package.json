@@ -22,7 +22,7 @@
     "build": "tsc -p tsconfig.build.json && node scripts/generate-schema.mjs",
     "lint": "eslint .",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run --root ../.. --project node",
+    "test": "vitest run --root ../.. --project node packages/protocol/",
     "size": "size-limit"
   },
   "devDependencies": {

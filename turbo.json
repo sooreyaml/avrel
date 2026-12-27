@@ -8,6 +8,7 @@
       "env": [
         "AVREL_RELEASE_TAG",
         "NEXT_PUBLIC_AVREL_BACKEND_URL",
+        "NEXT_PUBLIC_API_URL",
         "NEXT_PUBLIC_AVREL_STORYBOOK_URL"
       ]
     },

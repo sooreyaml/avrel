@@ -184,6 +184,48 @@ describe("Showcase runtime endpoints", () => {
   });
 });
 
+describe("Showcase deployment configuration", () => {
+  it("uses NEXT_PUBLIC_API_URL as a fallback and lets runtime configuration override it", async () => {
+    const { GET } = await import("../src/app/api/config/route");
+    try {
+      vi.stubEnv("AVREL_BACKEND_URL", "");
+      vi.stubEnv("NEXT_PUBLIC_AVREL_BACKEND_URL", "");
+      vi.stubEnv("NEXT_PUBLIC_API_URL", "https://api.avrelkit.com");
+      expect(await GET().json()).toMatchObject({ backendUrl: "https://api.avrelkit.com" });
+      vi.stubEnv("AVREL_BACKEND_URL", "https://runtime.example.com");
+      expect(await GET().json()).toMatchObject({ backendUrl: "https://runtime.example.com" });
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it("routes every Coolify service through its configurable hostname", () => {
+    const compose = readFileSync(path.join(root, "docker-compose.coolify.yml"), "utf8");
+    const rules = compose.split("\n").filter((line) => line.includes(".rule=Host("));
+    expect(rules).toHaveLength(6);
+    const tick = String.fromCharCode(96);
+    for (const [router, variable] of [
+      ["avrel-showcase", "SHOWCASE_HOST"],
+      ["avrel-storybook", "STORYBOOK_HOST"],
+      ["avrel-api", "API_HOST"],
+    ]) {
+      const matching = rules.filter(
+        (line) =>
+          line.includes("routers." + router + ".rule=") ||
+          line.includes("routers." + router + "-http.rule="),
+      );
+      expect(matching).toHaveLength(2);
+      for (const line of matching) {
+        expect(line).toContain("Host(" + tick + "$" + "{" + variable + ":-");
+      }
+    }
+    const dockerfile = readFileSync(path.join(root, "apps/showcase/Dockerfile"), "utf8");
+    expect(compose).toContain("        NEXT_PUBLIC_API_URL: $" + "{NEXT_PUBLIC_API_URL:-}");
+    expect(dockerfile).toContain('ARG NEXT_PUBLIC_API_URL=""');
+    expect(dockerfile).toContain("ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL");
+  });
+});
+
 describe("Showcase styles", () => {
   it("keeps default link styles lower in specificity than button links", () => {
     const css = readFileSync(path.join(root, "apps/showcase/src/app/globals.css"), "utf8");

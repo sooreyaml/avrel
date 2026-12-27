@@ -10,7 +10,7 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run --root ../.. --project node"
+    "test": "vitest run --root ../.. --project node apps/showcase/"
   },
   "dependencies": {
     "@avrel/adapters": "workspace:*",

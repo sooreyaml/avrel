@@ -10,6 +10,8 @@ Avrel is self-hosted with Coolify. This runbook prepares the Showcase, Storybook
 | Storybook                            | `https://storybook.avrel.<domain>` | 8080           | `/healthz`               |
 | FastAPI reference backend (optional) | `https://api.avrel.<domain>`       | 8000           | `/health` and `/healthz` |
 
+To use different hostnames, including an apex domain, set `SHOWCASE_HOST`, `STORYBOOK_HOST`, and `API_HOST` without a scheme. For example, `avrelkit.com`, `storybook.avrelkit.com`, and `api.avrelkit.com`. Point DNS records for those hostnames to the Coolify server. The default URLs and CORS origin follow these overrides.
+
 Storybook listens on 8080 inside its container because it runs as a non-root user. Traefik exposes all three services publicly over HTTPS on port 443.
 
 All three images are multi-stage and run as non-root users. Build them from the repository root:
@@ -79,6 +81,8 @@ Use `/` as the base directory for each. Set the domains in Coolify and copy the 
 | ------------------------------------------------------------------ | -------------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | `AVREL_DOMAIN`                                                     | Compose                    | Base domain used to derive hostnames and URLs.                                                                      |
 | `AVREL_CERT_RESOLVER`                                              | Traefik                    | TLS certificate resolver; defaults to `letsencrypt`.                                                                |
+| `SHOWCASE_HOST`, `STORYBOOK_HOST`, `API_HOST`                      | Compose                    | Optional hostname overrides for Traefik and the derived URLs.                                                       |
+| `NEXT_PUBLIC_API_URL`                                              | Showcase build and Compose | Optional backend URL fallback. Runtime `AVREL_BACKEND_URL` takes precedence.                                        |
 | `AVREL_PUBLIC_URL`                                                 | Showcase runtime           | Public Showcase origin used in installation snippets.                                                               |
 | `AVREL_STORYBOOK_URL`                                              | Showcase runtime           | Link to Storybook.                                                                                                  |
 | `AVREL_BACKEND_URL`                                                | Showcase runtime           | Default backend shown in the workspace. A URL saved by the visitor takes precedence.                                |
