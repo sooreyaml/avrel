@@ -1,0 +1,45 @@
+[project]
+name = "avrel-backends"
+version = "0.0.0"
+description = "FastAPI reference backends for Avrel (Strands, LangGraph, PydanticAI, raw SDK)"
+requires-python = ">=3.12"
+dependencies = [
+  "avrel-protocol",
+  "fastapi>=0.115",
+  "uvicorn>=0.34",
+  "httpx>=0.28",
+]
+
+[dependency-groups]
+dev = [
+  "ruff>=0.14",
+  "mypy>=1.14",
+  "pytest>=8.3",
+  "pytest-asyncio>=0.25",
+]
+
+[tool.uv.sources]
+avrel-protocol = { path = "../../packages/protocol-py", editable = true }
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = [".", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+files = ["_shared", "tests"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["."]

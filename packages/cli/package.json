@@ -1,0 +1,26 @@
+{
+  "name": "avrel",
+  "version": "0.0.0",
+  "description": "Avrel CLI: npx avrel init | add | list | diff",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "avrel": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --root ../.. --project node"
+  },
+  "dependencies": {
+    "@avrel/protocol": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0"
+  }
+}

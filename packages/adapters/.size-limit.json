@@ -1,0 +1,8 @@
+[
+  {
+    "name": "@avrel/adapters",
+    "path": "dist/index.js",
+    "limit": "12 KB",
+    "gzip": true
+  }
+]

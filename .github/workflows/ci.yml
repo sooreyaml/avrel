@@ -1,0 +1,194 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main, dev]
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  UV_LINK_MODE: copy
+
+jobs:
+  js:
+    name: JS/TS lint, typecheck, test, build, size
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm lint
+
+      - run: pnpm format:check
+
+      - run: pnpm typecheck
+
+      - run: pnpm test
+
+      - run: pnpm build
+
+      - run: pnpm size
+
+  python:
+    name: Python (${{ matrix.project }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [packages/protocol-py, examples/backends]
+    defaults:
+      run:
+        working-directory: ${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - run: uv sync --locked
+
+      - run: uv run ruff check .
+
+      - run: uv run ruff format --check .
+
+      - run: uv run mypy --strict
+
+      - run: uv run pytest
+
+  dependency-guard:
+    name: Dependency guard (NFR-06)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: No provider SDKs in packages/*
+        run: pnpm deps:guard
+
+  parity:
+    name: TS <-> Python schema parity (placeholder)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+
+      # Becomes a real gate in Phase 1 (AVR-009); skips until schema.json is generated.
+      - run: make parity
+
+  storybook:
+    name: Storybook build (placeholder)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # Enabled in Phase 6 (AVR-042) once apps/storybook has a build-storybook script.
+      - name: Build Storybook if configured
+        run: |
+          scripts="$(pnpm --filter @avrel/storybook run)"
+          if [[ "$scripts" == *build-storybook* ]]; then
+            pnpm --filter @avrel/storybook build-storybook
+          else
+            echo "storybook: skipped (build-storybook not configured yet; arrives in AVR-042)"
+          fi
+
+  registry-smoke:
+    name: Registry consumer smoke test (placeholder)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # Enabled in Phase 5 (AVR-041) once scripts/smoke-test-consumers.mjs exists.
+      - name: Registry smoke test if present
+        run: |
+          if [ -f scripts/smoke-test-consumers.mjs ]; then
+            pnpm registry:build
+            node scripts/smoke-test-consumers.mjs
+          else
+            echo "registry smoke: skipped (scripts/smoke-test-consumers.mjs not present yet; arrives in AVR-041)"
+          fi
+
+  a11y:
+    name: Playwright axe checks (placeholder)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # Enabled in Phase 7 (AVR-047) once apps/storybook/tests/a11y.spec.ts exists.
+      - name: Axe checks if present
+        run: |
+          if [ -f apps/storybook/tests/a11y.spec.ts ]; then
+            pnpm exec playwright install --with-deps chromium
+            pnpm --filter @avrel/storybook exec playwright test tests/a11y.spec.ts
+          else
+            echo "a11y: skipped (apps/storybook/tests/a11y.spec.ts not present yet; arrives in AVR-047)"
+          fi

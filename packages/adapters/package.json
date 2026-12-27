@@ -1,0 +1,30 @@
+{
+  "name": "@avrel/adapters",
+  "version": "0.0.0",
+  "description": "Avrel client store, reducer and SSE/WebSocket transports",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --root ../.. --project node",
+    "size": "size-limit"
+  },
+  "dependencies": {
+    "@avrel/protocol": "workspace:*"
+  }
+}

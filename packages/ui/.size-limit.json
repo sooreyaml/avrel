@@ -1,0 +1,8 @@
+[
+  {
+    "name": "@avrel/ui/approval-card",
+    "path": "dist/components/approval-card/index.js",
+    "limit": "12 KB",
+    "gzip": true
+  }
+]

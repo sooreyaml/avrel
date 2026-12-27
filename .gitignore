@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+.next/
+storybook-static/
+.turbo/
+coverage/
+*.tsbuildinfo
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+*.egg-info/
+
+# Env & local
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# Source planning documents kept locally (not part of the repo)
+/avrel-v1-plan.md
+/avrel-v1-plan.pdf
+/prd-avrel-v1.md
+/prd-avrel-v1.pdf
+/tasks-prd-avrel-v1.md
+/tasks-prd-avrel-v1.pdf
+/render_avrel_pdfs.py

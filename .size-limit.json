@@ -1,0 +1,20 @@
+[
+  {
+    "name": "@avrel/protocol",
+    "path": "packages/protocol/dist/index.js",
+    "limit": "6 KB",
+    "gzip": true
+  },
+  {
+    "name": "@avrel/adapters",
+    "path": "packages/adapters/dist/index.js",
+    "limit": "12 KB",
+    "gzip": true
+  },
+  {
+    "name": "@avrel/ui/approval-card",
+    "path": "packages/ui/dist/components/approval-card/index.js",
+    "limit": "12 KB",
+    "gzip": true
+  }
+]
