@@ -87,3 +87,66 @@
 .avrel-json-tree__count {
   color: var(--avrel-fg-muted);
 }
+
+.avrel-tool-call-card__body[data-state="open"] {
+  animation: avrel-reveal var(--avrel-duration-normal) var(--avrel-easing);
+}
+
+.avrel-tool-call-card__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--avrel-space-2);
+}
+
+.avrel-tool-call-card__tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: var(--avrel-border-width) solid var(--avrel-border);
+  border-radius: var(--avrel-radius-md);
+  background: var(--avrel-surface-subtle);
+}
+
+.avrel-tool-call-card__tab {
+  appearance: none;
+  border: 0;
+  border-radius: calc(var(--avrel-radius-md) - 2px);
+  padding: 0.25rem 0.625rem;
+  background: transparent;
+  color: var(--avrel-fg-muted);
+  font-family: var(--avrel-font-meta);
+  font-size: var(--avrel-text-xs);
+  font-weight: var(--avrel-font-medium);
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    background-color var(--avrel-duration-fast) var(--avrel-easing),
+    color var(--avrel-duration-fast) var(--avrel-easing),
+    box-shadow var(--avrel-duration-fast) var(--avrel-easing);
+}
+
+.avrel-tool-call-card__tab:hover {
+  color: var(--avrel-fg);
+}
+
+.avrel-tool-call-card__tab[data-active="true"] {
+  background: var(--avrel-surface-elevated);
+  color: var(--avrel-fg);
+  box-shadow: var(--avrel-shadow-sm);
+}
+
+.avrel-tool-call-card__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--avrel-space-2);
+  min-width: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avrel-tool-call-card__body[data-state="open"] {
+    animation: none;
+  }
+}

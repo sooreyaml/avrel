@@ -37,6 +37,11 @@ const preview: Preview = {
     layout: "fullscreen",
     controls: { expanded: true },
     a11y: { options: { iframes: false } },
+    options: {
+      storySort: {
+        order: ["Foundations", "Layer 1", "Layer 2", "Layer 3", "Layer 4", "Fixtures"],
+      },
+    },
     viewport: {
       viewports: {
         mobile: {
@@ -64,7 +69,9 @@ const preview: Preview = {
       const mode = context.globals["mode"] === "dark" ? "dark" : "light";
       return (
         <ThemeProvider theme={theme} mode={mode} scope="document" className="storybook-canvas">
-          <Story />
+          <div className="storybook-frame">
+            <Story />
+          </div>
         </ThemeProvider>
       );
     },

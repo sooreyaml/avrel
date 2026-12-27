@@ -77,10 +77,23 @@
   font-weight: var(--avrel-font-semibold);
 }
 
+.avrel-message-thread__message[data-role="user"] {
+  align-items: flex-end;
+}
+
+.avrel-message-thread__message[data-role="assistant"] {
+  align-items: flex-start;
+}
+
+.avrel-message-thread__message[data-role="assistant"] > .avrel-streaming-message {
+  width: 100%;
+}
+
 .avrel-message-thread__message[data-role="user"] > .avrel-streaming-message {
   align-self: flex-end;
-  max-width: 90%;
+  max-width: min(85%, 38rem);
   padding: var(--avrel-space-3) var(--avrel-space-4);
+  border: var(--avrel-border-width) solid var(--avrel-border);
   border-radius: var(--avrel-radius-lg);
   background: var(--avrel-surface-subtle);
 }

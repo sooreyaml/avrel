@@ -72,3 +72,87 @@
 .avrel-diff-viewer__table tr[data-kind="meta"] {
   color: var(--avrel-fg-muted);
 }
+
+.avrel-diff-viewer__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--avrel-space-2);
+  padding: var(--avrel-space-2) var(--avrel-space-3);
+  border-bottom: var(--avrel-border-width) solid var(--avrel-border);
+  background: var(--avrel-surface-subtle);
+}
+
+.avrel-diff-viewer__stat--add {
+  color: var(--avrel-status-success);
+  font-family: var(--avrel-font-mono);
+  font-weight: var(--avrel-font-medium);
+}
+
+.avrel-diff-viewer__stat--remove {
+  color: var(--avrel-status-error);
+  font-family: var(--avrel-font-mono);
+  font-weight: var(--avrel-font-medium);
+}
+
+.avrel-diff-viewer__modes {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border: var(--avrel-border-width) solid var(--avrel-border);
+  border-radius: var(--avrel-radius-md);
+  background: var(--avrel-surface);
+}
+
+.avrel-diff-viewer__mode {
+  appearance: none;
+  border: 0;
+  border-radius: calc(var(--avrel-radius-md) - 2px);
+  padding: 0.2rem 0.55rem;
+  background: transparent;
+  color: var(--avrel-fg-muted);
+  font-family: var(--avrel-font-meta);
+  font-size: var(--avrel-text-xs);
+  font-weight: var(--avrel-font-medium);
+  cursor: pointer;
+}
+
+.avrel-diff-viewer__mode[data-active="true"] {
+  background: var(--avrel-surface-elevated);
+  color: var(--avrel-fg);
+  box-shadow: var(--avrel-shadow-sm);
+}
+
+.avrel-diff-viewer__table--split td[data-kind="add"] {
+  background: var(--avrel-status-success-bg);
+}
+
+.avrel-diff-viewer__table--split td[data-kind="remove"] {
+  background: var(--avrel-status-error-bg);
+}
+
+.avrel-diff-viewer__table--split td[data-kind="empty"] {
+  background: var(--avrel-surface-subtle);
+}
+
+.avrel-diff-tok--keyword {
+  color: var(--avrel-syntax-keyword);
+}
+
+.avrel-diff-tok--string {
+  color: var(--avrel-syntax-string);
+}
+
+.avrel-diff-tok--comment {
+  color: var(--avrel-syntax-comment);
+  font-style: italic;
+}
+
+.avrel-diff-tok--number {
+  color: var(--avrel-syntax-number);
+}
+
+.avrel-diff-tok--type {
+  color: var(--avrel-syntax-type);
+}

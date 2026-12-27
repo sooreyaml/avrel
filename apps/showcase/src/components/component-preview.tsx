@@ -10,7 +10,6 @@ import { InlineFormCard } from "@avrel/ui/inline-form-card";
 import { MessageThread } from "@avrel/ui/message-thread";
 import { PlanTracker } from "@avrel/ui/plan-tracker";
 import { Button } from "@avrel/ui/primitives";
-import { StatusBadge } from "@avrel/ui/primitives";
 import { QuestionCard } from "@avrel/ui/question-card";
 import { ReasoningBlock } from "@avrel/ui/reasoning-block";
 import { StreamingMessage } from "@avrel/ui/streaming-message";
@@ -18,7 +17,7 @@ import { SubagentActivity } from "@avrel/ui/subagent-activity";
 import { ThemeProvider } from "@avrel/ui/theme-provider";
 import { ThreadSidebar } from "@avrel/ui/thread-sidebar";
 import { ToolCallCard } from "@avrel/ui/tool-call-card";
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
 import type { ComponentSlug } from "../lib/catalog";
 
 const citations = [
@@ -27,62 +26,89 @@ const citations = [
     index: 1,
     title: "HTML Standard: Server-sent events",
     sourceUrl: "https://html.spec.whatwg.org/multipage/server-sent-events.html",
-    snippet: "Server-sent events deliver a stream of updates over HTTP.",
+    snippet: "Server-sent events deliver a resumable stream of updates over HTTP with Last-Event-ID.",
   },
   {
     id: "preview-2",
     index: 2,
     title: "MDN: WebSockets API",
     sourceUrl: "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API",
-    snippet: "WebSockets provide bidirectional communication.",
+    snippet: "WebSockets provide full-duplex bidirectional communication over a persistent connection.",
   },
 ];
 
-function ArtifactPreview() {
-  const mobile = useSyncExternalStore(subscribeMobile, getMobile, () => false);
-  const [open, setOpen] = useState(false);
-  return (
-    <>
-      <ArtifactPane
-        resizable={false}
-        {...(mobile ? { open, onOpenChange: setOpen } : {})}
-        artifacts={[
-          {
-            id: "md",
-            kind: "markdown",
-            title: "Summary",
-            content: "## Release summary\n\nAll checks passed.",
-            status: "complete",
-          },
-          {
-            id: "code",
-            kind: "code",
-            title: "retry.ts",
-            language: "typescript",
-            content: "export const retryLimit = 3;",
-            status: "complete",
-          },
-        ]}
-      />
-    </>
-  );
-}
+const RICH_STREAMING_MARKDOWN = [
+  "### Resumable Streaming Summary",
+  "",
+  "Avrel streams token-by-token Markdown with inline citations [1] and full-duplex HITL replies over WebSockets [2].",
+  "",
+  "```ts",
+  "export async function streamRun(threadId: string) {",
+  "  const res = await fetch('/avrel/runs/' + threadId + '/stream');",
+  "  return res.body?.getReader();",
+  "}",
+  "```",
+  "",
+  "- **Zero layout shift** while code blocks highlight incrementally",
+  "- **Accessible citations** with keyboard focus restoration",
+].join("\n");
 
-const mobileQuery = "(max-width: 767px)";
-function subscribeMobile(callback: () => void) {
-  const query = window.matchMedia(mobileQuery);
-  query.addEventListener("change", callback);
-  return () => query.removeEventListener("change", callback);
-}
-function getMobile() {
-  return window.matchMedia(mobileQuery).matches;
-}
+const SAMPLE_DIFF = [
+  "diff --git a/src/retry.ts b/src/retry.ts",
+  "--- a/src/retry.ts",
+  "+++ b/src/retry.ts",
+  "@@ -1,5 +1,6 @@",
+  " export function retryDelay(attempt: number): number {",
+  "-  return 500 * 2 ** attempt;",
+  "+  const capped = Math.min(30_000, 500 * 2 ** attempt);",
+  "+  return Math.round(Math.random() * capped);",
+  " }",
+].join("\n");
 
-export function ComponentPreview({ slug }: { slug: ComponentSlug }) {
+export type PreviewState = "default" | "streaming" | "error";
+
+export function ComponentPreview({
+  slug,
+  variant = "full",
+  previewState = "default",
+  replayKey = 0,
+}: {
+  slug: ComponentSlug;
+  variant?: "mini" | "full";
+  previewState?: PreviewState;
+  replayKey?: number;
+}) {
   const [notice, setNotice] = useState("");
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("one");
+  const [streamLen, setStreamLen] = useState(RICH_STREAMING_MARKDOWN.length);
+
+  useEffect(() => {
+    if (slug !== "streaming-message" || variant === "mini") return;
+    if (previewState === "error") {
+      setStreamLen(RICH_STREAMING_MARKDOWN.length);
+      return;
+    }
+    if (replayKey === 0 && previewState === "default") {
+      setStreamLen(RICH_STREAMING_MARKDOWN.length);
+      return;
+    }
+    setStreamLen(0);
+    const timer = window.setInterval(() => {
+      setStreamLen((prev) => {
+        const next = prev + 10;
+        if (next >= RICH_STREAMING_MARKDOWN.length) {
+          window.clearInterval(timer);
+          return RICH_STREAMING_MARKDOWN.length;
+        }
+        return next;
+      });
+    }, 22);
+    return () => window.clearInterval(timer);
+  }, [slug, variant, previewState, replayKey]);
+
   const done = () => setNotice("Response recorded.");
+  const isMini = variant === "mini";
 
   let content;
   switch (slug) {
@@ -94,12 +120,13 @@ export function ComponentPreview({ slug }: { slug: ComponentSlug }) {
               <strong>
                 {theme === "minimal" ? "Minimal" : theme === "studio" ? "Studio" : "Terminal"}
               </strong>
-              <p>Consistent components, distinct themes.</p>
+              {!isMini ? <p>Consistent components, distinct geometry.</p> : null}
               <Button
                 variant="primary"
+                size={isMini ? "sm" : "default"}
                 onClick={() => setNotice("Selected " + theme + " preview.")}
               >
-                Try {theme}
+                {theme}
               </Button>
             </ThemeProvider>
           ))}
@@ -107,12 +134,20 @@ export function ComponentPreview({ slug }: { slug: ComponentSlug }) {
       );
       break;
     case "streaming-message":
-      content = (
+      content = isMini ? (
         <StreamingMessage
-          content={
-            "The agent is **writing a response** with an inline citation [1].\n\n- Safe Markdown\n- Incremental updates"
-          }
+          content="Avrel streams **rich Markdown**, highlighted code, and clickable citations [1] [2]."
           citations={citations}
+          isStreaming={false}
+          onCitationClick={() => setOpen(true)}
+        />
+      ) : (
+        <StreamingMessage
+          content={RICH_STREAMING_MARKDOWN.slice(0, streamLen)}
+          isStreaming={previewState === "streaming" || streamLen < RICH_STREAMING_MARKDOWN.length}
+          citations={citations}
+          error={previewState === "error" ? "Stream interrupted before completion (502 Bad Gateway)." : null}
+          {...(previewState === "error" ? { onRetry: () => setNotice("Retrying stream…") } : {})}
           onCitationClick={() => setOpen(true)}
         />
       );
@@ -121,11 +156,12 @@ export function ComponentPreview({ slug }: { slug: ComponentSlug }) {
       content = (
         <MessageThread
           messages={[
-            { id: "1", role: "user", content: "What changed in this release?" },
+            { id: "1", role: "user", content: "What changed in Avrel v1?" },
             {
               id: "2",
               role: "assistant",
-              content: "This release adds **resumable streaming** and three new review components.",
+              content:
+                "Added **resumable SSE/WS streaming**, Request/Response tool tabs, and YAML theming.",
             },
           ]}
         />
@@ -135,7 +171,7 @@ export function ComponentPreview({ slug }: { slug: ComponentSlug }) {
       content = (
         <Composer
           onSend={(payload) => setNotice("Sent: " + payload.content)}
-          placeholder="Write a message…"
+          placeholder="Ask the agent anything… (type / for commands)"
         />
       );
       break;
@@ -143,9 +179,9 @@ export function ComponentPreview({ slug }: { slug: ComponentSlug }) {
       content = (
         <ThreadSidebar
           threads={[
-            { id: "one", title: "Review pull request", status: "awaiting_input" },
+            { id: "one", title: "Review PR #482", status: "awaiting_input" },
             { id: "two", title: "Research streaming protocols", status: "running" },
-            { id: "three", title: "Incident triage", status: "idle" },
+            { id: "three", title: "Checkout incident triage", status: "idle" },
           ]}
           activeId={active}
           onSelect={setActive}
@@ -156,22 +192,30 @@ export function ComponentPreview({ slug }: { slug: ComponentSlug }) {
     case "reasoning-block":
       content = (
         <ReasoningBlock
-          content="I'll inspect the changed files, run the tests, and compare the results before proposing a fix."
-          defaultOpen
-          durationMs={1840}
+          title="Agent reasoning"
+          content="Inspected changed files, checked retry backoff bounds, and verified unit tests before drafting a patch."
+          toolCount={4}
+          defaultOpen={!isMini}
+          isThinking={previewState === "streaming"}
+          durationMs={2400}
         />
       );
       break;
     case "tool-call-card":
       content = (
         <ToolCallCard
-          defaultExpanded
+          defaultExpanded={!isMini}
+          defaultView="request"
           call={{
             name: "github.get_diff",
-            status: "done",
-            args: { pull_number: 482 },
-            output: { files_changed: 3, additions: 41, deletions: 7 },
-            durationMs: 310,
+            status: previewState === "error" ? "error" : previewState === "streaming" ? "running" : "done",
+            args: { repo: "sooreyaml/avrel", pull_number: 482 },
+            output:
+              previewState === "error"
+                ? undefined
+                : { files_changed: 3, additions: 41, deletions: 7 },
+            error: previewState === "error" ? "GitHub API rate limit exceeded." : null,
+            durationMs: previewState === "streaming" ? null : 310,
           }}
         />
       );
@@ -190,7 +234,7 @@ export function ComponentPreview({ slug }: { slug: ComponentSlug }) {
     case "subagent-activity":
       content = (
         <SubagentActivity
-          defaultExpandedIds={["web", "reader"]}
+          defaultExpandedIds={["web"]}
           subagents={[
             {
               id: "web",
@@ -198,17 +242,10 @@ export function ComponentPreview({ slug }: { slug: ComponentSlug }) {
               status: "running",
               children: [
                 {
-                  id: "reader",
-                  name: "Source reader",
-                  status: "running",
-                  children: [
-                    {
-                      id: "extract",
-                      name: "Snippet extractor",
-                      status: "completed",
-                      summary: "Extracted two relevant passages.",
-                    },
-                  ],
+                  id: "extract",
+                  name: "Snippet extractor",
+                  status: "completed",
+                  summary: "Extracted two verified passages.",
                 },
               ],
             },
@@ -222,7 +259,7 @@ export function ComponentPreview({ slug }: { slug: ComponentSlug }) {
           request={{
             tool_name: "github.push_commit",
             title: "Push suggested fix?",
-            description: "Applies the retry backoff patch to the pull request.",
+            description: "Applies the retry backoff patch to PR #482.",
             args: { branch: "fix/retry-backoff", message: "fix: cap retry backoff" },
             editable_fields: ["message"],
           }}
@@ -236,7 +273,7 @@ export function ComponentPreview({ slug }: { slug: ComponentSlug }) {
         <QuestionCard
           request={{
             kind: "single",
-            title: "Choose an environment",
+            title: "Choose a deployment target",
             questions: [
               {
                 id: "env",
@@ -256,13 +293,21 @@ export function ComponentPreview({ slug }: { slug: ComponentSlug }) {
     case "draft-review-card":
       content = (
         <DraftReviewCard
-          title="Review email"
-          draft={{
-            kind: "email",
-            subject: "Release update",
-            recipients: ["team@example.com"],
-            content: "The release is ready for review.",
-          }}
+          title="Review patch"
+          draft={
+            isMini
+              ? {
+                  kind: "email",
+                  subject: "Release update",
+                  recipients: ["team@yamlgroup.com"],
+                  content: "Avrel v1 is ready for final review.",
+                }
+              : {
+                  kind: "code_diff",
+                  filename: "src/retry.ts",
+                  content: SAMPLE_DIFF,
+                }
+          }
           onAccept={done}
           onReject={() => setNotice("Draft rejected.")}
         />
@@ -285,15 +330,50 @@ export function ComponentPreview({ slug }: { slug: ComponentSlug }) {
       );
       break;
     case "artifact-pane":
-      content = <ArtifactPreview />;
+      content = (
+        <ArtifactPane
+          resizable={false}
+          artifacts={[
+            {
+              id: "diff",
+              kind: "diff",
+              title: "retry.ts",
+              content: SAMPLE_DIFF,
+              status: "complete",
+            },
+            {
+              id: "md",
+              kind: "markdown",
+              title: "Summary",
+              content: "## Release summary\n\nAll checks passed.",
+              status: "complete",
+            },
+          ]}
+        />
+      );
       break;
     case "citation-drawer":
-      content = <Button onClick={() => setOpen(true)}>Open citations</Button>;
+      content = (
+        <div className="citation-preview-card">
+          <div className="citation-preview-card__row">
+            <span className="citation-preview-card__badge">[1]</span>
+            <div>
+              <strong>HTML Standard: Server-sent events</strong>
+              <p>Resumable HTTP streaming with Last-Event-ID.</p>
+            </div>
+          </div>
+          {!isMini ? (
+            <Button variant="primary" onClick={() => setOpen(true)}>
+              Open citation drawer ({citations.length} sources)
+            </Button>
+          ) : null}
+        </div>
+      );
       break;
     case "connector-status-bar":
       content = (
         <ConnectorStatusBar
-          transportStatus="connected"
+          transportStatus={previewState === "error" ? "offline" : "connected"}
           transportKind="sse"
           connectors={[
             { id: "github", name: "GitHub", status: "connected", latency_ms: 82 },
@@ -307,16 +387,17 @@ export function ComponentPreview({ slug }: { slug: ComponentSlug }) {
       return exhaustive;
     }
   }
+
   return (
-    <div className="component-preview">
+    <div className={"component-preview " + (isMini ? "component-preview--mini" : "")}>
       {content}
-      {slug === "citation-drawer" || slug === "streaming-message" ? (
+      {!isMini && (slug === "citation-drawer" || slug === "streaming-message") ? (
         <CitationDrawer citations={citations} open={open} onOpenChange={setOpen} />
       ) : null}
-      {notice ? (
-        <div role="status">
-          <StatusBadge tone="success">{notice}</StatusBadge>
-        </div>
+      {notice && !isMini ? (
+        <p className="component-preview__notice" role="status">
+          {notice}
+        </p>
       ) : null}
     </div>
   );

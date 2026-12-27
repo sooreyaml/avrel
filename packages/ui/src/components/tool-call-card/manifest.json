@@ -1,8 +1,14 @@
 {
   "name": "tool-call-card",
   "type": "registry:ui",
-  "dependencies": ["@radix-ui/react-collapsible", "clsx", "tailwind-merge"],
-  "registryDependencies": ["theme-provider"],
+  "dependencies": [
+    "@radix-ui/react-collapsible",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "theme-provider"
+  ],
   "cssVars": [
     "--avrel-accent",
     "--avrel-accent-fg",
@@ -13,6 +19,7 @@
     "--avrel-disabled-opacity",
     "--avrel-duration-caret",
     "--avrel-duration-fast",
+    "--avrel-duration-normal",
     "--avrel-easing",
     "--avrel-fg",
     "--avrel-fg-muted",
@@ -30,6 +37,7 @@
     "--avrel-radius-md",
     "--avrel-radius-sm",
     "--avrel-ring",
+    "--avrel-shadow-sm",
     "--avrel-space-1",
     "--avrel-space-2",
     "--avrel-space-3",
@@ -55,5 +63,7 @@
     "--avrel-text-sm",
     "--avrel-text-xs"
   ],
-  "peerDependencies": ["@avrel/adapters"]
+  "peerDependencies": [
+    "@avrel/adapters"
+  ]
 }

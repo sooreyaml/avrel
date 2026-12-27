@@ -31,3 +31,52 @@
     animation: none;
   }
 }
+
+.avrel-reasoning-block[data-state="thinking"] .avrel-reasoning-block__title {
+  background: linear-gradient(
+    90deg,
+    var(--avrel-fg) 0%,
+    var(--avrel-fg-subtle) 50%,
+    var(--avrel-fg) 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: avrel-shimmer 2.2s linear infinite;
+}
+
+.avrel-reasoning-block__content[data-state="open"] {
+  animation: avrel-reveal var(--avrel-duration-normal) var(--avrel-easing);
+}
+
+@keyframes avrel-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@keyframes avrel-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avrel-reasoning-block[data-state="thinking"] .avrel-reasoning-block__title {
+    animation: none;
+    background: none;
+    color: var(--avrel-fg);
+  }
+  .avrel-reasoning-block__content[data-state="open"] {
+    animation: none;
+  }
+}

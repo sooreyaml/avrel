@@ -1,8 +1,15 @@
 {
   "name": "draft-review-card",
   "type": "registry:ui",
-  "dependencies": ["@avrel/protocol", "@radix-ui/react-dialog", "clsx", "tailwind-merge"],
-  "registryDependencies": ["theme-provider"],
+  "dependencies": [
+    "@avrel/protocol",
+    "@radix-ui/react-dialog",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "theme-provider"
+  ],
   "cssVars": [
     "--avrel-accent",
     "--avrel-accent-fg",
@@ -37,6 +44,7 @@
     "--avrel-safe-right",
     "--avrel-safe-top",
     "--avrel-shadow-md",
+    "--avrel-shadow-sm",
     "--avrel-sidebar-width",
     "--avrel-space-1",
     "--avrel-space-2",
@@ -59,6 +67,11 @@
     "--avrel-surface",
     "--avrel-surface-elevated",
     "--avrel-surface-subtle",
+    "--avrel-syntax-comment",
+    "--avrel-syntax-keyword",
+    "--avrel-syntax-number",
+    "--avrel-syntax-string",
+    "--avrel-syntax-type",
     "--avrel-text-lg",
     "--avrel-text-md",
     "--avrel-text-sm",
@@ -70,5 +83,7 @@
     "--avrel-z-sheet",
     "--avrel-z-sheet-backdrop"
   ],
-  "peerDependencies": ["@avrel/adapters"]
+  "peerDependencies": [
+    "@avrel/adapters"
+  ]
 }

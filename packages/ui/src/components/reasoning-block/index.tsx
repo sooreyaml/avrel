@@ -15,6 +15,10 @@ export interface ReasoningBlockProps extends AvrelElementProps {
   content: string;
   isThinking?: boolean;
   durationMs?: number | null;
+  /** Optional tool count to format compact "Used N tools · Xs" summary rows. */
+  toolCount?: number;
+  /** Optional custom summary label override. */
+  summary?: string;
   defaultOpen?: boolean;
   autoCollapseOnComplete?: boolean;
   /** External signal that the answer or a tool call has started. */
@@ -29,6 +33,8 @@ export const ReasoningBlock = forwardRef<HTMLElement, ReasoningBlockProps>(funct
     content,
     isThinking = false,
     durationMs,
+    toolCount,
+    summary,
     defaultOpen,
     autoCollapseOnComplete = true,
     collapseSignal = false,
@@ -70,11 +76,15 @@ export const ReasoningBlock = forwardRef<HTMLElement, ReasoningBlockProps>(funct
   const duration = durationMs ?? elapsed;
   const seconds = (Math.max(0, Number.isFinite(duration) ? duration : 0) / 1000).toFixed(1);
   const thinking = isThinking && !collapseSignal;
-  const label = thinking
-    ? `Thinking… ${seconds}s`
-    : durationMs == null && elapsed === 0
-      ? "Thought process"
-      : `Thought for ${seconds}s`;
+  const label = summary
+    ? summary
+    : thinking
+      ? `Thinking… ${seconds}s`
+      : toolCount && toolCount > 0
+        ? `Used ${toolCount} ${toolCount === 1 ? "tool" : "tools"} · ${seconds}s`
+        : durationMs == null && elapsed === 0
+          ? "Thought process"
+          : `Thought for ${seconds}s`;
   const state = thinking ? "thinking" : open ? "expanded" : "collapsed";
 
   return (

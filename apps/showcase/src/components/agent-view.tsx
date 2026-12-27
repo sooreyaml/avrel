@@ -19,28 +19,27 @@ import { ConnectedQuestionCard } from "@avrel/ui/question-card/connected";
 import { ConnectedReasoningBlock } from "@avrel/ui/reasoning-block/connected";
 import { ConnectedSubagentActivity } from "@avrel/ui/subagent-activity/connected";
 import { ConnectedToolCallCard } from "@avrel/ui/tool-call-card/connected";
-import { Button, Tabs, TabsContent, TabsList, TabsTrigger } from "@avrel/ui/primitives";
-import { ErrorBanner, StatusBadge, type StatusTone } from "@avrel/ui/primitives";
+import { Button, ErrorBanner, Tabs, TabsContent, TabsList, TabsTrigger } from "@avrel/ui/primitives";
 import { useState } from "react";
 
-const RUN_LABELS: Record<AvrelRunStatus | "idle", { label: string; tone: StatusTone }> = {
-  idle: { label: "Idle", tone: "neutral" },
-  pending: { label: "Pending", tone: "running" },
-  running: { label: "Running", tone: "running" },
+const RUN_LABELS: Record<AvrelRunStatus | "idle", { label: string; tone: "idle" | "live" | "ok" | "warn" | "error" }> = {
+  idle: { label: "Idle", tone: "idle" },
+  pending: { label: "Pending", tone: "live" },
+  running: { label: "Running", tone: "live" },
   awaiting_input: { label: "Awaiting input", tone: "warn" },
-  completed: { label: "Completed", tone: "success" },
-  cancelled: { label: "Cancelled", tone: "neutral" },
+  completed: { label: "Completed", tone: "ok" },
+  cancelled: { label: "Cancelled", tone: "idle" },
   error: { label: "Error", tone: "error" },
 };
 
 const TRANSPORT_LABELS: Record<TransportStatus, string> = {
-  idle: "Idle",
+  idle: "Ready",
   connecting: "Connecting",
   open: "Connected",
   reconnecting: "Reconnecting",
   degraded: "Degraded",
-  closed: "Stream closed",
-  error: "Connection error",
+  closed: "Closed",
+  error: "Error",
 };
 
 function Hitl({ request }: { request: HitlRequestState }) {
@@ -93,12 +92,9 @@ export function AgentView({
   return (
     <div className="agent-view" data-testid="agent-view">
       <div className="agent-view__status">
-        <StatusBadge tone={run.tone} pulse={agent.status === "running"}>
-          {run.label}
-        </StatusBadge>
-        <span className="muted">
-          {mode === "replay" ? "Recorded trace" : "Live stream"} ·{" "}
-          {TRANSPORT_LABELS[agent.transportStatus]}
+        <span className={"ws-status-pill ws-status-pill--" + run.tone}>
+          <span className={"status-dot status-dot--" + run.tone} aria-hidden="true" />
+          {run.label} · {mode === "replay" ? "Recorded trace" : TRANSPORT_LABELS[agent.transportStatus]}
         </span>
         {mode === "live" &&
         (agent.transportStatus === "error" ||
@@ -109,13 +105,15 @@ export function AgentView({
           </Button>
         ) : null}
       </div>
-      {mode === "live" && agent.transportStatus === "idle" ? null : <ConnectedConnectorStatusBar />}
+
+      {mode === "live" && agent.transportStatus !== "idle" ? <ConnectedConnectorStatusBar /> : null}
+
       <div className="agent-view__columns">
         <section className="agent-conversation" aria-label="Conversation">
           {mode === "replay" && prompt ? (
             <div className="agent-conversation__prompt">
-              <span className="eyebrow">You</span>
-              <p>{prompt}</p>
+              <span className="agent-conversation__prompt-role">You</span>
+              <div className="agent-conversation__prompt-bubble">{prompt}</div>
             </div>
           ) : null}
           <ConnectedMessageThread
@@ -163,19 +161,24 @@ export function AgentView({
             />
           ) : (
             <div className="actions">
-              <Button
+              <button
+                type="button"
+                className="btn-chassis btn-chassis--primary btn-chassis--sm"
                 onClick={onReplayPrompt}
                 disabled={agent.status === "running" || agent.status === "awaiting_input"}
               >
                 {agent.status === "idle" ? "Start scenario" : "Replay scenario"}
-              </Button>
+              </button>
             </div>
           )}
         </section>
+
         <section className="agent-details" aria-label="Agent activity and artifacts">
           <Tabs value={tab} onValueChange={setTab}>
             <TabsList aria-label="Workspace details">
-              <TabsTrigger value="activity">Activity</TabsTrigger>
+              <TabsTrigger value="activity">
+                Activity ({plans.length + reasoning.length + tools.length + subagents.length})
+              </TabsTrigger>
               <TabsTrigger value="artifacts">Artifacts ({artifacts.length})</TabsTrigger>
             </TabsList>
             <TabsContent value="activity" className="agent-details__content">

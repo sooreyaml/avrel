@@ -1,12 +1,20 @@
 {
   "name": "message-thread",
   "type": "registry:ui",
-  "dependencies": ["@tanstack/react-virtual", "clsx", "tailwind-merge"],
-  "registryDependencies": ["streaming-message", "theme-provider"],
+  "dependencies": [
+    "@tanstack/react-virtual",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "streaming-message",
+    "theme-provider"
+  ],
   "cssVars": [
     "--avrel-accent",
     "--avrel-accent-fg",
     "--avrel-bg",
+    "--avrel-border",
     "--avrel-border-strong",
     "--avrel-border-width",
     "--avrel-content-width",
@@ -47,5 +55,7 @@
     "--avrel-thread-height",
     "--avrel-z-sticky"
   ],
-  "peerDependencies": ["@avrel/adapters"]
+  "peerDependencies": [
+    "@avrel/adapters"
+  ]
 }

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CodeSnippet, InstallSnippets } from "../../../components/code-snippet";
-import { ComponentPreview } from "../../../components/component-preview";
-import { COMPONENTS, findComponent } from "../../../lib/catalog";
+import { InstallSnippets } from "../../../components/code-snippet";
+import { ComponentPlayground } from "../../../components/component-playground";
+import { DocsLayout } from "../../../components/docs-layout";
+import { COMPONENTS, findComponent, getAdjacentComponents } from "../../../lib/catalog";
 
 export function generateStaticParams() {
   return COMPONENTS.map((c) => ({ slug: c.slug }));
@@ -22,56 +23,97 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
   const { slug } = await params;
   const component = findComponent(slug);
   if (!component) notFound();
+
   const connected = component.slug !== "theme-provider";
-  const usage =
-    "import { " +
-    component.name +
-    ' } from "@avrel/ui/' +
-    component.slug +
-    '";\n' +
-    'import "@avrel/ui/styles.css";' +
-    (connected
-      ? "\n\n// Store-connected version\nimport { Connected" +
-        component.name +
-        ' } from "@avrel/ui/' +
-        component.slug +
-        '/connected";'
-      : "");
+  const { prev, next } = getAdjacentComponents(component.slug);
+
+  const toc = [
+    { id: "install", label: "Installation" },
+    { id: "preview-heading", label: "Interactive preview" },
+    { id: "usage", label: "Usage" },
+    { id: "api", label: "Props API" },
+    { id: "accessibility", label: "Accessibility" },
+  ];
+
   return (
-    <article>
-      <div className="page-heading">
-        <Link className="text-link" href="/components">
-          ← All components
-        </Link>
-        <p className="eyebrow">{component.layer}</p>
-        <h1>{component.name}</h1>
-        <p className="lead">{component.description}</p>
-      </div>
-      <div className="component-detail">
-        <section className="panel" aria-labelledby="preview-heading">
-          <h2 id="preview-heading">Preview</h2>
-          <ComponentPreview slug={component.slug} />
-        </section>
-        <section className="component-detail__docs" aria-labelledby="install-heading">
-          <h2 id="install-heading">Installation</h2>
+    <DocsLayout
+      toc={toc}
+      prev={prev ? { href: "/components/" + prev.slug, label: prev.name, eyebrow: "Previous" } : null}
+      next={next ? { href: "/components/" + next.slug, label: next.name, eyebrow: "Next" } : null}
+    >
+      <article className="doc-article">
+        <nav className="breadcrumb" aria-label="Breadcrumb">
+          <Link href="/components">Components</Link>
+          <span aria-hidden="true">/</span>
+          <span>{component.layer}</span>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{component.name}</span>
+        </nav>
+
+        <header className="doc-header">
+          <h1>{component.name}</h1>
+          <p className="doc-header__lead">{component.description}</p>
+        </header>
+
+        <section className="docs-section" id="install" aria-labelledby="install-heading">
+          <h2 id="install-heading" className="sr-only">
+            Installation
+          </h2>
           <InstallSnippets slug={component.slug} />
-          <h2>Usage</h2>
-          <CodeSnippet label="TSX" code={usage} />
-          <p>
-            <a className="text-link" href={"/r/" + component.slug + ".json"}>
-              View registry JSON
+        </section>
+
+        <ComponentPlayground component={component} />
+
+        <section className="docs-section" id="api" aria-labelledby="api-heading">
+          <h2 id="api-heading">Props API</h2>
+          <div className="api-table-wrap">
+            <table className="api-table">
+              <thead>
+                <tr>
+                  <th scope="col">Prop</th>
+                  <th scope="col">Type</th>
+                  <th scope="col">Default</th>
+                  <th scope="col">Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                {component.props.map((prop) => (
+                  <tr key={prop.name}>
+                    <td>
+                      <code className="api-prop">{prop.name}</code>
+                    </td>
+                    <td>
+                      <code className="api-type">{prop.type}</code>
+                    </td>
+                    <td>
+                      <code className="api-default">{prop.defaultValue}</code>
+                    </td>
+                    <td>{prop.description}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section className="docs-section" id="accessibility" aria-labelledby="a11y-heading">
+          <h2 id="a11y-heading">Keyboard &amp; Accessibility</h2>
+          <p className="doc-prose">{component.a11y}</p>
+          <div className="doc-meta-links">
+            <a className="btn-chassis btn-chassis--outline btn-chassis--sm" href={"/r/" + component.slug + ".json"}>
+              Registry JSON
             </a>
             {connected ? (
-              <>
-                {" · "}
-                <a className="text-link" href={"/r/" + component.slug + "-connected.json"}>
-                  Connected registry JSON
-                </a>
-              </>
+              <a
+                className="btn-chassis btn-chassis--outline btn-chassis--sm"
+                href={"/r/" + component.slug + "-connected.json"}
+              >
+                Connected Registry JSON
+              </a>
             ) : null}
-          </p>
+          </div>
         </section>
-      </div>
-    </article>
+      </article>
+    </DocsLayout>
   );
 }

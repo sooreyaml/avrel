@@ -12,7 +12,9 @@
     "tailwind-merge",
     "unified"
   ],
-  "registryDependencies": ["theme-provider"],
+  "registryDependencies": [
+    "theme-provider"
+  ],
   "cssVars": [
     "--avrel-accent",
     "--avrel-accent-fg",
@@ -38,6 +40,7 @@
     "--avrel-font-semibold",
     "--avrel-line-height",
     "--avrel-line-height-tight",
+    "--avrel-radius-full",
     "--avrel-radius-md",
     "--avrel-radius-sm",
     "--avrel-ring",
@@ -64,5 +67,7 @@
     "--avrel-text-xl",
     "--avrel-text-xs"
   ],
-  "peerDependencies": ["@avrel/adapters"]
+  "peerDependencies": [
+    "@avrel/adapters"
+  ]
 }

@@ -1,101 +1,134 @@
 import Link from "next/link";
 import { ComponentPreview } from "../components/component-preview";
-import { HomeInstall } from "../components/home-install";
-import { SCENARIOS, SCENARIO_IDS } from "../lib/scenarios";
+import { HeroAgentStage } from "../components/hero-agent-stage";
+import { HomeInstallPill } from "../components/home-install";
+import { COMPONENTS, type ComponentSlug } from "../lib/catalog";
+
+const FEATURED_SLUGS: readonly ComponentSlug[] = [
+  "streaming-message",
+  "tool-call-card",
+  "reasoning-block",
+  "plan-tracker",
+  "approval-card",
+  "composer",
+];
 
 export default function HomePage() {
+  const featured = FEATURED_SLUGS.map((slug) => COMPONENTS.find((c) => c.slug === slug)!);
+
   return (
     <div className="home">
       <section className="hero">
-        <div className="hero__copy">
-          <p className="eyebrow">Open-source agentic UI kit</p>
-          <h1>Build interfaces for agents that reason, act, and ask.</h1>
-          <p className="lead">
-            Sixteen accessible React components and one streaming protocol. Use them as npm packages
-            or copy their source into your project.
+        <div className="hero__inner">
+          <Link href="/components" className="announce-pill">
+            <span className="announce-pill__badge">v1.0</span>
+            <span>16 accessible agentic UI components · Open source</span>
+            <span aria-hidden="true">→</span>
+          </Link>
+
+          <h1 className="hero__title">
+            Build interfaces for agents{" "}
+            <span className="hero__title-dim">that reason, act, and ask.</span>
+          </h1>
+
+          <p className="hero__sub">
+            Production React primitives and a resumable streaming protocol for AI engineering teams.
+            Install from npm or copy source directly via the shadcn-compatible registry.
           </p>
-          <div className="actions">
-            <Link className="link-button link-button--primary" href="/workspace">
-              Open the workspace
-            </Link>
-            <Link className="link-button" href="/components">
+
+          <div className="hero__actions">
+            <Link className="btn-chassis btn-chassis--primary btn-chassis--lg" href="/components">
               Browse components
             </Link>
+            <Link className="btn-chassis btn-chassis--grey btn-chassis--lg" href="/workspace">
+              Open workspace
+            </Link>
           </div>
-          <p className="muted">Try every scenario in your browser. No API key required.</p>
+
+          <div className="hero__cli">
+            <HomeInstallPill command="npx avrel init" />
+          </div>
         </div>
-        <div className="hero__preview panel">
-          <p className="eyebrow">Human-in-the-loop</p>
-          <ComponentPreview slug="approval-card" />
+
+        <div className="hero__stage">
+          <HeroAgentStage />
         </div>
       </section>
 
-      <section className="section" aria-labelledby="scenarios-heading">
-        <div className="section__heading">
-          <h2 id="scenarios-heading">See agents at work</h2>
-          <p className="muted">
-            Three deterministic recordings, with controls to pause, step, and respond.
-          </p>
-        </div>
-        <div className="card-grid">
-          {SCENARIO_IDS.map((id, index) => {
-            const s = SCENARIOS[id];
-            return (
-              <article className="scenario-card" key={id}>
-                <span className="eyebrow">Scenario {index + 1}</span>
-                <h3>
-                  <Link href={"/workspace?scenario=" + id}>{s.title}</Link>
-                </h3>
-                <p className="muted">{s.description}</p>
-                <ul className="tag-list">
-                  {s.features.map((f) => (
-                    <li key={f}>{f}</li>
-                  ))}
-                </ul>
-                <Link className="text-link" href={"/workspace?scenario=" + id}>
-                  Play {s.shortTitle}
-                </Link>
-              </article>
-            );
-          })}
-        </div>
-      </section>
-
-      <section className="section home-start" aria-labelledby="start-heading">
-        <div>
-          <h2 id="start-heading">Add Avrel to your app</h2>
-          <p className="muted">
-            Initialize a Next.js or Vite project, then install only the components you need.
-          </p>
-          <Link className="text-link" href="/docs">
-            Read the getting started guide
+      <section className="home-section" aria-labelledby="showcase-heading">
+        <div className="home-section__head">
+          <div>
+            <p className="eyebrow">Component library</p>
+            <h2 id="showcase-heading">Sixteen primitives across four agentic layers</h2>
+          </div>
+          <Link className="btn-chassis btn-chassis--outline" href="/components">
+            Explore all 16 →
           </Link>
         </div>
-        <HomeInstall />
+
+        <div className="showcase-grid">
+          {featured.map((c) => (
+            <article className="gallery-card" key={c.slug}>
+              <div className="gallery-card__stage">
+                <div className="gallery-card__stage-inner">
+                  <ComponentPreview slug={c.slug} variant="mini" />
+                </div>
+              </div>
+              <div className="gallery-card__body">
+                <span className="gallery-card__layer">{c.layer}</span>
+                <h3 className="gallery-card__title">
+                  <Link href={"/components/" + c.slug}>{c.name}</Link>
+                </h3>
+                <p className="gallery-card__desc">{c.description}</p>
+              </div>
+            </article>
+          ))}
+        </div>
       </section>
 
-      <section className="section" aria-labelledby="explore-heading">
-        <h2 id="explore-heading">Explore the toolkit</h2>
-        <div className="card-grid">
-          <article className="explore-card">
-            <h3>
-              <Link href="/components">Component gallery</Link>
-            </h3>
-            <p className="muted">Preview all 16 components and copy installation commands.</p>
-          </article>
-          <article className="explore-card">
-            <h3>
-              <Link href="/protocol">Protocol explorer</Link>
-            </h3>
-            <p className="muted">Inspect the canonical events behind every recorded scenario.</p>
-          </article>
-          <article className="explore-card">
-            <h3>
-              <Link href="/workspace">Live backend</Link>
-            </h3>
-            <p className="muted">
-              Connect to a FastAPI backend over server-sent events or WebSockets.
+      <section className="home-section" aria-labelledby="architecture-heading">
+        <div className="home-section__head">
+          <div>
+            <p className="eyebrow">Architecture &amp; distribution</p>
+            <h2 id="architecture-heading">Adopt incrementally, own your stack</h2>
+          </div>
+        </div>
+
+        <div className="arch-grid">
+          <article className="arch-card">
+            <span className="arch-card__tag">npm packages</span>
+            <h3>@avrel/ui &amp; @avrel/adapters</h3>
+            <p>
+              Zero-runtime-lockin React 19 components with controlled and store-connected entry
+              points, WCAG AA presets, and full TypeScript types.
             </p>
+            <Link className="arch-card__link" href="/docs#install">
+              Install guide →
+            </Link>
+          </article>
+
+          <article className="arch-card">
+            <span className="arch-card__tag">shadcn registry</span>
+            <h3>Copy-paste source ownership</h3>
+            <p>
+              Pull any individual component and its CSS tokens into your repository with{" "}
+              <code>npx avrel add</code> or <code>npx shadcn@latest add</code>.
+            </p>
+            <a className="arch-card__link" href="/r/index.json">
+              Inspect /r/index.json →
+            </a>
+          </article>
+
+          <article className="arch-card">
+            <span className="arch-card__tag">FastAPI / SSE / WS</span>
+            <h3>One canonical streaming protocol</h3>
+            <p>
+              Stream tokens, tool calls, reasoning traces, and human-in-the-loop approvals over
+              resumable SSE + POST or full-duplex WebSockets.
+            </p>
+            <Link className="arch-card__link" href="/protocol">
+              Protocol explorer →
+            </Link>
           </article>
         </div>
       </section>

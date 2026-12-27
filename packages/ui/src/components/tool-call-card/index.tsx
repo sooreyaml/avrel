@@ -1,6 +1,6 @@
 "use client";
 
-import { forwardRef, useMemo, type ReactNode } from "react";
+import { forwardRef, useMemo, useState, type ReactNode } from "react";
 
 import { useControllableState } from "../../lib/hooks.js";
 import {
@@ -46,6 +46,8 @@ export interface ToolCallCardProps extends AvrelElementProps {
   onExpandedChange?: (expanded: boolean) => void;
   redactKeys?: readonly string[];
   maxOutputHeight?: number;
+  /** Initial JSON tab when output is present. Defaults to "all". */
+  defaultView?: "all" | "request" | "response";
   /** Receives the call with redacted arguments and output. */
   renderOutput?: (call: AvrelToolCall) => ReactNode;
 }
@@ -90,6 +92,7 @@ export const ToolCallCard = forwardRef<HTMLElement, ToolCallCardProps>(function 
     onExpandedChange,
     redactKeys,
     maxOutputHeight = 320,
+    defaultView = "all",
     renderOutput,
     className,
     ...rest
@@ -97,6 +100,8 @@ export const ToolCallCard = forwardRef<HTMLElement, ToolCallCardProps>(function 
   ref,
 ) {
   const [open, setOpen] = useControllableState(expanded, defaultExpanded, onExpandedChange);
+  const [view, setView] = useState<"all" | "request" | "response">(defaultView);
+  const hasOutput = call.output !== undefined || Boolean(renderOutput);
   const active = call.status === "pending" || call.status === "running";
   const elapsed = useElapsed(call.status === "running", call.startedAt);
   const status = STATUS[call.status];
@@ -191,15 +196,40 @@ export const ToolCallCard = forwardRef<HTMLElement, ToolCallCardProps>(function 
             <ErrorBanner>{data.error}</ErrorBanner>
           </div>
         ) : null}
-        <CollapsibleContent className="avrel-panel-body" data-disclosure="">
-          <div className="avrel-panel-header">
-            <span className="avrel-panel-label">Arguments</span>
+        <CollapsibleContent className="avrel-panel-body avrel-tool-call-card__body" data-disclosure="">
+          <div className="avrel-panel-header avrel-tool-call-card__toolbar">
+            {hasOutput ? (
+              <div className="avrel-tool-call-card__tabs" role="tablist" aria-label={`${name} payload view`}>
+                {(["all", "request", "response"] as const).map((tab) => (
+                  <button
+                    key={tab}
+                    type="button"
+                    role="tab"
+                    aria-selected={view === tab}
+                    data-active={view === tab ? "true" : undefined}
+                    className="avrel-tool-call-card__tab"
+                    onClick={() => setView(tab)}
+                  >
+                    {tab === "all" ? "All" : tab === "request" ? "Request" : "Response"}
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <span className="avrel-panel-label">Request</span>
+            )}
             <CopyButton getText={() => data.copy} label="Copy JSON" text="Copy JSON" />
           </div>
-          <Value parsed={data.args} pending={active} label={`${name} arguments`} />
-          {call.output !== undefined || renderOutput ? (
-            <>
-              <span className="avrel-panel-label">Output</span>
+          {!hasOutput || view === "all" || view === "request" ? (
+            <div className="avrel-tool-call-card__section">
+              {hasOutput && view === "all" ? (
+                <span className="avrel-panel-label">Request</span>
+              ) : null}
+              <Value parsed={data.args} pending={active} label={`${name} arguments`} />
+            </div>
+          ) : null}
+          {hasOutput && (view === "all" || view === "response") ? (
+            <div className="avrel-tool-call-card__section">
+              {view === "all" ? <span className="avrel-panel-label">Response</span> : null}
               {/* eslint-disable jsx-a11y/no-noninteractive-tabindex */}
               <div
                 tabIndex={0}
@@ -215,7 +245,7 @@ export const ToolCallCard = forwardRef<HTMLElement, ToolCallCardProps>(function 
                 )}
               </div>
               {/* eslint-enable jsx-a11y/no-noninteractive-tabindex */}
-            </>
+            </div>
           ) : null}
         </CollapsibleContent>
       </Collapsible>

@@ -1,14 +1,53 @@
+@font-face {
+  font-family: "Onest";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/onest-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/geist-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/geist-mono-latin-wght-normal.woff2") format("woff2");
+}
+
 html,
 body {
   margin: 0;
   min-height: 100%;
   background: var(--avrel-bg);
   color: var(--avrel-fg);
+  font-family: var(--avrel-font-body);
+  -webkit-font-smoothing: antialiased;
 }
 
 .storybook-canvas {
   min-height: 100dvh;
-  padding: var(--avrel-space-4);
+  padding: 2rem 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: var(--avrel-surface);
+}
+
+.storybook-frame {
+  width: 100%;
+  max-width: 60rem;
+  min-width: 0;
+  padding: 1.5rem;
+  border: 1px solid var(--avrel-border);
+  border-radius: 16px;
+  background: var(--avrel-bg);
+  box-shadow: var(--avrel-shadow-sm);
 }
 
 .storybook-stack {
@@ -34,7 +73,11 @@ body {
 
 @media (max-width: 480px) {
   .storybook-canvas {
-    padding: var(--avrel-space-2);
+    padding: 0.75rem;
+  }
+  .storybook-frame {
+    padding: 1rem;
+    border-radius: 12px;
   }
 }
 

@@ -33,10 +33,14 @@
 .avrel-plan-tracker__icon {
   display: inline-flex;
   flex: none;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
   width: 1.5rem;
+  min-width: 1.5rem;
   height: 1.5rem;
+  aspect-ratio: 1;
+  white-space: nowrap;
   border: var(--avrel-border-width) solid var(--avrel-border-strong);
   border-radius: var(--avrel-radius-full);
   background: var(--avrel-surface-elevated);
@@ -46,6 +50,7 @@
 }
 .avrel-plan-tracker__content {
   display: flex;
+  flex: 1;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0 var(--avrel-space-2);

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CodeSnippet } from "../../components/code-snippet";
+import { DocsLayout } from "../../components/docs-layout";
 import { HomeInstall } from "../../components/home-install";
 
 export const metadata: Metadata = { title: "Documentation" };
@@ -17,7 +18,7 @@ const connectedExample = [
   "export function AgentChat() {",
   "  return (",
   '    <ThemeProvider theme="minimal" mode="light">',
-  '      <AvrelProvider baseUrl="http://localhost:8000" transport="sse" threadId="thread-1">',
+  '      <AvrelProvider baseUrl="https://api.avrelkit.com" transport="sse" threadId="thread-1">',
   "        <ConnectedMessageThread />",
   "        <ConnectedComposer />",
   "      </AvrelProvider>",
@@ -26,73 +27,94 @@ const connectedExample = [
   "}",
 ].join("\n");
 
+const TOC = [
+  { id: "install", label: "Install with npm" },
+  { id: "cli", label: "Copy with CLI" },
+  { id: "connected", label: "Connected agent" },
+  { id: "backend", label: "Reference backend" },
+  { id: "theming", label: "Theming" },
+  { id: "self-hosting", label: "Self-hosting" },
+] as const;
+
 export default function DocsPage() {
   return (
-    <article className="docs">
-      <div className="page-heading">
-        <p className="eyebrow">Documentation</p>
-        <h1>Get started with Avrel</h1>
-        <p className="lead">
-          Install the packages or copy component source into a Next.js or Vite application.
-        </p>
-      </div>
-      <section className="section">
-        <h2>1. Install with npm</h2>
-        <CodeSnippet label="npm" code="npm install @avrel/ui @avrel/adapters @avrel/protocol" />
-      </section>
-      <section className="section">
-        <h2>Or copy components with the CLI</h2>
-        <HomeInstall />
-        <CodeSnippet
-          label="Manage installed components"
-          code={"npx avrel list\nnpx avrel diff approval-card"}
-        />
-        <p>
-          The public registry is available at{" "}
-          <a className="text-link" href="/r/index.json">
-            /r/index.json
-          </a>
-          .
-        </p>
-      </section>
-      <section className="section">
-        <h2>2. Render a connected agent</h2>
-        <p>
-          Use <code>transport="ws"</code> to connect over WebSockets. Import from{" "}
-          <code>@avrel/ui/controlled</code> if you only need controlled components.
-        </p>
-        <CodeSnippet label="TSX" code={connectedExample} />
-      </section>
-      <section className="section">
-        <h2>3. Run a reference backend</h2>
-        <CodeSnippet
-          label="Python"
-          code={
-            "cd examples/backends\nuv sync\nuv run uvicorn fastapi_raw_sdk.app:app --host 127.0.0.1 --port 8000"
-          }
-        />
-        <p>
-          Open the{" "}
-          <Link className="text-link" href="/workspace">
-            workspace
-          </Link>
-          , enter the backend URL, and choose <strong>Live backend</strong>.
-        </p>
-      </section>
-      <section className="section">
-        <h2>Theming</h2>
-        <p>
-          Avrel includes Minimal, Studio, and Terminal presets, each with light and dark modes. Use{" "}
-          <strong>Customize theme</strong> in the header to edit tokens and copy the resulting CSS.
-        </p>
-      </section>
-      <section className="section">
-        <h2>Self-hosting</h2>
-        <p>
-          The Showcase, Storybook, and optional reference backend run as Docker containers behind
-          Coolify and Traefik. Replay mode works without a backend or API keys.
-        </p>
-      </section>
-    </article>
+    <DocsLayout
+      toc={TOC}
+      next={{ href: "/components/streaming-message", label: "StreamingMessage", eyebrow: "Components" }}
+    >
+      <article className="doc-article">
+        <header className="doc-header">
+          <p className="eyebrow">Documentation</p>
+          <h1>Get started with Avrel</h1>
+          <p className="doc-header__lead">
+            Install the packages or copy component source into any Next.js or Vite application.
+          </p>
+        </header>
+
+        <section className="docs-section" id="install">
+          <h2>1. Install with npm</h2>
+          <CodeSnippet label="pnpm / npm" code="pnpm add @avrel/ui @avrel/adapters @avrel/protocol" />
+        </section>
+
+        <section className="docs-section" id="cli">
+          <h2>Or copy components with the CLI</h2>
+          <HomeInstall />
+          <CodeSnippet
+            label="Manage installed components"
+            code={"npx avrel list\nnpx avrel diff approval-card"}
+          />
+          <p className="doc-prose">
+            The public registry index is served at{" "}
+            <a className="inline-link" href="/r/index.json">
+              /r/index.json
+            </a>
+            .
+          </p>
+        </section>
+
+        <section className="docs-section" id="connected">
+          <h2>2. Render a connected agent</h2>
+          <p className="doc-prose">
+            Use <code>transport="ws"</code> to connect over WebSockets. Import from{" "}
+            <code>@avrel/ui/controlled</code> if you only need controlled components.
+          </p>
+          <CodeSnippet label="TSX" code={connectedExample} />
+        </section>
+
+        <section className="docs-section" id="backend">
+          <h2>3. Run a reference backend</h2>
+          <CodeSnippet
+            label="Python (FastAPI)"
+            code={
+              "cd examples/backends\nuv sync\nuv run uvicorn fastapi_raw_sdk.app:app --host 127.0.0.1 --port 8000"
+            }
+          />
+          <p className="doc-prose">
+            Open the{" "}
+            <Link className="inline-link" href="/workspace">
+              workspace
+            </Link>
+            , switch the header toggle to <strong>Live backend</strong>, and enter your backend URL.
+          </p>
+        </section>
+
+        <section className="docs-section" id="theming">
+          <h2>Theming</h2>
+          <p className="doc-prose">
+            Avrel ships with <strong>Minimal</strong> (YAML light-first &amp; clean dark pair),{" "}
+            <strong>Studio</strong>, and <strong>Terminal</strong> presets. Open the palette icon in
+            the top bar to live-edit tokens and copy the generated CSS.
+          </p>
+        </section>
+
+        <section className="docs-section" id="self-hosting">
+          <h2>Self-hosting</h2>
+          <p className="doc-prose">
+            The Showcase, Storybook, and optional FastAPI reference backend run as Docker containers
+            behind Coolify and Traefik. Replay mode works completely offline with zero API keys.
+          </p>
+        </section>
+      </article>
+    </DocsLayout>
   );
 }
