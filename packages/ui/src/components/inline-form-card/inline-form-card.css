@@ -1,0 +1,17 @@
+.avrel-inline-form-card__array-item {
+  display: flex;
+  align-items: center;
+  gap: var(--avrel-space-2);
+  min-width: 0;
+}
+.avrel-inline-form-card__summary-item {
+  display: contents;
+}
+.avrel-inline-form-card__array-item > input {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.avrel-inline-form-card__array-item > button {
+  flex: none;
+  white-space: nowrap;
+}

@@ -3,6 +3,8 @@ import { expect, vi } from "vitest";
 
 export async function expectAccessible(container: Element = document.body): Promise<void> {
   const result = await axe.run(container, {
+    // jsdom cannot communicate with sandboxed iframe documents; the iframe element is still checked.
+    iframes: false,
     rules: {
       // jsdom does not calculate layout or rendered colors; contrast is checked separately.
       "color-contrast": { enabled: false },

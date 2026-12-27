@@ -1,0 +1,6 @@
+.avrel-approval-card__json {
+  font-family: var(--avrel-font-mono);
+}
+.avrel-approval-card code {
+  font-family: var(--avrel-font-mono);
+}

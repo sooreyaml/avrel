@@ -1,0 +1,95 @@
+.avrel-dialog.avrel-citation-drawer {
+  left: auto;
+  right: 0;
+  width: min(28rem, 100%);
+  padding: calc(var(--avrel-space-4) + var(--avrel-safe-top))
+    calc(var(--avrel-space-4) + var(--avrel-safe-right))
+    calc(var(--avrel-space-4) + var(--avrel-safe-bottom))
+    calc(var(--avrel-space-4) + var(--avrel-safe-left));
+  background: var(--avrel-surface-elevated);
+  overflow-wrap: anywhere;
+}
+.avrel-citation-drawer__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--avrel-space-3);
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+.avrel-citation-drawer__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--avrel-space-2);
+  padding: var(--avrel-space-3);
+  border: var(--avrel-border-width) solid var(--avrel-border);
+  border-radius: var(--avrel-radius-md);
+  background: var(--avrel-surface);
+  font-size: var(--avrel-text-sm);
+}
+.avrel-citation-drawer__item[data-active="true"] {
+  border-color: var(--avrel-ring);
+  background: var(--avrel-accent-soft);
+}
+.avrel-citation-drawer__heading {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--avrel-space-2);
+  min-width: 0;
+}
+.avrel-citation-drawer__index {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding-inline: var(--avrel-space-1);
+  border-radius: var(--avrel-radius-sm);
+  background: var(--avrel-surface-subtle);
+  color: var(--avrel-fg);
+  font-family: var(--avrel-font-meta);
+  font-size: var(--avrel-text-xs);
+}
+.avrel-citation-drawer__link,
+.avrel-citation-drawer__title {
+  min-width: 0;
+  color: var(--avrel-fg);
+  font-weight: var(--avrel-font-medium);
+  overflow-wrap: anywhere;
+}
+.avrel-citation-drawer__link {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.avrel-citation-drawer__snippet {
+  margin: 0;
+  padding-inline-start: var(--avrel-space-3);
+  border-inline-start: var(--avrel-focus-width) solid var(--avrel-border-strong);
+  color: var(--avrel-fg-muted);
+  white-space: pre-wrap;
+}
+.avrel-citation-drawer__mark {
+  background: var(--avrel-status-warn-bg);
+  color: var(--avrel-status-warn);
+}
+.avrel-citation-drawer__url,
+.avrel-citation-drawer__blocked {
+  color: var(--avrel-fg-subtle);
+  font-family: var(--avrel-font-meta);
+  font-size: var(--avrel-text-xs);
+}
+@media (max-width: 767px) {
+  .avrel-dialog.avrel-citation-drawer {
+    top: auto;
+    bottom: 0;
+    height: auto;
+    max-height: calc(var(--avrel-viewport-height) * 0.85);
+    border-radius: var(--avrel-radius-lg) var(--avrel-radius-lg) 0 0;
+  }
+  .avrel-dialog.avrel-citation-drawer .avrel-dialog__close {
+    top: var(--avrel-space-3);
+  }
+}

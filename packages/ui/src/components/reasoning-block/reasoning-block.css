@@ -1,0 +1,33 @@
+.avrel-reasoning-block__title {
+  font-weight: var(--avrel-font-semibold);
+}
+.avrel-reasoning-block__summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--avrel-space-2);
+  margin-inline-start: auto;
+  color: var(--avrel-fg-muted);
+  font-family: var(--avrel-font-meta);
+  font-size: var(--avrel-text-xs);
+  font-variant-numeric: tabular-nums;
+}
+.avrel-reasoning-block__pulse {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--avrel-radius-full);
+  background: var(--avrel-status-running);
+  animation: avrel-pulse var(--avrel-duration-caret) ease-in-out infinite alternate;
+}
+.avrel-reasoning-block__content {
+  padding-inline-start: var(--avrel-space-3);
+  margin-top: var(--avrel-space-3);
+  border-inline-start: var(--avrel-focus-width) solid var(--avrel-border);
+  color: var(--avrel-fg-muted);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: reduce) {
+  .avrel-reasoning-block__pulse {
+    animation: none;
+  }
+}

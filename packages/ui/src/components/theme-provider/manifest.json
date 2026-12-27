@@ -1,7 +1,15 @@
 {
   "name": "theme-provider",
   "type": "registry:ui",
-  "dependencies": [],
+  "dependencies": ["clsx", "tailwind-merge"],
   "registryDependencies": [],
-  "cssVars": ["--avrel-bg", "--avrel-fg", "--avrel-border", "--avrel-accent", "--avrel-ring"]
+  "cssVars": [
+    "--avrel-bg",
+    "--avrel-fg",
+    "--avrel-focus-width",
+    "--avrel-font-body",
+    "--avrel-line-height",
+    "--avrel-ring",
+    "--avrel-text-md"
+  ]
 }

@@ -1,0 +1,74 @@
+.avrel-draft-review-card__body {
+  padding: var(--avrel-space-3);
+  border: var(--avrel-border-width) solid var(--avrel-border);
+  border-radius: var(--avrel-radius-md);
+  background: var(--avrel-surface);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.avrel-draft-review-card__code {
+  font-family: var(--avrel-font-mono);
+}
+.avrel-diff-viewer {
+  min-width: 0;
+  border: var(--avrel-border-width) solid var(--avrel-border);
+  border-radius: var(--avrel-radius-md);
+  overflow: hidden;
+}
+.avrel-diff-viewer__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--avrel-space-3);
+  padding: var(--avrel-space-2) var(--avrel-space-3);
+  border-bottom: var(--avrel-border-width) solid var(--avrel-border);
+  background: var(--avrel-surface);
+  color: var(--avrel-fg-muted);
+  font-family: var(--avrel-font-meta);
+  font-size: var(--avrel-text-xs);
+}
+.avrel-diff-viewer__scroll {
+  max-height: 28rem;
+  overflow: auto;
+}
+.avrel-diff-viewer__table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-family: var(--avrel-font-mono);
+  font-size: var(--avrel-text-xs);
+}
+.avrel-diff-viewer__number {
+  width: 2rem;
+  padding: 0 var(--avrel-space-1);
+  color: var(--avrel-fg-muted);
+  text-align: end;
+  vertical-align: top;
+  user-select: none;
+  font-weight: var(--avrel-font-regular);
+}
+.avrel-diff-viewer__marker {
+  width: 1.25rem;
+  text-align: center;
+  vertical-align: top;
+}
+.avrel-diff-viewer__code {
+  padding-inline-end: var(--avrel-space-2);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  vertical-align: top;
+}
+.avrel-diff-viewer__table tr[data-kind="add"] {
+  background: var(--avrel-status-success-bg);
+  color: var(--avrel-status-success);
+}
+.avrel-diff-viewer__table tr[data-kind="remove"] {
+  background: var(--avrel-status-error-bg);
+  color: var(--avrel-status-error);
+}
+.avrel-diff-viewer__table tr[data-kind="hunk"] {
+  background: var(--avrel-status-running-bg);
+  color: var(--avrel-status-running);
+}
+.avrel-diff-viewer__table tr[data-kind="meta"] {
+  color: var(--avrel-fg-muted);
+}

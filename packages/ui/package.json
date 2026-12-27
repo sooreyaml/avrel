@@ -84,7 +84,138 @@
     "./tokens/base.css": "./dist/tokens/base.css",
     "./themes/minimal.css": "./dist/themes/minimal.css",
     "./themes/studio.css": "./dist/themes/studio.css",
-    "./themes/terminal.css": "./dist/themes/terminal.css"
+    "./themes/terminal.css": "./dist/themes/terminal.css",
+    "./reasoning-block": {
+      "types": "./dist/components/reasoning-block/index.d.ts",
+      "import": "./dist/reasoning-block.js",
+      "default": "./dist/reasoning-block.js"
+    },
+    "./reasoning-block/connected": {
+      "types": "./dist/components/reasoning-block/connected.d.ts",
+      "import": "./dist/reasoning-block/connected.js",
+      "default": "./dist/reasoning-block/connected.js"
+    },
+    "./tool-call-card": {
+      "types": "./dist/components/tool-call-card/index.d.ts",
+      "import": "./dist/tool-call-card.js",
+      "default": "./dist/tool-call-card.js"
+    },
+    "./tool-call-card/connected": {
+      "types": "./dist/components/tool-call-card/connected.d.ts",
+      "import": "./dist/tool-call-card/connected.js",
+      "default": "./dist/tool-call-card/connected.js"
+    },
+    "./plan-tracker": {
+      "types": "./dist/components/plan-tracker/index.d.ts",
+      "import": "./dist/plan-tracker.js",
+      "default": "./dist/plan-tracker.js"
+    },
+    "./plan-tracker/connected": {
+      "types": "./dist/components/plan-tracker/connected.d.ts",
+      "import": "./dist/plan-tracker/connected.js",
+      "default": "./dist/plan-tracker/connected.js"
+    },
+    "./subagent-activity": {
+      "types": "./dist/components/subagent-activity/index.d.ts",
+      "import": "./dist/subagent-activity.js",
+      "default": "./dist/subagent-activity.js"
+    },
+    "./subagent-activity/connected": {
+      "types": "./dist/components/subagent-activity/connected.d.ts",
+      "import": "./dist/subagent-activity/connected.js",
+      "default": "./dist/subagent-activity/connected.js"
+    },
+    "./approval-card/connected": {
+      "types": "./dist/components/approval-card/connected.d.ts",
+      "import": "./dist/approval-card/connected.js",
+      "default": "./dist/approval-card/connected.js"
+    },
+    "./question-card": {
+      "types": "./dist/components/question-card/index.d.ts",
+      "import": "./dist/question-card.js",
+      "default": "./dist/question-card.js"
+    },
+    "./question-card/connected": {
+      "types": "./dist/components/question-card/connected.d.ts",
+      "import": "./dist/question-card/connected.js",
+      "default": "./dist/question-card/connected.js"
+    },
+    "./draft-review-card": {
+      "types": "./dist/components/draft-review-card/index.d.ts",
+      "import": "./dist/draft-review-card.js",
+      "default": "./dist/draft-review-card.js"
+    },
+    "./draft-review-card/connected": {
+      "types": "./dist/components/draft-review-card/connected.d.ts",
+      "import": "./dist/draft-review-card/connected.js",
+      "default": "./dist/draft-review-card/connected.js"
+    },
+    "./inline-form-card": {
+      "types": "./dist/components/inline-form-card/index.d.ts",
+      "import": "./dist/inline-form-card.js",
+      "default": "./dist/inline-form-card.js"
+    },
+    "./inline-form-card/connected": {
+      "types": "./dist/components/inline-form-card/connected.d.ts",
+      "import": "./dist/inline-form-card/connected.js",
+      "default": "./dist/inline-form-card/connected.js"
+    },
+    "./artifact-pane": {
+      "types": "./dist/components/artifact-pane/index.d.ts",
+      "import": "./dist/artifact-pane.js",
+      "default": "./dist/artifact-pane.js"
+    },
+    "./artifact-pane/connected": {
+      "types": "./dist/components/artifact-pane/connected.d.ts",
+      "import": "./dist/artifact-pane/connected.js",
+      "default": "./dist/artifact-pane/connected.js"
+    },
+    "./citation-drawer": {
+      "types": "./dist/components/citation-drawer/index.d.ts",
+      "import": "./dist/citation-drawer.js",
+      "default": "./dist/citation-drawer.js"
+    },
+    "./citation-drawer/connected": {
+      "types": "./dist/components/citation-drawer/connected.d.ts",
+      "import": "./dist/citation-drawer/connected.js",
+      "default": "./dist/citation-drawer/connected.js"
+    },
+    "./connector-status-bar": {
+      "types": "./dist/components/connector-status-bar/index.d.ts",
+      "import": "./dist/connector-status-bar.js",
+      "default": "./dist/connector-status-bar.js"
+    },
+    "./connector-status-bar/connected": {
+      "types": "./dist/components/connector-status-bar/connected.d.ts",
+      "import": "./dist/connector-status-bar/connected.js",
+      "default": "./dist/connector-status-bar/connected.js"
+    },
+    "./theme-provider/manifest.json": "./dist/components/theme-provider/manifest.json",
+    "./streaming-message/manifest.json": "./dist/components/streaming-message/manifest.json",
+    "./message-thread/manifest.json": "./dist/components/message-thread/manifest.json",
+    "./composer/manifest.json": "./dist/components/composer/manifest.json",
+    "./thread-sidebar/manifest.json": "./dist/components/thread-sidebar/manifest.json",
+    "./reasoning-block/manifest.json": "./dist/components/reasoning-block/manifest.json",
+    "./tool-call-card/manifest.json": "./dist/components/tool-call-card/manifest.json",
+    "./plan-tracker/manifest.json": "./dist/components/plan-tracker/manifest.json",
+    "./subagent-activity/manifest.json": "./dist/components/subagent-activity/manifest.json",
+    "./approval-card/manifest.json": "./dist/components/approval-card/manifest.json",
+    "./question-card/manifest.json": "./dist/components/question-card/manifest.json",
+    "./draft-review-card/manifest.json": "./dist/components/draft-review-card/manifest.json",
+    "./inline-form-card/manifest.json": "./dist/components/inline-form-card/manifest.json",
+    "./artifact-pane/manifest.json": "./dist/components/artifact-pane/manifest.json",
+    "./citation-drawer/manifest.json": "./dist/components/citation-drawer/manifest.json",
+    "./connector-status-bar/manifest.json": "./dist/components/connector-status-bar/manifest.json",
+    "./connected": {
+      "types": "./dist/connected.d.ts",
+      "import": "./dist/connected.js",
+      "default": "./dist/connected.js"
+    },
+    "./controlled": {
+      "types": "./dist/controlled.d.ts",
+      "import": "./dist/controlled.js",
+      "default": "./dist/controlled.js"
+    }
   },
   "files": [
     "dist",

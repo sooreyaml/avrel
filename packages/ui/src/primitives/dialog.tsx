@@ -25,13 +25,22 @@ export interface DialogContentProps extends ComponentPropsWithoutRef<
 > {
   variant?: "center" | "drawer";
   closeLabel?: string;
+  hideClose?: boolean;
 }
 
 export const DialogContent = forwardRef<
   ElementRef<typeof DialogPrimitive.Content>,
   DialogContentProps
 >(function DialogContent(
-  { className, children, variant = "center", closeLabel = "Close", style, ...props },
+  {
+    className,
+    children,
+    variant = "center",
+    closeLabel = "Close",
+    hideClose = false,
+    style,
+    ...props
+  },
   ref,
 ) {
   const theme = useAvrelTheme();
@@ -44,6 +53,7 @@ export const DialogContent = forwardRef<
           ref={ref}
           variant={variant}
           closeLabel={closeLabel}
+          hideClose={hideClose}
           className={className}
           style={{ ...themeStyle(theme.tokens), ...style }}
           {...themeAttributes(theme)}
@@ -72,7 +82,7 @@ function DialogOverlaySurface({
 
 const DialogSurface = forwardRef<ElementRef<typeof DialogPrimitive.Content>, DialogContentProps>(
   function DialogSurface(
-    { className, children, variant = "center", closeLabel = "Close", ...props },
+    { className, children, variant = "center", closeLabel = "Close", hideClose = false, ...props },
     forwardedRef,
   ) {
     const local = useRef<HTMLDivElement | null>(null);
@@ -88,19 +98,24 @@ const DialogSurface = forwardRef<ElementRef<typeof DialogPrimitive.Content>, Dia
       <DialogPrimitive.Content
         {...props}
         ref={setRef}
-        data-avrel-component="dialog"
+        data-avrel-component={
+          ((props as Record<string, unknown>)["data-avrel-component"] as string | undefined) ??
+          "dialog"
+        }
         data-variant={variant}
         className={cn("avrel-dialog", className)}
       >
         {children}
-        <DialogPrimitive.Close
-          className="avrel-button avrel-dialog__close"
-          data-variant="ghost"
-          data-size="icon"
-          aria-label={closeLabel}
-        >
-          <Icon name="close" />
-        </DialogPrimitive.Close>
+        {hideClose ? null : (
+          <DialogPrimitive.Close
+            className="avrel-button avrel-dialog__close"
+            data-variant="ghost"
+            data-size="icon"
+            aria-label={closeLabel}
+          >
+            <Icon name="close" />
+          </DialogPrimitive.Close>
+        )}
       </DialogPrimitive.Content>
     );
   },

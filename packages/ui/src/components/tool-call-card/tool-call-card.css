@@ -1,0 +1,89 @@
+.avrel-tool-call-card__name {
+  min-width: 0;
+  font-family: var(--avrel-font-mono);
+  font-weight: var(--avrel-font-semibold);
+  overflow-wrap: anywhere;
+}
+.avrel-tool-call-card__meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--avrel-space-2);
+  margin-inline-start: auto;
+}
+.avrel-tool-call-card__duration {
+  padding: 0.1rem var(--avrel-space-2);
+  border-radius: var(--avrel-radius-sm);
+  background: var(--avrel-surface-subtle);
+  color: var(--avrel-fg-muted);
+  font-family: var(--avrel-font-mono);
+  font-size: var(--avrel-text-xs);
+  font-variant-numeric: tabular-nums;
+}
+.avrel-tool-call-card__error {
+  margin-top: var(--avrel-space-3);
+}
+.avrel-tool-call-card__output {
+  min-width: 0;
+  overflow: auto;
+  border-radius: var(--avrel-radius-sm);
+}
+.avrel-json-tree {
+  min-width: 0;
+  padding: var(--avrel-space-2);
+  border: var(--avrel-border-width) solid var(--avrel-border);
+  border-radius: var(--avrel-radius-md);
+  background: var(--avrel-surface);
+  font-family: var(--avrel-font-mono);
+  font-size: var(--avrel-text-xs);
+  overflow-wrap: anywhere;
+}
+.avrel-json-tree__children {
+  margin: 0 0 0 var(--avrel-space-2);
+  padding: 0 0 0 var(--avrel-space-3);
+  border-inline-start: var(--avrel-border-width) solid var(--avrel-border);
+  list-style: none;
+}
+.avrel-json-tree__leaf,
+.avrel-json-tree__toggle {
+  padding-block: 0.15rem;
+}
+.avrel-json-tree__toggle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--avrel-space-1);
+  max-width: 100%;
+  padding-inline: 0;
+  border: 0;
+  border-radius: var(--avrel-radius-sm);
+  background: transparent;
+  color: var(--avrel-fg);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.avrel-json-tree__chevron {
+  display: inline-block;
+  width: 0.8rem;
+  color: var(--avrel-fg-muted);
+}
+.avrel-json-tree__key {
+  color: var(--avrel-syntax-function);
+}
+.avrel-json-tree__value {
+  color: var(--avrel-fg);
+  white-space: pre-wrap;
+}
+.avrel-json-tree__value[data-type="string"] {
+  color: var(--avrel-syntax-string);
+}
+.avrel-json-tree__value[data-type="number"] {
+  color: var(--avrel-syntax-number);
+}
+.avrel-json-tree__value[data-type="redacted"] {
+  color: var(--avrel-status-warn);
+}
+.avrel-json-tree__count {
+  color: var(--avrel-fg-muted);
+}

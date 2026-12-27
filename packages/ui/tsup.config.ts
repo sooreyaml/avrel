@@ -3,17 +3,45 @@ import { resolve } from "node:path";
 import { defineConfig } from "tsup";
 
 const components = [
-  "approval-card",
   "theme-provider",
   "streaming-message",
   "message-thread",
   "composer",
   "thread-sidebar",
+  "reasoning-block",
+  "tool-call-card",
+  "plan-tracker",
+  "subagent-activity",
+  "approval-card",
+  "question-card",
+  "draft-review-card",
+  "inline-form-card",
+  "artifact-pane",
+  "citation-drawer",
+  "connector-status-bar",
 ];
-const connected = ["streaming-message", "message-thread", "composer", "thread-sidebar"];
+const connected = [
+  "streaming-message",
+  "message-thread",
+  "composer",
+  "thread-sidebar",
+  "reasoning-block",
+  "tool-call-card",
+  "plan-tracker",
+  "subagent-activity",
+  "approval-card",
+  "question-card",
+  "draft-review-card",
+  "inline-form-card",
+  "artifact-pane",
+  "citation-drawer",
+  "connector-status-bar",
+];
 
 const entry: Record<string, string> = {
   index: "src/index.ts",
+  controlled: "src/controlled.ts",
+  connected: "src/connected.ts",
   "tailwind-preset": "src/tailwind-preset.ts",
   "lib/cn": "src/lib/cn.ts",
   primitives: "src/primitives/index.ts",
@@ -49,6 +77,17 @@ export default defineConfig([
         "components/message-thread/message-thread.css",
         "components/composer/composer.css",
         "components/thread-sidebar/thread-sidebar.css",
+        "components/reasoning-block/reasoning-block.css",
+        "components/tool-call-card/tool-call-card.css",
+        "components/plan-tracker/plan-tracker.css",
+        "components/subagent-activity/subagent-activity.css",
+        "components/approval-card/approval-card.css",
+        "components/question-card/question-card.css",
+        "components/draft-review-card/draft-review-card.css",
+        "components/inline-form-card/inline-form-card.css",
+        "components/artifact-pane/artifact-pane.css",
+        "components/citation-drawer/citation-drawer.css",
+        "components/connector-status-bar/connector-status-bar.css",
       ];
       const markClient = (dir: string): void => {
         for (const item of readdirSync(dir, { withFileTypes: true })) {
@@ -71,6 +110,13 @@ export default defineConfig([
       }
       cpSync("src/tokens/base.css", "dist/tokens/base.css");
       writeFileSync("dist/styles.css", files.map(read).join("\n"));
+      for (const name of components) {
+        mkdirSync(resolve("dist/components", name), { recursive: true });
+        cpSync(
+          resolve("src/components", name, "manifest.json"),
+          resolve("dist/components", name, "manifest.json"),
+        );
+      }
     },
   },
 ]);
