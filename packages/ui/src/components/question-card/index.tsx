@@ -415,9 +415,11 @@ export const QuestionCard = forwardRef<HTMLElement, QuestionCardProps>(function 
                             </label>
                             {checked ? (
                               <span className="avrel-question-card__check" aria-hidden="true">
-                                <Icon name="checkCircle" size={18} />
+                                <Icon name="checkCircle" size={20} weight="fill" />
                               </span>
-                            ) : null}
+                            ) : (
+                              <span className="avrel-question-card__indicator" aria-hidden="true" />
+                            )}
                           </div>
                         );
                       })}
@@ -523,7 +525,14 @@ export const QuestionCard = forwardRef<HTMLElement, QuestionCardProps>(function 
                 <Button
                   key="submit"
                   type="submit"
-                  variant="primary"
+                  variant={
+                    questions.some((q) => {
+                      const answer = get(q);
+                      return q.required !== false && validate(kindOf(request, q), q, answer);
+                    })
+                      ? "default"
+                      : "primary"
+                  }
                   disabled={disabled}
                   aria-disabled={locked || undefined}
                 >

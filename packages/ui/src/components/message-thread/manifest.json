@@ -1,7 +1,7 @@
 {
   "name": "message-thread",
   "type": "registry:ui",
-  "dependencies": ["@tanstack/react-virtual", "clsx", "tailwind-merge"],
+  "dependencies": ["@phosphor-icons/react", "@tanstack/react-virtual", "clsx", "tailwind-merge"],
   "registryDependencies": ["streaming-message", "theme-provider"],
   "cssVars": [
     "--avrel-accent",

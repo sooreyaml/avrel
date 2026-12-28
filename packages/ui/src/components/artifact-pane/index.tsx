@@ -434,18 +434,19 @@ export const ArtifactPane = forwardRef<HTMLElement, ArtifactPaneProps>(function 
           >
             <Icon name="expand" size={14} />
           </Button>
-          {!overlay ? (
-            <Button
-              size="icon"
-              variant="ghost"
-              className="avrel-artifact-pane__icon-btn"
-              aria-label="Close artifacts"
-              title="Close artifacts"
-              onClick={close}
-            >
-              <Icon name="close" size={14} />
-            </Button>
-          ) : null}
+          <Button
+            size="icon"
+            variant="ghost"
+            className="avrel-artifact-pane__icon-btn"
+            aria-label={fullscreen && !mobile ? "Exit fullscreen" : "Close artifacts"}
+            title={fullscreen && !mobile ? "Exit fullscreen" : "Close artifacts"}
+            onClick={() => {
+              if (fullscreen && !mobile) setFullscreen(false);
+              else close();
+            }}
+          >
+            <Icon name="close" size={16} />
+          </Button>
         </div>
       </div>
 
@@ -457,8 +458,17 @@ export const ArtifactPane = forwardRef<HTMLElement, ArtifactPaneProps>(function 
           {artifacts.length > 1 ? (
             <TabsList aria-label="Artifacts" className="avrel-artifact-pane__tablist">
               {artifacts.map((item) => (
-                <TabsTrigger key={item.id} value={item.id} className="avrel-artifact-pane__tab">
-                  {item.title || "Untitled artifact"}
+                <TabsTrigger
+                  key={item.id}
+                  value={item.id}
+                  className="avrel-artifact-pane__tab"
+                  title={item.title || "Untitled artifact"}
+                >
+                  <Icon
+                    name={item.kind === "code" || item.kind === "diff" ? "code" : "file"}
+                    size={16}
+                  />
+                  <span>{item.title || "Untitled artifact"}</span>
                 </TabsTrigger>
               ))}
             </TabsList>
@@ -481,6 +491,7 @@ export const ArtifactPane = forwardRef<HTMLElement, ArtifactPaneProps>(function 
               tabIndex={0}
               ref={viewport}
               className="avrel-artifact-pane__content"
+              data-mode={mode}
               role="region"
               aria-label={`${artifact.title || "Artifact"} content`}
               onScroll={(event) => {
@@ -513,7 +524,8 @@ export const ArtifactPane = forwardRef<HTMLElement, ArtifactPaneProps>(function 
       <DialogContent
         ref={ref as never}
         {...(rest as object)}
-        variant="drawer"
+        variant="artifact"
+        hideClose
         closeLabel={fullscreen && !mobile ? "Exit fullscreen" : "Close artifacts"}
         className={cn(panelClass("artifact-pane", className), "avrel-artifact-pane--overlay")}
         data-avrel-component="artifact-pane"

@@ -1,7 +1,13 @@
 {
   "name": "thread-sidebar",
   "type": "registry:ui",
-  "dependencies": ["@radix-ui/react-dialog", "@radix-ui/react-popover", "clsx", "tailwind-merge"],
+  "dependencies": [
+    "@phosphor-icons/react",
+    "@radix-ui/react-dialog",
+    "@radix-ui/react-popover",
+    "clsx",
+    "tailwind-merge"
+  ],
   "registryDependencies": ["theme-provider"],
   "cssVars": [
     "--avrel-accent",
@@ -32,6 +38,7 @@
     "--avrel-radius-lg",
     "--avrel-radius-md",
     "--avrel-ring",
+    "--avrel-row-height",
     "--avrel-safe-bottom",
     "--avrel-safe-left",
     "--avrel-safe-right",

@@ -58,17 +58,23 @@
   --avrel-z-nav: 20;
   --avrel-z-sheet-backdrop: 30;
   --avrel-z-sheet: 40;
+  --avrel-z-artifact-backdrop: 42;
+  --avrel-z-artifact: 43;
+  --avrel-z-drawer-backdrop: 44;
+  --avrel-z-drawer: 45;
   --avrel-z-popover: 50;
   --avrel-z-gate-backdrop: 60;
   --avrel-z-gate: 70;
+  --avrel-z-command: 75;
   --avrel-z-toast: 80;
+  --avrel-z-skip-link: 90;
 }
 
-[data-avrel-density="compact"] {
-  --avrel-card-pad: 0.875rem;
-  --avrel-card-gap: 0.75rem;
-  --avrel-row-height: 2rem;
-  --avrel-control-size: 2rem;
+[data-avrel-density="compact"][data-avrel-density] {
+  --avrel-card-pad: 0.625rem;
+  --avrel-card-gap: 0.375rem;
+  --avrel-row-height: 1.75rem;
+  --avrel-control-size: 1.75rem;
 }
 
 @media (max-width: 640px) {

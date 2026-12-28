@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowClockwiseIcon } from "@phosphor-icons/react/ArrowClockwise";
 import { ApprovalCard } from "@avrel/ui/approval-card";
 import { ReasoningBlock } from "@avrel/ui/reasoning-block";
 import { StreamingMessage } from "@avrel/ui/streaming-message";
@@ -230,15 +231,7 @@ export function HeroAgentStage() {
             replayHero();
           }}
         >
-          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path
-              d="M3.2 6.5A5.25 5.25 0 0113 5.5M12.8 9.5A5.25 5.25 0 013 10.5M13 2.75V5.5H10.25M3 13.25V10.5H5.75"
-              stroke="currentColor"
-              strokeWidth="1.4"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
+          <ArrowClockwiseIcon size={16} weight="regular" aria-hidden="true" />
           Replay
         </button>
       </div>

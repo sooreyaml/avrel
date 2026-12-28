@@ -13,6 +13,7 @@ import {
   DialogTrigger,
 } from "../../primitives/dialog.js";
 import { ErrorBanner } from "../../primitives/surface.js";
+import { Icon } from "../../primitives/icons.js";
 
 export interface AvrelCitationSource {
   id: string;
@@ -80,7 +81,7 @@ export const CitationDrawer = forwardRef<HTMLDivElement, CitationDrawerProps>(
         <DialogContent
           ref={ref}
           id={id}
-          variant="drawer"
+          variant="citation"
           closeLabel="Close sources"
           className={cn("avrel-citation-drawer", className)}
           data-avrel-component="citation-drawer"
@@ -140,7 +141,8 @@ export const CitationDrawer = forwardRef<HTMLDivElement, CitationDrawerProps>(
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          {citation.title || new URL(url).hostname}
+                          <span>{citation.title || new URL(url).hostname}</span>
+                          <Icon name="externalLink" size={16} />
                           <span className="avrel-visually-hidden"> (opens in a new tab)</span>
                         </a>
                       ) : (
@@ -155,7 +157,10 @@ export const CitationDrawer = forwardRef<HTMLDivElement, CitationDrawerProps>(
                       </blockquote>
                     ) : null}
                     {url ? (
-                      <span className="avrel-citation-drawer__url">{new URL(url).hostname}</span>
+                      <span className="avrel-citation-drawer__url">
+                        <Icon name="globe" size={16} />
+                        {new URL(url).hostname}
+                      </span>
                     ) : citation.sourceUrl ? (
                       <span className="avrel-citation-drawer__blocked">Link unavailable</span>
                     ) : null}

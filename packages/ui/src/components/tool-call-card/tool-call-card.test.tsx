@@ -89,7 +89,7 @@ describe("ToolCallCard", () => {
     );
     const group = screen.getByRole("group", { name: "read arguments" });
     const toggles = group.querySelectorAll("button");
-    const nested = toggles[1]!;
+    const nested = toggles[0]!;
     expect(nested.getAttribute("aria-expanded")).toBe("true");
     fireEvent.keyDown(nested, { key: "ArrowLeft" });
     expect(nested.getAttribute("aria-expanded")).toBe("false");

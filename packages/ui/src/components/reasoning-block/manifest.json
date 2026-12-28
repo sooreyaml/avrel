@@ -1,7 +1,12 @@
 {
   "name": "reasoning-block",
   "type": "registry:ui",
-  "dependencies": ["@radix-ui/react-collapsible", "clsx", "tailwind-merge"],
+  "dependencies": [
+    "@phosphor-icons/react",
+    "@radix-ui/react-collapsible",
+    "clsx",
+    "tailwind-merge"
+  ],
   "registryDependencies": ["theme-provider"],
   "cssVars": [
     "--avrel-accent",

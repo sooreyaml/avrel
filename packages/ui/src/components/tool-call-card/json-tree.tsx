@@ -210,6 +210,23 @@ function JsonNode({
     );
   }
 
+  if (depth === 0 && name === undefined) {
+    return (
+      <ul className="avrel-json-tree__children avrel-json-tree__children--root">
+        {entries.map(([key, child]) => (
+          <li key={key}>
+            <JsonNode
+              name={key}
+              value={child}
+              depth={depth + 1}
+              defaultExpandedDepth={defaultExpandedDepth}
+            />
+          </li>
+        ))}
+      </ul>
+    );
+  }
+
   return (
     <div className="avrel-json-tree__branch">
       <button

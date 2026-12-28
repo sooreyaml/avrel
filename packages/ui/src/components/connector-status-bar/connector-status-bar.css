@@ -41,8 +41,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 1.5rem;
+  height: 1.5rem;
   border-radius: var(--avrel-radius-full);
   background: var(--avrel-surface);
   border: 1.5px solid var(--avrel-surface-elevated);
@@ -77,7 +77,7 @@
 }
 
 .avrel-connector-status-bar__dot[data-tone="warn"] {
-  background: var(--avrel-status-warn);
+  background: var(--avrel-status-warn-dot);
 }
 
 .avrel-connector-status-bar__dot[data-tone="error"] {
@@ -91,7 +91,9 @@
 /* 320px Liquid Glass popover. */
 .avrel-connector-status-bar__popover {
   width: 20rem;
-  max-width: calc(100vw - 2rem);
+  max-width: min(calc(100vw - 2rem), var(--avrel-connector-popover-max, calc(100vw - 2rem)));
+  max-height: var(--radix-popover-content-available-height, calc(100dvh - 2rem));
+  overflow-y: auto;
   padding: 0.875rem;
   display: flex;
   flex-direction: column;

@@ -1,7 +1,7 @@
 {
   "name": "composer",
   "type": "registry:ui",
-  "dependencies": ["@avrel/protocol", "clsx", "tailwind-merge"],
+  "dependencies": ["@avrel/protocol", "@phosphor-icons/react", "clsx", "tailwind-merge"],
   "registryDependencies": ["theme-provider"],
   "cssVars": [
     "--avrel-accent",

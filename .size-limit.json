@@ -19,6 +19,8 @@
     "limit": "12 KB",
     "gzip": true,
     "ignore": [
+      "@phosphor-icons/react",
+      "@phosphor-icons/react/*",
       "@avrel/protocol",
       "@avrel/protocol/*",
       "@radix-ui/react-checkbox",
@@ -75,6 +77,8 @@
     "limit": "12 KB",
     "gzip": true,
     "ignore": [
+      "@phosphor-icons/react",
+      "@phosphor-icons/react/*",
       "@avrel/protocol",
       "@avrel/protocol/*",
       "@radix-ui/react-checkbox",
@@ -131,6 +135,8 @@
     "limit": "12 KB",
     "gzip": true,
     "ignore": [
+      "@phosphor-icons/react",
+      "@phosphor-icons/react/*",
       "@avrel/protocol",
       "@avrel/protocol/*",
       "@radix-ui/react-checkbox",
@@ -187,6 +193,8 @@
     "limit": "12 KB",
     "gzip": true,
     "ignore": [
+      "@phosphor-icons/react",
+      "@phosphor-icons/react/*",
       "@avrel/protocol",
       "@avrel/protocol/*",
       "@radix-ui/react-checkbox",
@@ -243,6 +251,8 @@
     "limit": "12 KB",
     "gzip": true,
     "ignore": [
+      "@phosphor-icons/react",
+      "@phosphor-icons/react/*",
       "@avrel/protocol",
       "@avrel/protocol/*",
       "@radix-ui/react-checkbox",
@@ -299,6 +309,8 @@
     "limit": "12 KB",
     "gzip": true,
     "ignore": [
+      "@phosphor-icons/react",
+      "@phosphor-icons/react/*",
       "@avrel/protocol",
       "@avrel/protocol/*",
       "@radix-ui/react-checkbox",
@@ -355,6 +367,8 @@
     "limit": "12 KB",
     "gzip": true,
     "ignore": [
+      "@phosphor-icons/react",
+      "@phosphor-icons/react/*",
       "@avrel/protocol",
       "@avrel/protocol/*",
       "@radix-ui/react-checkbox",
@@ -411,6 +425,8 @@
     "limit": "12 KB",
     "gzip": true,
     "ignore": [
+      "@phosphor-icons/react",
+      "@phosphor-icons/react/*",
       "@avrel/protocol",
       "@avrel/protocol/*",
       "@radix-ui/react-checkbox",
@@ -467,6 +483,8 @@
     "limit": "12 KB",
     "gzip": true,
     "ignore": [
+      "@phosphor-icons/react",
+      "@phosphor-icons/react/*",
       "@avrel/protocol",
       "@avrel/protocol/*",
       "@radix-ui/react-checkbox",
@@ -523,6 +541,8 @@
     "limit": "12 KB",
     "gzip": true,
     "ignore": [
+      "@phosphor-icons/react",
+      "@phosphor-icons/react/*",
       "@avrel/protocol",
       "@avrel/protocol/*",
       "@radix-ui/react-checkbox",
@@ -579,6 +599,8 @@
     "limit": "12 KB",
     "gzip": true,
     "ignore": [
+      "@phosphor-icons/react",
+      "@phosphor-icons/react/*",
       "@avrel/protocol",
       "@avrel/protocol/*",
       "@radix-ui/react-checkbox",
@@ -635,6 +657,8 @@
     "limit": "12 KB",
     "gzip": true,
     "ignore": [
+      "@phosphor-icons/react",
+      "@phosphor-icons/react/*",
       "@avrel/protocol",
       "@avrel/protocol/*",
       "@radix-ui/react-checkbox",
@@ -691,6 +715,8 @@
     "limit": "12 KB",
     "gzip": true,
     "ignore": [
+      "@phosphor-icons/react",
+      "@phosphor-icons/react/*",
       "@avrel/protocol",
       "@avrel/protocol/*",
       "@radix-ui/react-checkbox",
@@ -747,6 +773,8 @@
     "limit": "12 KB",
     "gzip": true,
     "ignore": [
+      "@phosphor-icons/react",
+      "@phosphor-icons/react/*",
       "@avrel/protocol",
       "@avrel/protocol/*",
       "@radix-ui/react-checkbox",
@@ -803,6 +831,8 @@
     "limit": "12 KB",
     "gzip": true,
     "ignore": [
+      "@phosphor-icons/react",
+      "@phosphor-icons/react/*",
       "@avrel/protocol",
       "@avrel/protocol/*",
       "@radix-ui/react-checkbox",
@@ -859,6 +889,8 @@
     "limit": "12 KB",
     "gzip": true,
     "ignore": [
+      "@phosphor-icons/react",
+      "@phosphor-icons/react/*",
       "@avrel/protocol",
       "@avrel/protocol/*",
       "@radix-ui/react-checkbox",
@@ -915,6 +947,8 @@
     "limit": "12 KB",
     "gzip": true,
     "ignore": [
+      "@phosphor-icons/react",
+      "@phosphor-icons/react/*",
       "@avrel/protocol",
       "@avrel/protocol/*",
       "@radix-ui/react-checkbox",
@@ -971,6 +1005,8 @@
     "limit": "12 KB",
     "gzip": true,
     "ignore": [
+      "@phosphor-icons/react",
+      "@phosphor-icons/react/*",
       "@avrel/protocol",
       "@avrel/protocol/*",
       "@radix-ui/react-checkbox",
@@ -1027,6 +1063,8 @@
     "limit": "12 KB",
     "gzip": true,
     "ignore": [
+      "@phosphor-icons/react",
+      "@phosphor-icons/react/*",
       "@avrel/protocol",
       "@avrel/protocol/*",
       "@radix-ui/react-checkbox",
@@ -1083,6 +1121,8 @@
     "limit": "12 KB",
     "gzip": true,
     "ignore": [
+      "@phosphor-icons/react",
+      "@phosphor-icons/react/*",
       "@avrel/protocol",
       "@avrel/protocol/*",
       "@radix-ui/react-checkbox",
@@ -1139,6 +1179,8 @@
     "limit": "12 KB",
     "gzip": true,
     "ignore": [
+      "@phosphor-icons/react",
+      "@phosphor-icons/react/*",
       "@avrel/protocol",
       "@avrel/protocol/*",
       "@radix-ui/react-checkbox",
@@ -1195,6 +1237,8 @@
     "limit": "12 KB",
     "gzip": true,
     "ignore": [
+      "@phosphor-icons/react",
+      "@phosphor-icons/react/*",
       "@avrel/protocol",
       "@avrel/protocol/*",
       "@radix-ui/react-checkbox",
@@ -1251,6 +1295,8 @@
     "limit": "12 KB",
     "gzip": true,
     "ignore": [
+      "@phosphor-icons/react",
+      "@phosphor-icons/react/*",
       "@avrel/protocol",
       "@avrel/protocol/*",
       "@radix-ui/react-checkbox",
@@ -1307,6 +1353,8 @@
     "limit": "12 KB",
     "gzip": true,
     "ignore": [
+      "@phosphor-icons/react",
+      "@phosphor-icons/react/*",
       "@avrel/protocol",
       "@avrel/protocol/*",
       "@radix-ui/react-checkbox",
@@ -1363,6 +1411,8 @@
     "limit": "12 KB",
     "gzip": true,
     "ignore": [
+      "@phosphor-icons/react",
+      "@phosphor-icons/react/*",
       "@avrel/protocol",
       "@avrel/protocol/*",
       "@radix-ui/react-checkbox",
@@ -1419,6 +1469,8 @@
     "limit": "12 KB",
     "gzip": true,
     "ignore": [
+      "@phosphor-icons/react",
+      "@phosphor-icons/react/*",
       "@avrel/protocol",
       "@avrel/protocol/*",
       "@radix-ui/react-checkbox",
@@ -1475,6 +1527,8 @@
     "limit": "12 KB",
     "gzip": true,
     "ignore": [
+      "@phosphor-icons/react",
+      "@phosphor-icons/react/*",
       "@avrel/protocol",
       "@avrel/protocol/*",
       "@radix-ui/react-checkbox",
@@ -1531,6 +1585,8 @@
     "limit": "12 KB",
     "gzip": true,
     "ignore": [
+      "@phosphor-icons/react",
+      "@phosphor-icons/react/*",
       "@avrel/protocol",
       "@avrel/protocol/*",
       "@radix-ui/react-checkbox",
@@ -1587,6 +1643,8 @@
     "limit": "12 KB",
     "gzip": true,
     "ignore": [
+      "@phosphor-icons/react",
+      "@phosphor-icons/react/*",
       "@avrel/protocol",
       "@avrel/protocol/*",
       "@radix-ui/react-checkbox",
@@ -1643,6 +1701,8 @@
     "limit": "12 KB",
     "gzip": true,
     "ignore": [
+      "@phosphor-icons/react",
+      "@phosphor-icons/react/*",
       "@avrel/protocol",
       "@avrel/protocol/*",
       "@radix-ui/react-checkbox",
@@ -1699,6 +1759,8 @@
     "limit": "12 KB",
     "gzip": true,
     "ignore": [
+      "@phosphor-icons/react",
+      "@phosphor-icons/react/*",
       "@avrel/protocol",
       "@avrel/protocol/*",
       "@radix-ui/react-checkbox",

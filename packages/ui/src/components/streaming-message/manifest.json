@@ -2,6 +2,7 @@
   "name": "streaming-message",
   "type": "registry:ui",
   "dependencies": [
+    "@phosphor-icons/react",
     "clsx",
     "rehype-raw",
     "rehype-sanitize",

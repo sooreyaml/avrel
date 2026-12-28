@@ -2,6 +2,7 @@
 
 import { cn } from "../../lib/cn.js";
 import { Icon } from "../../primitives/icons.js";
+import { Button } from "../../primitives/controls.js";
 
 import { forwardRef, lazy, Suspense, useMemo, useState, type ReactNode } from "react";
 
@@ -47,6 +48,8 @@ export interface ToolCallCardProps extends AvrelElementProps {
   defaultView?: "all" | "request" | "response";
   /** Receives the call with redacted arguments and output. */
   renderOutput?: (call: AvrelToolCall) => ReactNode;
+  /** Optional retry action shown when the tool call fails. */
+  onRetry?: () => void;
 }
 
 const STATUS: Record<AvrelToolCallStatus, { label: string; tone: StatusTone }> = {
@@ -103,6 +106,7 @@ export const ToolCallCard = forwardRef<HTMLElement, ToolCallCardProps>(function 
     maxOutputHeight = 320,
     defaultView = "all",
     renderOutput,
+    onRetry,
     className,
     ...rest
   },
@@ -232,7 +236,7 @@ export const ToolCallCard = forwardRef<HTMLElement, ToolCallCardProps>(function 
             <Icon
               name="chevronRight"
               size={14}
-              className="avrel-chevron"
+              className="avrel-chevron avrel-tool-call-card__chevron"
               data-open={open ? "true" : undefined}
             />
           </span>
@@ -240,6 +244,12 @@ export const ToolCallCard = forwardRef<HTMLElement, ToolCallCardProps>(function 
         {data.error ? (
           <div className="avrel-tool-call-card__error">
             <ErrorBanner>{data.error}</ErrorBanner>
+            {onRetry ? (
+              <Button size="sm" onClick={onRetry}>
+                <Icon name="refresh" size={16} />
+                Retry
+              </Button>
+            ) : null}
           </div>
         ) : null}
         <CollapsibleContent

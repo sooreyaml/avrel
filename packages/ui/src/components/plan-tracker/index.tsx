@@ -119,41 +119,33 @@ export const PlanTracker = forwardRef<HTMLElement, PlanTrackerProps>(function Pl
     </div>
   );
 
-  const circumference = 2 * Math.PI * 6;
-  const dashOffset = circumference * (1 - progress.percent / 100);
+  const angle = (progress.percent / 100) * 2 * Math.PI;
+  const x = 8 + 5 * Math.sin(angle);
+  const y = 8 - 5 * Math.cos(angle);
   const heading = (
     <>
       {showProgressBar ? (
         <span
           className="avrel-plan-tracker__ring"
           role="progressbar"
-          aria-label={`${title} progress`}
+          aria-label={title + " progress"}
           aria-valuemin={0}
           aria-valuemax={Math.max(1, progress.total)}
           aria-valuenow={progress.settled}
           aria-valuetext={summary}
         >
           <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-            <circle
-              cx="8"
-              cy="8"
-              r="6"
-              fill="none"
-              stroke="var(--avrel-hairline-strong)"
-              strokeWidth="2"
-            />
-            <circle
-              cx="8"
-              cy="8"
-              r="6"
-              fill="none"
-              stroke="var(--avrel-fg)"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeDasharray={circumference}
-              strokeDashoffset={dashOffset}
-              transform="rotate(-90 8 8)"
-            />
+            <circle cx="8" cy="8" r="6" fill="var(--avrel-surface-active)" />
+            {progress.percent >= 100 ? (
+              <circle cx="8" cy="8" r="5" fill="var(--avrel-fg)" />
+            ) : progress.percent > 0 ? (
+              <path
+                d={
+                  "M8 8 L8 3 A5 5 0 " + (progress.percent > 50 ? 1 : 0) + " 1 " + x + " " + y + " Z"
+                }
+                fill="var(--avrel-fg)"
+              />
+            ) : null}
           </svg>
         </span>
       ) : null}

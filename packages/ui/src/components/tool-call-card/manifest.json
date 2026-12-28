@@ -1,7 +1,12 @@
 {
   "name": "tool-call-card",
   "type": "registry:ui",
-  "dependencies": ["@radix-ui/react-collapsible", "clsx", "tailwind-merge"],
+  "dependencies": [
+    "@phosphor-icons/react",
+    "@radix-ui/react-collapsible",
+    "clsx",
+    "tailwind-merge"
+  ],
   "registryDependencies": ["theme-provider"],
   "cssVars": [
     "--avrel-accent",
@@ -40,6 +45,7 @@
     "--avrel-radius-md",
     "--avrel-radius-sm",
     "--avrel-ring",
+    "--avrel-row-height",
     "--avrel-shadow-sm",
     "--avrel-space-1",
     "--avrel-space-2",

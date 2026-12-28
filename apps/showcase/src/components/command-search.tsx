@@ -1,5 +1,6 @@
 "use client";
 
+import { MagnifyingGlassIcon } from "@phosphor-icons/react/MagnifyingGlass";
 import { AVREL_EVENT_TYPES } from "@avrel/protocol";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -136,15 +137,7 @@ export function CommandSearch() {
         onClick={() => setOpen(true)}
         aria-label="Search documentation and components (Command K)"
       >
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <circle cx="7.25" cy="7.25" r="4.75" stroke="currentColor" strokeWidth="1.5" />
-          <path
-            d="M10.75 10.75L13.75 13.75"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-          />
-        </svg>
+        <MagnifyingGlassIcon size={16} weight="regular" aria-hidden="true" />
         <span className="cmd-trigger__text">Search…</span>
         <kbd className="cmd-trigger__kbd">⌘K</kbd>
       </button>
@@ -159,15 +152,7 @@ export function CommandSearch() {
         >
           <div className="cmd-dialog" role="dialog" aria-modal="true" aria-label="Search Avrel">
             <div className="cmd-dialog__input-row">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <circle cx="7.25" cy="7.25" r="4.75" stroke="currentColor" strokeWidth="1.5" />
-                <path
-                  d="M10.75 10.75L13.75 13.75"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                />
-              </svg>
+              <MagnifyingGlassIcon size={16} weight="regular" aria-hidden="true" />
               <input
                 ref={inputRef}
                 type="search"

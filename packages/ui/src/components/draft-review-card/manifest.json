@@ -1,7 +1,14 @@
 {
   "name": "draft-review-card",
   "type": "registry:ui",
-  "dependencies": ["@avrel/protocol", "@radix-ui/react-dialog", "clsx", "shiki", "tailwind-merge"],
+  "dependencies": [
+    "@avrel/protocol",
+    "@phosphor-icons/react",
+    "@radix-ui/react-dialog",
+    "clsx",
+    "shiki",
+    "tailwind-merge"
+  ],
   "registryDependencies": ["theme-provider"],
   "cssVars": [
     "--avrel-accent",

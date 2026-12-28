@@ -372,7 +372,7 @@ export const DraftReviewCard = forwardRef<HTMLElement, DraftReviewCardProps>(
                   </Button>
                 ) : null}
                 <Button
-                  variant="default"
+                  variant={showRejectReason ? "danger" : "default"}
                   disabled={disabled}
                   aria-disabled={locked || undefined}
                   onClick={reject}
@@ -380,7 +380,7 @@ export const DraftReviewCard = forwardRef<HTMLElement, DraftReviewCardProps>(
                   Reject
                 </Button>
                 <Button
-                  variant="primary"
+                  variant={showRejectReason ? "default" : "primary"}
                   disabled={disabled}
                   aria-disabled={locked || undefined}
                   onClick={accept}

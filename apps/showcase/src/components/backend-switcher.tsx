@@ -1,5 +1,6 @@
 "use client";
 
+import { BroadcastIcon } from "@phosphor-icons/react/Broadcast";
 import { ErrorBanner, Input, Select } from "@avrel/ui/primitives";
 import { useEffect, useRef, useState } from "react";
 import type { BackendHealth, LiveTransport } from "../lib/backend";
@@ -108,15 +109,7 @@ export function BackendSwitcher({
           aria-haspopup="dialog"
           onClick={() => setPopoverOpen((v) => !v)}
         >
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <circle cx="8" cy="8" r="2.2" stroke="currentColor" strokeWidth="1.4" />
-            <path
-              d="M8 2V3.6M8 12.4V14M2 8H3.6M12.4 8H14M3.76 3.76L4.9 4.9M11.1 11.1L12.24 12.24M12.24 3.76L11.1 4.9M4.9 11.1L3.76 12.24"
-              stroke="currentColor"
-              strokeWidth="1.4"
-              strokeLinecap="round"
-            />
-          </svg>
+          <BroadcastIcon size={16} weight="regular" aria-hidden="true" />
           Backend config
         </button>
 

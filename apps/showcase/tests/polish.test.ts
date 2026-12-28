@@ -33,7 +33,7 @@ describe("Showcase polish regressions", () => {
 
   it("lets gallery stages grow with their previews and fills wide component previews", () => {
     const stage = rule(".gallery-card__stage");
-    expect(stage).toContain("min-height: 220px");
+    expect(stage).toContain("min-height: 360px");
     expect(stage).not.toMatch(/(?:^|\s)height:\s*\d/);
     expect(stage).not.toContain("overflow: hidden");
     expect(rule(".gallery-card__stage-inner")).not.toContain("overflow: hidden");

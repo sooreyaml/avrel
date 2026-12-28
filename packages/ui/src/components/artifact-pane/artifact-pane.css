@@ -69,6 +69,7 @@
 
 /* Single unified 48px toolbar: title + Preview/Source segmented control + icon actions. */
 .avrel-artifact-pane__header {
+  flex: none;
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
@@ -147,28 +148,64 @@
   min-width: 0;
 }
 
-.avrel-artifact-pane__tablist {
+.avrel-artifact-pane .avrel-tabs__list.avrel-artifact-pane__tablist {
   display: flex;
+  flex: none;
   flex-wrap: nowrap;
-  align-items: center;
-  gap: 0.25rem;
-  padding: 0.375rem 0.75rem;
+  align-items: stretch;
+  gap: 0.125rem;
+  min-height: 2.25rem;
+  padding: 0 0.5rem;
   overflow-x: auto;
+  border: 0;
   border-bottom: 1px solid var(--avrel-hairline);
-  background: var(--avrel-bg);
+  border-radius: 0;
+  background: var(--avrel-surface-elevated);
+  scrollbar-width: none;
 }
 
-.avrel-artifact-pane__tab {
+.avrel-artifact-pane .avrel-tabs__trigger.avrel-artifact-pane__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.25rem;
+  max-width: 12rem;
+  padding: 0 0.625rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--avrel-fg-muted);
+  font-size: var(--avrel-text-xs);
+  font-weight: var(--avrel-font-medium);
   white-space: nowrap;
   flex-shrink: 0;
 }
 
-.avrel-artifact-pane__tabpanel {
+.avrel-artifact-pane .avrel-artifact-pane__tab > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.avrel-artifact-pane .avrel-tabs__trigger.avrel-artifact-pane__tab[data-state="active"] {
+  border-bottom-color: var(--avrel-fg);
+  background: transparent;
+  box-shadow: none;
+  color: var(--avrel-fg);
+}
+
+.avrel-artifact-pane .avrel-tabs__trigger.avrel-artifact-pane__tab:focus-visible {
+  outline-offset: -2px;
+}
+
+.avrel-artifact-pane .avrel-tabs__content.avrel-artifact-pane__tabpanel {
   display: flex;
   flex-direction: column;
   flex: 1 1 auto;
   min-height: 0;
   min-width: 0;
+  padding: 0;
 }
 
 .avrel-artifact-pane__viewbar {
@@ -195,6 +232,21 @@
   padding: 0.75rem 0.875rem;
 }
 
+.avrel-artifact-pane__content:is([data-mode="code"], [data-mode="diff"]) {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  background: var(--avrel-code-bg);
+}
+
+.avrel-artifact-pane__content:is([data-mode="code"], [data-mode="diff"])
+  > :is(.avrel-code-block, .avrel-diff-viewer) {
+  flex: 1 0 auto;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
 .avrel-artifact-pane__content .avrel-code-block,
 .avrel-artifact-pane__content .avrel-diff-viewer {
   margin: 0;
@@ -209,30 +261,74 @@
   background: var(--avrel-bg);
 }
 
-.avrel-artifact-pane--overlay {
+.avrel-dialog.avrel-artifact-pane--overlay {
+  position: fixed;
+  box-sizing: border-box;
+  z-index: var(--avrel-z-artifact);
   padding: 0;
+  gap: 0;
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  background: var(--avrel-surface-elevated);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transform: none;
 }
 
-.avrel-artifact-pane--overlay[data-presentation="mobile-sheet"] {
+.avrel-dialog.avrel-artifact-pane--overlay[data-presentation="mobile-sheet"] {
+  inset: auto 0 0 0;
   top: auto;
   right: 0;
   bottom: 0;
   left: 0;
   width: 100%;
   max-width: none;
-  height: min(82dvh, var(--avrel-viewport-height));
-  max-height: min(82dvh, var(--avrel-viewport-height));
-  transform: none;
+  height: min(82dvh, calc(var(--avrel-viewport-height) - var(--avrel-safe-top) - 0.5rem));
+  max-height: min(82dvh, calc(var(--avrel-viewport-height) - var(--avrel-safe-top) - 0.5rem));
+  padding-bottom: var(--avrel-safe-bottom);
+  border-bottom: 0;
   border-radius: var(--avrel-radius-xl) var(--avrel-radius-xl) 0 0;
 }
 
-.avrel-artifact-pane--overlay[data-presentation="fullscreen"] {
+.avrel-dialog.avrel-artifact-pane--overlay[data-presentation="fullscreen"] {
+  inset: auto;
+  top: calc(var(--avrel-viewport-top) + 0.75rem);
+  left: 50%;
+  transform: translateX(-50%);
   width: calc(100% - 1.5rem);
   max-width: 76rem;
   height: calc(var(--avrel-viewport-height) - 1.5rem);
   max-height: calc(var(--avrel-viewport-height) - 1.5rem);
   border-radius: var(--avrel-radius-xl);
+}
+
+.avrel-artifact-pane__toolbar :is(.avrel-button, .avrel-copy-button) {
+  color: var(--avrel-fg);
+}
+
+@media (max-width: 480px) {
+  .avrel-artifact-pane__header {
+    gap: 0.25rem;
+    padding-inline: 0.625rem 0.375rem;
+  }
+  .avrel-artifact-pane__mode-btn {
+    padding-inline: 0.375rem;
+  }
+  .avrel-artifact-pane__icon-btn,
+  .avrel-artifact-pane__toolbar .avrel-copy-button {
+    width: 1.625rem;
+    min-width: 1.625rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .avrel-artifact-pane__heading .avrel-panel-title {
+    font-size: 0.8125rem;
+  }
+}
+
+/* The artifact toolbar already provides the copy action for source content. */
+.avrel-artifact-pane__content[data-mode="code"] > .avrel-code-block > .avrel-code-block__header {
+  display: none;
 }

@@ -23,7 +23,7 @@ export const DialogClose = DialogPrimitive.Close;
 export interface DialogContentProps extends ComponentPropsWithoutRef<
   typeof DialogPrimitive.Content
 > {
-  variant?: "center" | "drawer";
+  variant?: "center" | "drawer" | "citation" | "artifact";
   closeLabel?: string;
   hideClose?: boolean;
 }
@@ -69,7 +69,7 @@ function DialogOverlaySurface({
   variant,
   children,
 }: {
-  variant: "center" | "drawer";
+  variant: "center" | "drawer" | "citation" | "artifact";
   children: ReactNode;
 }) {
   return (

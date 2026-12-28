@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { within, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { event } from "../../../tests/connected-helpers.js";
@@ -66,7 +66,12 @@ describe("InlineFormCard", () => {
     render(<InlineFormCard schema={schema} onSubmit={onSubmit} onValuesChange={onValuesChange} />);
     change(screen.getByLabelText(/Email/), "ada@example.com");
     change(screen.getByLabelText(/Seats/), "4");
-    change(screen.getByLabelText(/Room/), "Large");
+    const room = screen.getByRole("group", { name: /Room/ });
+    const large = within(room).getByRole("radio", { name: "Large" });
+    await user.click(large);
+    expect(
+      (large as HTMLInputElement).checked || large.getAttribute("aria-checked") === "true",
+    ).toBe(true);
     await user.click(screen.getByRole("checkbox", { name: "Notify attendees" }));
     await user.click(screen.getByRole("checkbox", { name: "Coffee" }));
     click("Add Guests item");

@@ -1,9 +1,8 @@
 export const LAYERS = [
   "Chat & Streaming",
   "Execution",
-  "Human-in-the-loop",
-  "Surfaces & Shell",
-  "Theme",
+  "Human-in-the-Loop",
+  "Surfaces & Theme",
 ] as const;
 
 export type Layer = (typeof LAYERS)[number];
@@ -141,7 +140,7 @@ export const COMPONENTS = [
   {
     slug: "thread-sidebar",
     name: "ThreadSidebar",
-    layer: "Surfaces & Shell",
+    layer: "Chat & Streaming",
     description: "Browse, search, rename, and switch between multi-turn agent conversations.",
     a11y: "Uses nav landmarks, aria-current for the active thread, and keyboard-accessible search input.",
     props: [
@@ -291,7 +290,7 @@ export const COMPONENTS = [
   {
     slug: "approval-card",
     name: "ApprovalCard",
-    layer: "Human-in-the-loop",
+    layer: "Human-in-the-Loop",
     description:
       "Gate sensitive actions so users can approve, edit arguments, or deny before execution.",
     a11y: "Uses alert/region semantics with clear focus order across Approve, Edit, and Deny controls.",
@@ -325,7 +324,7 @@ export const COMPONENTS = [
   {
     slug: "question-card",
     name: "QuestionCard",
-    layer: "Human-in-the-loop",
+    layer: "Human-in-the-Loop",
     description: "Collect single-choice, multi-select, or stepped clarifying answers inline.",
     a11y: "Uses native radiogroup/checkbox fieldsets with keyboard selection and submit feedback.",
     props: [
@@ -346,7 +345,7 @@ export const COMPONENTS = [
   {
     slug: "draft-review-card",
     name: "DraftReviewCard",
-    layer: "Human-in-the-loop",
+    layer: "Human-in-the-Loop",
     description:
       "Review and edit generated emails, messages, and syntax-highlighted Unified/Split code diffs.",
     a11y: "Diff tables expose semantic headers, screen-reader add/remove labels, and keyboard-scrollable regions.",
@@ -380,7 +379,7 @@ export const COMPONENTS = [
   {
     slug: "inline-form-card",
     name: "InlineFormCard",
-    layer: "Human-in-the-loop",
+    layer: "Human-in-the-Loop",
     description:
       "Collect validated structured inputs directly inside the thread from a JSON Schema.",
     a11y: "Associates every input with its label, description, and inline validation message via aria-describedby.",
@@ -403,7 +402,7 @@ export const COMPONENTS = [
   {
     slug: "artifact-pane",
     name: "ArtifactPane",
-    layer: "Surfaces & Shell",
+    layer: "Surfaces & Theme",
     description:
       "Inspect code, Markdown, syntax-highlighted diffs, and sandboxed HTML artifacts side by side.",
     a11y: "Provides keyboard-accessible tab switching, copy/download controls, and sandboxed iframe isolation.",
@@ -431,7 +430,7 @@ export const COMPONENTS = [
   {
     slug: "citation-drawer",
     name: "CitationDrawer",
-    layer: "Surfaces & Shell",
+    layer: "Surfaces & Theme",
     description: "Slide-over sources drawer showing quoted snippets and verified external links.",
     a11y: "Focus-trapped dialog with Escape to close and return-focus restoration.",
     props: [
@@ -464,7 +463,7 @@ export const COMPONENTS = [
   {
     slug: "connector-status-bar",
     name: "ConnectorStatusBar",
-    layer: "Surfaces & Shell",
+    layer: "Surfaces & Theme",
     description:
       "Surface live SSE/WebSocket transport health, reconnect attempts, and manual retry.",
     a11y: "Uses role='status' for live transport state announcements and accessible retry controls.",
@@ -486,7 +485,7 @@ export const COMPONENTS = [
   {
     slug: "theme-provider",
     name: "ThemeProvider",
-    layer: "Theme",
+    layer: "Surfaces & Theme",
     description:
       "Switch between Minimal, Studio, and Terminal presets with light, dark, and custom token overrides.",
     a11y: "All six built-in preset/mode combinations are CI-verified to meet WCAG AA 4.5:1 text contrast.",

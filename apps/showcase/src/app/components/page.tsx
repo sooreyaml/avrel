@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Components" };
 
 export default function ComponentsPage() {
   return (
-    <div className="page-container">
+    <div className="page-container gallery-page">
       <div className="page-heading">
         <p className="eyebrow">Component gallery</p>
         <h1>Components</h1>

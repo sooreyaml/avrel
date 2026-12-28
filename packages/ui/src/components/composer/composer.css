@@ -21,9 +21,12 @@
   border-color: var(--avrel-hairline-strong);
 }
 
-.avrel-composer:has(:focus-visible) {
-  outline: var(--avrel-focus-width) solid var(--avrel-ring);
-  outline-offset: 2px;
+.avrel-composer:has(.avrel-composer__textarea:focus-visible) {
+  outline: none;
+  border-color: color-mix(in srgb, var(--avrel-ring) 45%, transparent);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--avrel-ring) 14%, transparent),
+    var(--avrel-shadow-float);
 }
 
 .avrel-composer[data-dragging="true"] {
@@ -108,7 +111,7 @@
   opacity: 1;
 }
 
-/* Single horizontal footer row: tools on left, hint + circular send button pinned right. */
+/* Single horizontal footer row: tools on left, circular send button pinned right. */
 .avrel-composer__toolbar {
   display: flex;
   flex-wrap: nowrap;
@@ -143,11 +146,29 @@
 }
 
 .avrel-composer__hint {
+  align-self: stretch;
   color: var(--avrel-fg-subtle);
   font-family: var(--avrel-font-meta);
   font-size: 0.6875rem;
-  white-space: nowrap;
-  margin-inline-end: 0.25rem;
+  line-height: 1.4;
+  text-align: end;
+  white-space: normal;
+}
+
+@media (hover: none), (pointer: coarse), (max-width: 640px) {
+  .avrel-composer__hint {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+.avrel-composer__tools .avrel-button[data-size="icon"] {
+  color: var(--avrel-fg);
+  border-radius: var(--avrel-radius-full);
 }
 
 .avrel-composer__drop {
@@ -181,6 +202,8 @@
 /* Liquid Glass slash-command popover with 40px rows. */
 .avrel-slash-menu {
   position: absolute;
+  margin: 0;
+  list-style: none;
   right: 0;
   bottom: calc(100% + 0.5rem);
   left: 0;
@@ -197,7 +220,7 @@
   animation: avrel-reveal var(--avrel-duration-fast) var(--avrel-easing);
 }
 
-.avrel-slash-menu__item {
+.avrel-slash-menu__option {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -215,12 +238,12 @@
   transition: background-color var(--avrel-duration-fast) var(--avrel-easing);
 }
 
-.avrel-slash-menu__item[data-active="true"],
-.avrel-slash-menu__item:hover:not([aria-disabled="true"]) {
+.avrel-slash-menu__option[data-active="true"],
+.avrel-slash-menu__option:hover:not([aria-disabled="true"]) {
   background: var(--avrel-surface);
 }
 
-.avrel-slash-menu__item[aria-disabled="true"] {
+.avrel-slash-menu__option[aria-disabled="true"] {
   opacity: var(--avrel-disabled-opacity);
   cursor: not-allowed;
 }
@@ -238,4 +261,22 @@
   font-size: var(--avrel-text-xs);
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+[data-avrel-density="compact"] .avrel-composer {
+  gap: 0.25rem;
+  padding: 0.5rem 0.625rem;
+  border-radius: 1rem;
+}
+
+[data-avrel-density="compact"] .avrel-composer .avrel-composer__textarea {
+  min-height: 1.75rem;
+  line-height: 1.35;
+}
+
+[data-avrel-density="compact"] .avrel-composer__actions .avrel-button[data-size="icon"] {
+  width: 1.875rem;
+  min-width: 1.875rem;
+  height: 1.875rem;
+  min-height: 1.875rem;
 }

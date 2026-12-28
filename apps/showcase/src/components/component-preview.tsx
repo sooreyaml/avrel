@@ -9,7 +9,7 @@ import { DraftReviewCard } from "@avrel/ui/draft-review-card";
 import { InlineFormCard } from "@avrel/ui/inline-form-card";
 import { MessageThread } from "@avrel/ui/message-thread";
 import { PlanTracker } from "@avrel/ui/plan-tracker";
-import { Button } from "@avrel/ui/primitives";
+import { Button, Icon } from "@avrel/ui/primitives";
 import { QuestionCard } from "@avrel/ui/question-card";
 import { ReasoningBlock } from "@avrel/ui/reasoning-block";
 import { StreamingMessage } from "@avrel/ui/streaming-message";
@@ -17,7 +17,7 @@ import { SubagentActivity } from "@avrel/ui/subagent-activity";
 import { ThemeProvider } from "@avrel/ui/theme-provider";
 import { ThreadSidebar } from "@avrel/ui/thread-sidebar";
 import { ToolCallCard } from "@avrel/ui/tool-call-card";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore, type ComponentProps } from "react";
 import type { ComponentSlug } from "../lib/catalog";
 
 const citations = [
@@ -66,6 +66,12 @@ const SAMPLE_DIFF = [
   "+  return Math.round(Math.random() * capped);",
   " }",
 ].join("\n");
+
+const DEMO_COMMANDS = [
+  { name: "summarize", description: "Summarize this conversation" },
+  { name: "review", description: "Review the current changes" },
+  { name: "search", description: "Search connected sources" },
+];
 
 export type PreviewState = "default" | "streaming" | "error";
 
@@ -214,12 +220,13 @@ export function ComponentPreview({
                     tool_name: "deploy_staging",
                     title: "Deploy staging build?",
                     description: "Push verified bundle to staging cluster.",
-                    args: { target: "staging", sha: "v2-circl" },
+                    args: { target: "staging", sha: "a1b2c3d" },
                   }}
                   onApprove={() => setNotice("Approved in " + m + " preview.")}
                   onDeny={() => setNotice("Denied in " + m + " preview.")}
                 />
                 <Composer
+                  slashCommands={DEMO_COMMANDS}
                   placeholder="Ask Avrel…"
                   onSend={({ content: text }) => setNotice("Sent (" + m + "): " + text)}
                 />
@@ -255,25 +262,46 @@ export function ComponentPreview({
     case "message-thread":
       content = (
         <MessageThread
-          messages={[
-            { id: "1", role: "user", content: "What changed in Avrel v1?" },
-            {
-              id: "2",
-              role: "assistant",
-              content:
-                "Added **resumable SSE/WS streaming**, Request/Response tool tabs, and customizable theming.",
-            },
-          ]}
+          messages={
+            isMini
+              ? [
+                  { id: "1", role: "user", content: "What changed in Avrel v1?" },
+                  {
+                    id: "2",
+                    role: "assistant",
+                    content:
+                      "Added **resumable SSE/WS streaming**, Request/Response tool tabs, and customizable theming.",
+                  },
+                ]
+              : [
+                  { id: "0", role: "user", content: "Can you give me an overview of Avrel?" },
+                  {
+                    id: "0a",
+                    role: "assistant",
+                    content:
+                      "Avrel is a set of accessible React components for building agent interfaces. Each component works on its own and shares the same theme.",
+                  },
+                  { id: "1", role: "user", content: "What changed in Avrel v1?" },
+                  {
+                    id: "2",
+                    role: "assistant",
+                    content:
+                      "Added **resumable SSE/WS streaming**, Request/Response tool tabs, and customizable theming.",
+                  },
+                  { id: "3", role: "user", content: "Does it support approvals?" },
+                  {
+                    id: "4",
+                    role: "assistant",
+                    content:
+                      "Yes. **ApprovalCard** shows the proposed action and lets people approve it or deny it with a reason.",
+                  },
+                ]
+          }
         />
       );
       break;
     case "composer":
-      content = (
-        <Composer
-          onSend={(payload) => setNotice("Sent: " + payload.content)}
-          placeholder="Ask the agent anything… (type / for commands)"
-        />
-      );
+      content = <ComposerPreview key={replayKey} onNotice={setNotice} />;
       break;
     case "thread-sidebar":
       content = (
@@ -286,6 +314,7 @@ export function ComponentPreview({
           activeId={active}
           onSelect={setActive}
           onCreate={() => setNotice("New conversation requested.")}
+          onDelete={(id) => setNotice("Delete requested for conversation " + id + ".")}
         />
       );
       break;
@@ -322,6 +351,7 @@ export function ComponentPreview({
             error: previewState === "error" ? "GitHub API rate limit exceeded." : null,
             durationMs: previewState === "streaming" ? null : 310,
           }}
+          onRetry={() => setNotice("Retrying tool call…")}
         />
       );
       break;
@@ -345,11 +375,13 @@ export function ComponentPreview({
               id: "web",
               name: "Web researcher",
               status: "running",
+              toolCount: 3,
               children: [
                 {
                   id: "extract",
                   name: "Snippet extractor",
                   status: "completed",
+                  toolCount: 2,
                   summary: "Extracted two verified passages.",
                 },
               ],
@@ -382,7 +414,7 @@ export function ComponentPreview({
             questions: [
               {
                 id: "env",
-                prompt: "Where should the agent deploy?",
+                prompt: "Select the environment for this release. You can promote it later.",
                 kind: "single",
                 options: [
                   { id: "staging", label: "Staging" },
@@ -430,13 +462,17 @@ export function ComponentPreview({
             },
             required: ["service", "severity"],
           }}
+          placeholders={{ service: "e.g. payments-api" }}
+          enumLabels={{
+            severity: { sev1: "Critical", sev2: "High", sev3: "Moderate" },
+          }}
           onSubmit={done}
         />
       );
       break;
     case "artifact-pane":
       content = isMini ? (
-        <ArtifactPane
+        <MiniArtifactPane
           resizable={false}
           artifacts={[
             {
@@ -476,17 +512,24 @@ export function ComponentPreview({
       content = (
         <div className="citation-preview-card">
           <div className="citation-preview-card__row">
-            <span className="citation-preview-card__badge">[1]</span>
+            <button
+              type="button"
+              className="citation-preview-card__badge"
+              onClick={() => setOpen(true)}
+              aria-label="Open citation 1: html.spec.whatwg.org"
+            >
+              <Icon name="code" size={16} />
+              html.spec.whatwg.org
+            </button>
             <div>
               <strong>HTML Standard: Server-sent events</strong>
               <p>Resumable HTTP streaming with Last-Event-ID.</p>
             </div>
           </div>
-          {!isMini ? (
-            <Button variant="primary" onClick={() => setOpen(true)}>
-              Open citation drawer ({citations.length} sources)
-            </Button>
-          ) : null}
+          <Button size="sm" onClick={() => setOpen(true)}>
+            <Icon name="books" size={16} />
+            View {citations.length} sources
+          </Button>
         </div>
       );
       break;
@@ -511,7 +554,7 @@ export function ComponentPreview({
   return (
     <div className={"component-preview " + (isMini ? "component-preview--mini" : "")}>
       {content}
-      {!isMini && (slug === "citation-drawer" || slug === "streaming-message") ? (
+      {slug === "citation-drawer" || (!isMini && slug === "streaming-message") ? (
         <CitationDrawer citations={citations} open={open} onOpenChange={setOpen} />
       ) : null}
       {notice && !isMini ? (
@@ -521,4 +564,50 @@ export function ComponentPreview({
       ) : null}
     </div>
   );
+}
+
+function ComposerPreview({ onNotice }: { onNotice: (notice: string) => void }) {
+  const [value, setValue] = useState("");
+  return (
+    <div className="composer-preview">
+      <Composer
+        value={value}
+        onChange={setValue}
+        slashCommands={DEMO_COMMANDS}
+        toolbarSlot={
+          <Button
+            size="sm"
+            variant="ghost"
+            aria-label="Show slash commands"
+            onClick={() => setValue((current) => (current.startsWith("/") ? "" : "/"))}
+          >
+            <Icon name="slash" size={16} />
+            <span>Commands</span>
+          </Button>
+        }
+        onSend={(payload) => {
+          onNotice("Sent: " + payload.content);
+          setValue("");
+        }}
+        placeholder="Ask the agent anything… (type / for commands)"
+      />
+    </div>
+  );
+}
+
+const MOBILE_QUERY = "(max-width: 767px)";
+function subscribeMobile(callback: () => void) {
+  const media = window.matchMedia(MOBILE_QUERY);
+  media.addEventListener("change", callback);
+  return () => media.removeEventListener("change", callback);
+}
+
+function MiniArtifactPane(props: ComponentProps<typeof ArtifactPane>) {
+  const mobile = useSyncExternalStore(
+    subscribeMobile,
+    () => window.matchMedia(MOBILE_QUERY).matches,
+    () => false,
+  );
+  const [choice, setChoice] = useState<boolean | null>(null);
+  return <ArtifactPane {...props} open={choice ?? !mobile} onOpenChange={setChoice} />;
 }

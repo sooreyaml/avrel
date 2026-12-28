@@ -103,6 +103,14 @@ function textContent(node: RootContent | ElementContent): string {
   return "";
 }
 
+function citationIcon(domain: string): "books" | "code" | "github" | "globe" {
+  if (domain === "github.com" || domain.endsWith(".github.com")) return "github";
+  if (domain.startsWith("developer.") || domain.startsWith("docs.")) return "books";
+  if (domain.includes("spec.") || (domain.endsWith(".org") && domain.startsWith("html.")))
+    return "code";
+  return "globe";
+}
+
 function renderText(
   value: string,
   key: string,
@@ -131,10 +139,12 @@ function renderText(
         domain = null;
       }
     }
+    const punctuation = /^[.,;:!?]+/.test(value.slice(match.index + match[0].length));
     parts.push(
       <button
         key={`${key}-c${match.index}`}
         type="button"
+        data-before-punctuation={punctuation ? "true" : undefined}
         className="avrel-streaming-message__citation"
         data-citation-id={id}
         data-has-domain={domain ? "true" : undefined}
@@ -144,8 +154,12 @@ function renderText(
       >
         {domain ? (
           <>
-            <Icon name="globe" size={11} className="avrel-streaming-message__citation-icon" />
-            <span>{domain}</span>
+            <Icon
+              name={citationIcon(domain)}
+              size={16}
+              className="avrel-streaming-message__citation-icon"
+            />
+            <span className="avrel-streaming-message__citation-domain">{domain}</span>
           </>
         ) : (
           <span>{index}</span>

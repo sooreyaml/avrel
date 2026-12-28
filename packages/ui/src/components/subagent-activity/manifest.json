@@ -1,7 +1,7 @@
 {
   "name": "subagent-activity",
   "type": "registry:ui",
-  "dependencies": ["clsx", "tailwind-merge"],
+  "dependencies": ["@phosphor-icons/react", "clsx", "tailwind-merge"],
   "registryDependencies": ["theme-provider"],
   "cssVars": [
     "--avrel-accent",
@@ -49,6 +49,7 @@
     "--avrel-status-warn-border",
     "--avrel-surface",
     "--avrel-surface-elevated",
+    "--avrel-surface-hover",
     "--avrel-surface-subtle",
     "--avrel-text-md",
     "--avrel-text-sm",

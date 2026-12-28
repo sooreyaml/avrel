@@ -1,5 +1,6 @@
 "use client";
 
+import { ListIcon } from "@phosphor-icons/react/List";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
@@ -115,14 +116,7 @@ export function DocsLayout({
           aria-expanded={drawerOpen}
           onClick={() => setDrawerOpen((v) => !v)}
         >
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path
-              d="M2.5 4.5H13.5M2.5 8H13.5M2.5 11.5H13.5"
-              stroke="currentColor"
-              strokeWidth="1.4"
-              strokeLinecap="round"
-            />
-          </svg>
+          <ListIcon size={16} weight="regular" aria-hidden="true" />
           {drawerOpen ? "Hide menu" : "Docs menu"}
         </button>
       </div>
@@ -134,7 +128,7 @@ export function DocsLayout({
         {sidebarContent}
       </aside>
 
-      <div className="docs-content">
+      <div className="docs-content" data-avrel-popover-boundary="">
         {children}
         {prev || next ? (
           <nav className="docs-pager" aria-label="Adjacent pages">

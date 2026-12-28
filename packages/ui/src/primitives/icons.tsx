@@ -1,194 +1,123 @@
+"use client";
+
 import type { ReactElement } from "react";
+import { PaperclipIcon as Paperclip } from "@phosphor-icons/react/Paperclip";
+import { ArrowUpIcon as ArrowUp } from "@phosphor-icons/react/ArrowUp";
+import { StopIcon as Stop } from "@phosphor-icons/react/Stop";
+import { XIcon as X } from "@phosphor-icons/react/X";
+import { ArrowDownIcon as ArrowDown } from "@phosphor-icons/react/ArrowDown";
+import { PlusIcon as Plus } from "@phosphor-icons/react/Plus";
+import { TrashIcon as Trash } from "@phosphor-icons/react/Trash";
+import { SidebarSimpleIcon as SidebarSimple } from "@phosphor-icons/react/SidebarSimple";
+import { CopyIcon as Copy } from "@phosphor-icons/react/Copy";
+import { CheckIcon as Check } from "@phosphor-icons/react/Check";
+import { CheckCircleIcon as CheckCircle } from "@phosphor-icons/react/CheckCircle";
+import { CircleIcon as Circle } from "@phosphor-icons/react/Circle";
+import { WarningCircleIcon as WarningCircle } from "@phosphor-icons/react/WarningCircle";
+import { XCircleIcon as XCircle } from "@phosphor-icons/react/XCircle";
+import { FileIcon as File } from "@phosphor-icons/react/File";
+import { MagnifyingGlassIcon as MagnifyingGlass } from "@phosphor-icons/react/MagnifyingGlass";
+import { ChatCircleIcon as ChatCircle } from "@phosphor-icons/react/ChatCircle";
+import { CaretRightIcon as CaretRight } from "@phosphor-icons/react/CaretRight";
+import { CaretDownIcon as CaretDown } from "@phosphor-icons/react/CaretDown";
+import { SparkleIcon as Sparkle } from "@phosphor-icons/react/Sparkle";
+import { WrenchIcon as Wrench } from "@phosphor-icons/react/Wrench";
+import { ShieldIcon as Shield } from "@phosphor-icons/react/Shield";
+import { RobotIcon as Robot } from "@phosphor-icons/react/Robot";
+import { EnvelopeIcon as Envelope } from "@phosphor-icons/react/Envelope";
+import { CodeIcon as Code } from "@phosphor-icons/react/Code";
+import { GlobeIcon as Globe } from "@phosphor-icons/react/Globe";
+import { PlugsIcon as Plugs } from "@phosphor-icons/react/Plugs";
+import { ArrowClockwiseIcon as ArrowClockwise } from "@phosphor-icons/react/ArrowClockwise";
+import { DownloadSimpleIcon as DownloadSimple } from "@phosphor-icons/react/DownloadSimple";
+import { CornersOutIcon as CornersOut } from "@phosphor-icons/react/CornersOut";
+import { PencilSimpleIcon as PencilSimple } from "@phosphor-icons/react/PencilSimple";
+import { ArrowSquareOutIcon as ArrowSquareOut } from "@phosphor-icons/react/ArrowSquareOut";
+import { GithubLogoIcon as GithubLogo } from "@phosphor-icons/react/GithubLogo";
+import { GitBranchIcon as GitBranch } from "@phosphor-icons/react/GitBranch";
+import { TerminalIcon as Terminal } from "@phosphor-icons/react/Terminal";
+import { TextAlignLeftIcon as TextAlignLeft } from "@phosphor-icons/react/TextAlignLeft";
+import { PlayCircleIcon as PlayCircle } from "@phosphor-icons/react/PlayCircle";
+import { FlaskIcon as Flask } from "@phosphor-icons/react/Flask";
+import { ArrowUpRightIcon as ArrowUpRight } from "@phosphor-icons/react/ArrowUpRight";
+import { CommandIcon as Command } from "@phosphor-icons/react/Command";
+import { BooksIcon as Books } from "@phosphor-icons/react/Books";
 
-interface DuotoneIconSpec {
-  primary: string;
-  secondary?: string;
-}
-
-/**
- * Solar Bold Duotone-inspired inline SVG icons.
- * Primary layer renders solid `currentColor`; secondary layer uses `--avrel-icon-duotone-opacity`.
- */
-const ICONS: Record<string, DuotoneIconSpec> = {
-  attach: {
-    secondary: "M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10Z",
-    primary:
-      "M14.85 7.45a2.75 2.75 0 0 1 3.89 3.89l-6.36 6.36a4.25 4.25 0 0 1-6.01-6.01l5.66-5.66a.75.75 0 1 1 1.06 1.06L7.43 12.75a2.75 2.75 0 1 0 3.89 3.89l6.36-6.36a1.25 1.25 0 1 0-1.77-1.77l-5.66 5.66a.25.25 0 0 0 .35.35l4.25-4.24a.75.75 0 0 1 1.06 1.06l-4.24 4.24a1.75 1.75 0 1 1-2.48-2.47l5.66-5.66Z",
-  },
-  send: {
-    primary:
-      "M12 4.25a.9.9 0 0 1 .64.26l5.5 5.5a.9.9 0 1 1-1.28 1.28L12.9 7.33V19a.9.9 0 0 1-1.8 0V7.33l-3.96 3.96a.9.9 0 0 1-1.28-1.28l5.5-5.5a.9.9 0 0 1 .64-.26Z",
-  },
-  stop: {
-    primary: "M7.5 6.5h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1Z",
-  },
-  close: {
-    primary:
-      "M6.47 6.47a.85.85 0 0 1 1.2 0L12 10.8l4.33-4.33a.85.85 0 1 1 1.2 1.2L13.2 12l4.33 4.33a.85.85 0 1 1-1.2 1.2L12 13.2l-4.33 4.33a.85.85 0 0 1-1.2-1.2L10.8 12 6.47 7.67a.85.85 0 0 1 0-1.2Z",
-  },
-  down: {
-    primary:
-      "M12 19.75a.9.9 0 0 1-.64-.26l-5.5-5.5a.9.9 0 1 1 1.28-1.28l3.96 3.96V5a.9.9 0 0 1 1.8 0v11.67l3.96-3.96a.9.9 0 1 1 1.28 1.28l-5.5 5.5a.9.9 0 0 1-.64.26Z",
-  },
-  plus: {
-    primary:
-      "M12 5a.9.9 0 0 1 .9.9v5.2h5.2a.9.9 0 0 1 0 1.8h-5.2v5.2a.9.9 0 0 1-1.8 0v-5.2H5.9a.9.9 0 0 1 0-1.8h5.2V5.9a.9.9 0 0 1 .9-.9Z",
-  },
-  trash: {
-    secondary: "M5.5 8h13l-.9 11.4A2.5 2.5 0 0 1 15.1 21.7H8.9a2.5 2.5 0 0 1-2.5-2.3L5.5 8Z",
-    primary:
-      "M9.2 3.25h5.6a1.5 1.5 0 0 1 1.5 1.5v1h3.2a.85.85 0 0 1 0 1.7h-15a.85.85 0 0 1 0-1.7h3.2v-1a1.5 1.5 0 0 1 1.5-1.5Zm1.05 7.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0v-5.5a.75.75 0 0 1 .75-.75Zm3.5 0a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0v-5.5a.75.75 0 0 1 .75-.75Z",
-  },
-  sidebar: {
-    secondary:
-      "M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 18.5v-13Z",
-    primary: "M4 5.5A2.5 2.5 0 0 1 6.5 3H10v18H6.5A2.5 2.5 0 0 1 4 18.5v-13Z",
-  },
-  copy: {
-    secondary: "M6 8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V8Z",
-    primary: "M4 7a3 3 0 0 1 3-3h7.5v1.8H7A1.2 1.2 0 0 0 5.8 7v7.5H4V7Z",
-  },
-  check: {
-    primary:
-      "M19.28 6.72a.9.9 0 0 1 0 1.27l-8.5 8.5a.9.9 0 0 1-1.27 0l-4.25-4.25a.9.9 0 1 1 1.27-1.27l3.62 3.61 7.86-7.86a.9.9 0 0 1 1.27 0Z",
-  },
-  checkCircle: {
-    secondary: "M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10Z",
-    primary:
-      "M16.53 8.97a.85.85 0 0 1 0 1.2l-5 5a.85.85 0 0 1-1.2 0l-2.5-2.5a.85.85 0 1 1 1.2-1.2l1.9 1.9 4.4-4.4a.85.85 0 0 1 1.2 0Z",
-  },
-  circle: {
-    secondary: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z",
-    primary: "M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z",
-  },
-  alertCircle: {
-    secondary: "M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10Z",
-    primary:
-      "M12 7.25a.9.9 0 0 1 .9.9v4.5a.9.9 0 0 1-1.8 0v-4.5a.9.9 0 0 1 .9-.9Zm0 8.85a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2Z",
-  },
-  xCircle: {
-    secondary: "M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10Z",
-    primary:
-      "M8.97 8.97a.85.85 0 0 1 1.2 0L12 10.8l1.83-1.83a.85.85 0 1 1 1.2 1.2L13.2 12l1.83 1.83a.85.85 0 1 1-1.2 1.2L12 13.2l-1.83 1.83a.85.85 0 0 1-1.2-1.2L10.8 12l-1.83-1.83a.85.85 0 0 1 0-1.2Z",
-  },
-  file: {
-    secondary:
-      "M5 5.5A2.5 2.5 0 0 1 7.5 3h6.2a2.5 2.5 0 0 1 1.77.73l3.3 3.3A2.5 2.5 0 0 1 19.5 8.8V18.5a2.5 2.5 0 0 1-2.5 2.5h-9.5A2.5 2.5 0 0 1 5 18.5v-13Z",
-    primary:
-      "M14 3.2V7a1.5 1.5 0 0 0 1.5 1.5h3.8L14 3.2ZM8.5 12.25a.75.75 0 0 1 .75-.75h5.5a.75.75 0 0 1 0 1.5h-5.5a.75.75 0 0 1-.75-.75Zm0 3.5a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 0 1.5h-3.5a.75.75 0 0 1-.75-.75Z",
-  },
-  search: {
-    secondary: "M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z",
-    primary:
-      "M16.95 16.95a.9.9 0 0 1 1.27 0l2.9 2.9a.9.9 0 1 1-1.27 1.27l-2.9-2.9a.9.9 0 0 1 0-1.27Z",
-  },
-  chat: {
-    secondary:
-      "M3 6.5A3.5 3.5 0 0 1 6.5 3h11A3.5 3.5 0 0 1 21 6.5v8a3.5 3.5 0 0 1-3.5 3.5H10l-4.5 3.2a.8.8 0 0 1-1.26-.65V17.4A3.5 3.5 0 0 1 3 14.5v-8Z",
-    primary:
-      "M8 9.25a.85.85 0 0 1 .85-.85h6.3a.85.85 0 0 1 0 1.7h-6.3a.85.85 0 0 1-.85-.85Zm0 3.5a.85.85 0 0 1 .85-.85h3.8a.85.85 0 0 1 0 1.7h-3.8a.85.85 0 0 1-.85-.85Z",
-  },
-  chevronRight: {
-    primary:
-      "M9.47 6.47a.85.85 0 0 1 1.2 0l4.86 4.86a.95.95 0 0 1 0 1.34l-4.86 4.86a.85.85 0 1 1-1.2-1.2L13.8 12 9.47 7.67a.85.85 0 0 1 0-1.2Z",
-  },
-  chevronDown: {
-    primary:
-      "M6.47 9.47a.85.85 0 0 1 1.2 0L12 13.8l4.33-4.33a.85.85 0 1 1 1.2 1.2l-4.86 4.86a.95.95 0 0 1-1.34 0L6.47 10.67a.85.85 0 0 1 0-1.2Z",
-  },
-  sparkles: {
-    secondary:
-      "M17.5 3l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2ZM6 15l.6 1.7 1.7.6-1.7.6L6 19.6l-.6-1.7-1.7-.6 1.7-.6L6 15Z",
-    primary: "M11 4.5l1.6 4.4 4.4 1.6-4.4 1.6L11 16.5l-1.6-4.4L5 10.5l4.4-1.6L11 4.5Z",
-  },
-  wrench: {
-    secondary: "M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10Z",
-    primary:
-      "M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l1.1-1.1a4.2 4.2 0 0 1-5.6 5.6l-4.7 4.7a1.5 1.5 0 1 1-2.1-2.1l4.7-4.7a4.2 4.2 0 0 1 5.6-5.6l-2 2Z",
-  },
-  shield: {
-    secondary: "M12 2.5L4.5 5.6v5.9c0 4.9 3.2 9.2 7.5 10.5 4.3-1.3 7.5-5.6 7.5-10.5V5.6L12 2.5Z",
-    primary:
-      "M12 7.5a.9.9 0 0 1 .9.9v3.6a.9.9 0 0 1-1.8 0V8.4a.9.9 0 0 1 .9-.9Zm0 8.2a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2Z",
-  },
-  bot: {
-    secondary:
-      "M4 8.5A3.5 3.5 0 0 1 7.5 5h9A3.5 3.5 0 0 1 20 8.5v7a3.5 3.5 0 0 1-3.5 3.5h-9A3.5 3.5 0 0 1 4 15.5v-7Z",
-    primary:
-      "M12 2a.9.9 0 0 1 .9.9V5h-1.8V2.9A.9.9 0 0 1 12 2ZM9.25 10.5a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5Zm5.5 0a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5Z",
-  },
-  mail: {
-    secondary:
-      "M3 7.5A2.5 2.5 0 0 1 5.5 5h13A2.5 2.5 0 0 1 21 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5v-9Z",
-    primary:
-      "M5.3 7.4a.85.85 0 0 1 1.17-.22L12 11.1l5.53-3.92a.85.85 0 1 1 .98 1.38l-6.02 4.27a.85.85 0 0 1-.98 0L5.5 8.56a.85.85 0 0 1-.2-1.16Z",
-  },
-  code: {
-    secondary:
-      "M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5v-11Z",
-    primary:
-      "M9.7 8.97a.85.85 0 0 1 0 1.2L7.87 12l1.83 1.83a.85.85 0 1 1-1.2 1.2l-2.43-2.43a.85.85 0 0 1 0-1.2L8.5 8.97a.85.85 0 0 1 1.2 0Zm4.6 0a.85.85 0 0 1 1.2 0l2.43 2.43a.85.85 0 0 1 0 1.2l-2.43 2.43a.85.85 0 1 1-1.2-1.2L16.13 12l-1.83-1.83a.85.85 0 0 1 0-1.2Z",
-  },
-  globe: {
-    secondary: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z",
-    primary:
-      "M12 3c2.1 2.2 3.2 5.4 3.2 9s-1.1 6.8-3.2 9c-2.1-2.2-3.2-5.4-3.2-9S9.9 5.2 12 3Zm-8.5 8.2h17v1.6h-17v-1.6Z",
-  },
-  plug: {
-    secondary: "M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10Z",
-    primary:
-      "M9.5 6.5a.85.85 0 0 1 .85.85V10h3.3V7.35a.85.85 0 0 1 1.7 0V10h.9a.85.85 0 0 1 .85.85v1.4a5.1 5.1 0 0 1-4.25 5.03V19a.85.85 0 0 1-1.7 0v-1.72a5.1 5.1 0 0 1-4.25-5.03v-1.4a.85.85 0 0 1 .85-.85h.9V7.35a.85.85 0 0 1 .85-.85Z",
-  },
-  refresh: {
-    primary:
-      "M12 5a7 7 0 0 1 6.3 3.95.85.85 0 1 1-1.53.74A5.3 5.3 0 1 0 17.2 13h-1.8a.85.85 0 0 1 0-1.7h3.65a.85.85 0 0 1 .85.85v3.65a.85.85 0 0 1-1.7 0v-1.47A7 7 0 1 1 12 5Z",
-  },
-  download: {
-    secondary: "M4 15.5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1V18a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-2.5Z",
-    primary:
-      "M12 3.5a.9.9 0 0 1 .9.9v8.17l2.46-2.46a.9.9 0 0 1 1.28 1.28l-4 4a.9.9 0 0 1-1.28 0l-4-4a.9.9 0 0 1 1.28-1.28l2.46 2.46V4.4a.9.9 0 0 1 .9-.9Z",
-  },
-  expand: {
-    primary:
-      "M14.5 4.25h4.25a1 1 0 0 1 1 1V9.5a.85.85 0 0 1-1.7 0V7.15l-3.9 3.9a.85.85 0 1 1-1.2-1.2l3.9-3.9H14.5a.85.85 0 0 1 0-1.7Zm-5 15.5H5.25a1 1 0 0 1-1-1V14.5a.85.85 0 0 1 1.7 0v2.35l3.9-3.9a.85.85 0 1 1 1.2 1.2l-3.9 3.9H9.5a.85.85 0 0 1 0 1.7Z",
-  },
-  edit: {
-    secondary: "M4 19.25h16a.75.75 0 0 1 0 1.5H4a.75.75 0 0 1 0-1.5Z",
-    primary:
-      "M14.8 4.4a2.1 2.1 0 0 1 2.97 0l1.03 1.03a2.1 2.1 0 0 1 0 2.97l-8.9 8.9a2 2 0 0 1-.95.53l-3.3.82a.75.75 0 0 1-.9-.9l.82-3.3a2 2 0 0 1 .53-.95l8.7-8.9Z",
-  },
-  externalLink: {
-    secondary:
-      "M5 7.5A2.5 2.5 0 0 1 7.5 5H11v1.8H7.5a.7.7 0 0 0-.7.7v9a.7.7 0 0 0 .7.7h9a.7.7 0 0 0 .7-.7V13H19v3.5a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 16.5v-9Z",
-    primary:
-      "M13.5 4.25h5.25a1 1 0 0 1 1 1v5.25a.85.85 0 0 1-1.7 0V7.15l-5.6 5.6a.85.85 0 1 1-1.2-1.2l5.6-5.6H13.5a.85.85 0 0 1 0-1.7Z",
-  },
+/** Phosphor icons (MIT). Regular weight is the default; fill marks active or completed states. */
+const ICONS = {
+  attach: Paperclip,
+  send: ArrowUp,
+  stop: Stop,
+  close: X,
+  down: ArrowDown,
+  plus: Plus,
+  trash: Trash,
+  sidebar: SidebarSimple,
+  copy: Copy,
+  check: Check,
+  checkCircle: CheckCircle,
+  circle: Circle,
+  alertCircle: WarningCircle,
+  xCircle: XCircle,
+  file: File,
+  search: MagnifyingGlass,
+  chat: ChatCircle,
+  chevronRight: CaretRight,
+  chevronDown: CaretDown,
+  sparkles: Sparkle,
+  wrench: Wrench,
+  shield: Shield,
+  bot: Robot,
+  mail: Envelope,
+  code: Code,
+  globe: Globe,
+  plug: Plugs,
+  refresh: ArrowClockwise,
+  download: DownloadSimple,
+  expand: CornersOut,
+  edit: PencilSimple,
+  externalLink: ArrowSquareOut,
+  github: GithubLogo,
+  git: GitBranch,
+  terminal: Terminal,
+  extract: TextAlignLeft,
+  active: PlayCircle,
+  flask: Flask,
+  arrowUpRight: ArrowUpRight,
+  slash: Command,
+  books: Books,
 };
 
 export type IconName = keyof typeof ICONS;
+
+const FILLED = new Set<IconName>(["checkCircle", "stop", "active"]);
 
 export function Icon({
   name,
   size = 16,
   className,
+  weight,
+  "data-open": dataOpen,
 }: {
   name: IconName;
   size?: number;
   className?: string;
+  weight?: "regular" | "fill";
+  "data-open"?: "true" | "false" | undefined;
 }): ReactElement {
-  const spec = ICONS[name] ?? { primary: "" };
+  const PhosphorIcon = ICONS[name];
+  if (!PhosphorIcon) return <></>;
+  const resolvedWeight = weight ?? (FILLED.has(name) ? "fill" : "regular");
   return (
-    <svg
+    <PhosphorIcon
       className={className ? `avrel-icon ${className}` : "avrel-icon"}
-      viewBox="0 0 24 24"
-      width={size}
-      height={size}
-      fill="currentColor"
+      size={size >= 20 ? 20 : 16}
+      weight={resolvedWeight}
+      data-icon={name}
+      data-weight={resolvedWeight}
+      data-open={dataOpen}
       aria-hidden="true"
       focusable="false"
-    >
-      {spec.secondary ? <path d={spec.secondary} className="avrel-icon__secondary" /> : null}
-      <path d={spec.primary} />
-    </svg>
+    />
   );
 }

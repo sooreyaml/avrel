@@ -539,10 +539,6 @@ export const Composer = forwardRef<HTMLFormElement, ComposerProps>(function Comp
           ) : null}
           {toolbarSlot}
         </div>
-        <span id={hintId} className="avrel-composer__hint">
-          {submitOn === "mod-enter" ? "Ctrl/⌘ + Enter to send" : "Enter to send"} · Shift + Enter
-          for a new line
-        </span>
         {isRunning ? (
           <Button
             key="stop"
@@ -573,6 +569,10 @@ export const Composer = forwardRef<HTMLFormElement, ComposerProps>(function Comp
           </Button>
         )}
       </div>
+      <span id={hintId} className="avrel-composer__hint">
+        {submitOn === "mod-enter" ? "Ctrl/⌘ + Enter to send" : "Enter to send"} · Shift + Enter for
+        a new line
+      </span>
     </form>
   );
 });

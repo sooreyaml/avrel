@@ -1,5 +1,6 @@
 "use client";
 
+import { PaletteIcon } from "@phosphor-icons/react/Palette";
 import type { AvrelTheme, AvrelTokenName } from "@avrel/ui/controlled";
 import { useEffect, useRef, useState } from "react";
 import { DEFAULT_THEME_SETTINGS, exportThemeCss, type ThemeSettings } from "../lib/theme";
@@ -73,16 +74,7 @@ export function ThemeCustomiser({
         title="Customize theme"
         onClick={() => setOpen((prev) => !prev)}
       >
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path
-            d="M8 2.25C4.82 2.25 2.25 4.67 2.25 7.65C2.25 10.63 4.82 13.05 8 13.05C8.55 13.05 9 12.6 9 12.05C9 11.79 8.9 11.55 8.74 11.37C8.58 11.2 8.49 10.97 8.49 10.72C8.49 10.17 8.94 9.72 9.49 9.72H10.75C12.41 9.72 13.75 8.38 13.75 6.72C13.75 4.18 11.17 2.25 8 2.25Z"
-            stroke="currentColor"
-            strokeWidth="1.4"
-          />
-          <circle cx="5.4" cy="7.2" r="0.85" fill="currentColor" />
-          <circle cx="7.4" cy="5.3" r="0.85" fill="currentColor" />
-          <circle cx="10.1" cy="5.5" r="0.85" fill="currentColor" />
-        </svg>
+        <PaletteIcon size={16} weight="regular" aria-hidden="true" />
         {hasCustom ? <span className="icon-btn__dot" aria-hidden="true" /> : null}
       </button>
 

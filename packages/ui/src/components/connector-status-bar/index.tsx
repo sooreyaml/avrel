@@ -1,12 +1,12 @@
 "use client";
 
 import type { ConnectorHealth } from "@avrel/protocol";
-import { forwardRef } from "react";
+import { forwardRef, useCallback, useState, type CSSProperties } from "react";
 
 import { cn } from "../../lib/cn.js";
 import type { AvrelElementProps } from "../../lib/interaction.js";
 import { Button } from "../../primitives/controls.js";
-import { Icon } from "../../primitives/icons.js";
+import { Icon, type IconName } from "../../primitives/icons.js";
 import { Popover, PopoverContent, PopoverTrigger } from "../../primitives/popover.js";
 import { StatusBadge, type StatusTone } from "../../primitives/surface.js";
 
@@ -41,6 +41,25 @@ const CONNECTOR: Record<ConnectorHealth["status"], { label: string; tone: Status
 
 const EMPTY: readonly ConnectorHealth[] = [];
 
+function connectorIcon(connector: ConnectorHealth | undefined): IconName {
+  if (!connector) return "plug";
+  const key = (connector.id + " " + (connector.name ?? "")).toLowerCase();
+  if (/github|gitlab/.test(key)) return "github";
+  if (/(^|[\s_-])(ci|actions|pipeline|build)([\s_-]|$)/.test(key)) return "terminal";
+  if (/git/.test(key)) return "git";
+  if (/mail/.test(key)) return "mail";
+  if (/slack|chat/.test(key)) return "chat";
+  if (/drive|file|storage/.test(key)) return "file";
+  return "plug";
+}
+
+interface Placement {
+  top: number;
+  right: number;
+  bottom: number;
+  left: number;
+}
+
 export const ConnectorStatusBar = forwardRef<HTMLDivElement, ConnectorStatusBarProps>(
   function ConnectorStatusBar(
     {
@@ -59,6 +78,42 @@ export const ConnectorStatusBar = forwardRef<HTMLDivElement, ConnectorStatusBarP
     const healthy = connectors.filter((c) => c.status === "connected").length;
     const kind = transportKind === "sse" ? "SSE" : transportKind === "ws" ? "WebSocket" : null;
     const isHealthy = transportStatus === "connected";
+    const partial = isHealthy && healthy < connectors.length;
+    const allOffline =
+      connectors.length > 0 && connectors.every((connector) => connector.status === "offline");
+    const tone: StatusTone = partial ? (allOffline ? "error" : "warn") : status.tone;
+    const [placement, setPlacement] = useState<Placement>({
+      top: 12,
+      right: 12,
+      bottom: 12,
+      left: 12,
+    });
+    const measure = useCallback((element: HTMLElement | null) => {
+      if (!element) return;
+      const margin = 12;
+      const width = document.documentElement.clientWidth || window.innerWidth;
+      const boundary = element.closest<HTMLElement>("[data-avrel-popover-boundary], main");
+      let left = margin;
+      let right = margin;
+      if (boundary) {
+        const rect = boundary.getBoundingClientRect();
+        if (rect.width >= Math.min(320, width - margin * 2)) {
+          left = Math.max(margin, rect.left + 8);
+          right = Math.max(margin, width - rect.right + 8);
+        }
+      }
+      let top = margin;
+      const header = document.querySelector<HTMLElement>("[data-avrel-sticky-header]");
+      if (header) top = Math.max(top, header.getBoundingClientRect().bottom + 8);
+      setPlacement((previous) =>
+        previous.top === top &&
+        previous.right === right &&
+        previous.left === left &&
+        previous.bottom === margin
+          ? previous
+          : { top, right, bottom: margin, left },
+      );
+    }, []);
 
     return (
       <div
@@ -73,11 +128,17 @@ export const ConnectorStatusBar = forwardRef<HTMLDivElement, ConnectorStatusBarP
       >
         <Popover>
           <PopoverTrigger asChild>
-            <button type="button" className="avrel-connector-status-bar__pill">
+            <button
+              type="button"
+              className="avrel-connector-status-bar__pill"
+              onPointerDown={(event) => measure(event.currentTarget)}
+              onFocus={(event) => measure(event.currentTarget)}
+              onClick={(event) => measure(event.currentTarget)}
+            >
               <span className="avrel-connector-status-bar__icons" aria-hidden="true">
                 {Array.from({ length: Math.max(1, Math.min(3, connectors.length)) }).map((_, i) => (
                   <span key={i} className="avrel-connector-status-bar__icon-chip">
-                    <Icon name="plug" size={11} />
+                    <Icon name={connectorIcon(connectors[i])} size={16} />
                   </span>
                 ))}
               </span>
@@ -86,7 +147,7 @@ export const ConnectorStatusBar = forwardRef<HTMLDivElement, ConnectorStatusBarP
               </span>
               <span
                 className="avrel-connector-status-bar__dot"
-                data-tone={status.tone}
+                data-tone={tone}
                 data-pulse={
                   transportStatus === "connecting" || transportStatus === "reconnecting"
                     ? "true"
@@ -99,6 +160,16 @@ export const ConnectorStatusBar = forwardRef<HTMLDivElement, ConnectorStatusBarP
           <PopoverContent
             aria-label="Connector health"
             className="avrel-connector-status-bar__popover"
+            align="start"
+            side="bottom"
+            avoidCollisions
+            collisionPadding={placement}
+            style={
+              {
+                "--avrel-connector-popover-max":
+                  "calc(100vw - " + (placement.left + placement.right) + "px)",
+              } as CSSProperties
+            }
           >
             <div className="avrel-connector-status-bar__popover-head">
               <h3 className="avrel-connector-status-bar__popover-title">Connector health</h3>
@@ -125,7 +196,7 @@ export const ConnectorStatusBar = forwardRef<HTMLDivElement, ConnectorStatusBarP
                   return (
                     <li key={connector.id} className="avrel-connector-status-bar__connector">
                       <span className="avrel-connector-status-bar__row-icon" aria-hidden="true">
-                        <Icon name="plug" size={14} />
+                        <Icon name={connectorIcon(connector)} size={16} />
                       </span>
                       <div className="avrel-connector-status-bar__connector-body">
                         <div className="avrel-connector-status-bar__connector-line">
@@ -165,6 +236,13 @@ export const ConnectorStatusBar = forwardRef<HTMLDivElement, ConnectorStatusBarP
           <span className="avrel-visually-hidden">
             {kind ? `${kind} · ` : ""}
             {status.label}
+            {partial
+              ? ", " +
+                (connectors.length - healthy) +
+                " of " +
+                connectors.length +
+                " connectors need attention"
+              : ""}
             {latencyMs !== undefined ? ` ${Math.round(latencyMs)} ms` : ""}
           </span>
         )}

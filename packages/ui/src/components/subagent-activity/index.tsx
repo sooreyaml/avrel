@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "../../lib/cn.js";
-import { Icon } from "../../primitives/icons.js";
+import { Icon, type IconName } from "../../primitives/icons.js";
 
 import {
   forwardRef,
@@ -43,6 +43,27 @@ const STATUS: Record<AvrelSubagentStatus, { label: string; tone: StatusTone }> =
   running: { label: "Running", tone: "running" },
   completed: { label: "Completed", tone: "success" },
   failed: { label: "Failed", tone: "error" },
+};
+
+function agentIcon(node: AvrelSubagentNode): IconName {
+  const name = node.name.toLowerCase();
+  if (/research|search|web/.test(name)) return "globe";
+  if (/extract|summar|document|read/.test(name)) return "extract";
+  if (/code|implement|develop|engineer/.test(name)) return "code";
+  if (/test|review|verify/.test(name)) return "flask";
+  if (/writ|edit|draft/.test(name)) return "edit";
+  if (/mail|message/.test(name)) return "mail";
+  const fallback: readonly IconName[] = ["bot", "terminal", "books", "git"];
+  let hash = 0;
+  for (const char of node.id) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
+  return fallback[hash % fallback.length] ?? "bot";
+}
+
+const STATUS_ICON: Record<AvrelSubagentStatus, IconName> = {
+  spawned: "circle",
+  running: "active",
+  completed: "checkCircle",
+  failed: "xCircle",
 };
 
 interface TreeNode {
@@ -264,7 +285,7 @@ export const SubagentActivity = forwardRef<HTMLElement, SubagentActivityProps>(
               }}
             >
               <span className="avrel-subagent-activity__avatar" aria-hidden="true">
-                <Icon name="bot" size={14} />
+                <Icon name={agentIcon(node)} size={16} />
               </span>
               <div className="avrel-subagent-activity__content">
                 <div className="avrel-subagent-activity__line">
@@ -287,15 +308,13 @@ export const SubagentActivity = forwardRef<HTMLElement, SubagentActivityProps>(
                 ) : null}
               </div>
               <div className="avrel-subagent-activity__right">
+                <span className="avrel-subagent-activity__status" data-status={node.status}>
+                  <Icon name={STATUS_ICON[node.status]} size={16} />
+                  {status.label}
+                </span>
                 <span className="avrel-subagent-activity__tools">
                   {tools} {tools === 1 ? "tool" : "tools"}
                 </span>
-                <span
-                  className="avrel-subagent-activity__dot"
-                  data-status={node.status}
-                  aria-hidden="true"
-                />
-                <span className="avrel-visually-hidden">{status.label}</span>
                 {expandable ? (
                   <span
                     className="avrel-subagent-activity__chevron"
@@ -351,10 +370,21 @@ export const SubagentActivity = forwardRef<HTMLElement, SubagentActivityProps>(
         data-avrel-component="subagent-activity"
         data-state={state}
       >
-        <div className="avrel-panel-header">
+        <div className="avrel-subagent-activity__header">
+          {all.length > 0 ? (
+            <span className="avrel-subagent-activity__avatar-stack" aria-hidden="true">
+              {all.slice(0, 3).map((node) => (
+                <span key={node.id} className="avrel-subagent-activity__mini-avatar">
+                  <Icon name={agentIcon(node)} size={16} />
+                </span>
+              ))}
+            </span>
+          ) : null}
           <h3 className="avrel-panel-title">{title}</h3>
-          <span className="avrel-panel-label">
+          <span className="avrel-subagent-activity__title">
             {all.length} {all.length === 1 ? "agent" : "agents"}
+            {" · "}
+            {all.filter((node) => node.status === "running").length} running
           </span>
         </div>
         {tree.length === 0 ? (

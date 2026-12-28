@@ -29,6 +29,10 @@ export interface InlineFormCardProps extends AvrelElementProps, SubmissionOption
   submittedValues?: Record<string, unknown> | null;
   submitLabel?: string;
   expiresAt?: string | null;
+  /** Optional placeholder text keyed by field name. */
+  placeholders?: Readonly<Record<string, string>>;
+  /** Optional human-readable labels for enum values, keyed by field name. */
+  enumLabels?: Readonly<Record<string, Readonly<Record<string, string>>>>;
 }
 
 function displayValue(value: unknown): string {
@@ -46,6 +50,8 @@ export const InlineFormCard = forwardRef<HTMLElement, InlineFormCardProps>(funct
     onValuesChange,
     submittedValues,
     submitLabel = "Submit",
+    placeholders,
+    enumLabels,
     expiresAt,
     submissionState,
     error,
@@ -159,7 +165,11 @@ export const InlineFormCard = forwardRef<HTMLElement, InlineFormCardProps>(funct
             {fields.map(([name, field]) => (
               <div className="avrel-inline-form-card__summary-item" key={name}>
                 <dt>{field.title || name}</dt>
-                <dd>{displayValue(summary[name])}</dd>
+                <dd>
+                  {field.enum && typeof summary[name] === "string"
+                    ? (enumLabels?.[name]?.[summary[name] as string] ?? displayValue(summary[name]))
+                    : displayValue(summary[name])}
+                </dd>
               </div>
             ))}
           </dl>
@@ -302,6 +312,53 @@ export const InlineFormCard = forwardRef<HTMLElement, InlineFormCardProps>(funct
                     </label>
                   </div>
                 );
+              } else if (
+                field.enum &&
+                field.enum.length >= 2 &&
+                field.enum.length <= 4 &&
+                field.enum.every((option) => (enumLabels?.[name]?.[option] ?? option).length <= 24)
+              ) {
+                const options = field.enum;
+                control = (
+                  <fieldset
+                    className="avrel-form-field avrel-inline-form-card__fieldset"
+                    aria-describedby={describedBy}
+                    aria-invalid={Boolean(message)}
+                    disabled={locked}
+                  >
+                    <legend className="avrel-form-field__label">{labelText}</legend>
+                    <div
+                      className="avrel-inline-form-card__segments"
+                      data-invalid={message ? "true" : undefined}
+                    >
+                      {options.map((option, optionIndex) => {
+                        const oid = optionIndex === 0 ? fid : fid + "-o" + optionIndex;
+                        const checked =
+                          value !== undefined && value !== null && String(value) === option;
+                        return (
+                          <label
+                            key={option}
+                            className="avrel-inline-form-card__segment"
+                            data-selected={checked ? "true" : undefined}
+                          >
+                            <input
+                              id={oid}
+                              type="radio"
+                              className="avrel-inline-form-card__radio"
+                              name={fid}
+                              value={option}
+                              checked={checked}
+                              disabled={locked}
+                              aria-describedby={describedBy}
+                              onChange={() => change(name, option)}
+                            />
+                            <span>{enumLabels?.[name]?.[option] ?? option}</span>
+                          </label>
+                        );
+                      })}
+                    </div>
+                  </fieldset>
+                );
               } else if (field.enum) {
                 control = (
                   <>
@@ -318,7 +375,7 @@ export const InlineFormCard = forwardRef<HTMLElement, InlineFormCardProps>(funct
                         <option value="">Select…</option>
                         {field.enum.map((option) => (
                           <option key={option} value={option}>
-                            {option}
+                            {enumLabels?.[name]?.[option] ?? option}
                           </option>
                         ))}
                       </Select>
@@ -347,6 +404,10 @@ export const InlineFormCard = forwardRef<HTMLElement, InlineFormCardProps>(funct
                     <Input
                       {...common}
                       type={type}
+                      placeholder={
+                        placeholders?.[name] ??
+                        (type === "date" ? undefined : "Enter " + label.toLowerCase())
+                      }
                       value={value === undefined || value === null ? "" : String(value)}
                       min={numeric ? field.minimum : undefined}
                       max={numeric ? field.maximum : undefined}

@@ -273,8 +273,10 @@ export const ThreadSidebar = forwardRef<HTMLElement, ThreadSidebarProps>(functio
 
       {searchable ? (
         <div className="avrel-thread-sidebar__search">
+          <Icon name="search" size={16} className="avrel-thread-sidebar__search-icon" />
           <Input
             ref={searchRef}
+            className="avrel-thread-sidebar__search-input"
             type="search"
             aria-label="Search conversations"
             placeholder="Search conversations"
@@ -439,9 +441,14 @@ export const ThreadSidebar = forwardRef<HTMLElement, ThreadSidebarProps>(functio
       >
         <Dialog open={mobileOpen} onOpenChange={setMobileOpen}>
           <DialogTrigger asChild>
-            <Button variant="ghost" aria-label="Open conversations">
+            <Button
+              variant="ghost"
+              className="avrel-thread-sidebar__mobile-trigger"
+              aria-label="Open conversations"
+            >
               <Icon name="sidebar" />
               <span>Conversations</span>
+              <Icon name="chevronDown" size={16} className="avrel-thread-sidebar__mobile-chevron" />
             </Button>
           </DialogTrigger>
           <DialogContent variant="drawer" closeLabel="Close conversations">

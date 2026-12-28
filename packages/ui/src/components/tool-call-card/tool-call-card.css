@@ -88,17 +88,30 @@
 
 .avrel-tool-call-card__error {
   margin-top: 0.375rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
 }
 
 /* Single tonal surface inset on expand — no nested borders. */
 .avrel-tool-call-card__body {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.5rem;
   margin-top: 0.375rem;
-  padding: 0.75rem 0.875rem;
-  border-radius: var(--avrel-radius-md);
+  padding: 0.5rem;
+  border-radius: 0.75rem;
   background: var(--avrel-surface);
+}
+
+.avrel-tool-call-card__body[hidden],
+.avrel-tool-call-card__body[data-state="closed"] {
+  display: none;
+}
+
+.avrel-tool-call-card__trigger[aria-expanded="true"] .avrel-tool-call-card__chevron {
+  transform: rotate(90deg);
 }
 
 .avrel-tool-call-card__toolbar {
@@ -127,18 +140,20 @@
   overflow-x: auto;
   overflow-y: hidden;
   font-family: var(--avrel-font-mono);
-  font-size: 13px;
-  line-height: 1.65;
+  font-size: 12px;
+  line-height: 1.5;
   overflow-wrap: anywhere;
 }
 
 .avrel-json-tree__body {
-  padding: 12px 16px;
+  padding: 0.5rem 0.75rem;
 }
 
 .avrel-json-tree__header {
   justify-content: flex-start;
   gap: 7px;
+  height: 28px;
+  min-height: 28px;
 }
 
 .avrel-json-tree__node {
@@ -166,10 +181,21 @@
 
 .avrel-json-tree__children {
   margin-block: 0;
-  margin-inline-start: 0.75rem;
-  padding-inline-start: 0.625rem;
+  margin-inline-start: 0.5rem;
+  padding-inline-start: 0.5rem;
   border-inline-start: 1px solid var(--avrel-code-border);
   list-style: none;
+}
+
+.avrel-json-tree__children--root {
+  margin-inline-start: 0;
+  padding-inline-start: 0;
+  border-inline-start: 0;
+}
+
+.avrel-json-tree__chevron {
+  display: inline-flex;
+  align-items: center;
 }
 
 .avrel-json-tree__key {
@@ -195,4 +221,15 @@
 
 .avrel-json-tree .avrel-chevron {
   color: var(--avrel-code-muted);
+}
+
+[data-avrel-density="compact"] .avrel-tool-call-card__trigger {
+  min-height: var(--avrel-row-height);
+  padding-block: 0.125rem;
+}
+
+[data-avrel-density="compact"] .avrel-tool-call-card__body {
+  margin-top: 0.25rem;
+  padding: 0.375rem;
+  gap: 0.375rem;
 }

@@ -5,6 +5,7 @@
   color-scheme: light;
   --avrel-bg: #ffffff;
   --avrel-surface: #f4f4f4;
+  --avrel-gallery-bg: #f4f4f4;
   --avrel-surface-elevated: #ffffff;
   --avrel-surface-subtle: #f2f2f2;
   --avrel-surface-hover: #ebebeb;
@@ -29,7 +30,6 @@
   --avrel-glass-bg-opaque: #ffffff;
   --avrel-glass-border: rgb(6 19 28 / 9%);
   --avrel-glass-blur: blur(20px) saturate(140%);
-  --avrel-icon-duotone-opacity: 0.28;
   --avrel-status-running: #076adb;
   --avrel-status-running-bg: #eef5fd;
   --avrel-status-running-border: #076adb;
@@ -39,6 +39,7 @@
   --avrel-status-warn: #92400e;
   --avrel-status-warn-bg: #fffbeb;
   --avrel-status-warn-border: #b45309;
+  --avrel-status-warn-dot: #d97706;
   --avrel-status-error: #b91c1c;
   --avrel-status-error-bg: #fef2f2;
   --avrel-status-error-border: #dc2626;
@@ -71,6 +72,7 @@
   color-scheme: dark;
   --avrel-bg: #0c0c0d;
   --avrel-surface: #141416;
+  --avrel-gallery-bg: #141416;
   --avrel-surface-elevated: #1a1a1d;
   --avrel-surface-subtle: #1e1e22;
   --avrel-surface-hover: #242429;
@@ -95,7 +97,6 @@
   --avrel-glass-bg-opaque: #1a1a1d;
   --avrel-glass-border: rgb(255 255 255 / 11%);
   --avrel-glass-blur: blur(20px) saturate(140%);
-  --avrel-icon-duotone-opacity: 0.36;
   --avrel-status-running: #6eb0ff;
   --avrel-status-running-bg: #112238;
   --avrel-status-running-border: #4d97f5;
@@ -105,6 +106,7 @@
   --avrel-status-warn: #fcd34d;
   --avrel-status-warn-bg: #332610;
   --avrel-status-warn-border: #fbbf24;
+  --avrel-status-warn-dot: #f59e0b;
   --avrel-status-error: #fca5a5;
   --avrel-status-error-bg: #381818;
   --avrel-status-error-border: #f87171;
@@ -138,6 +140,7 @@
     color-scheme: dark;
     --avrel-bg: #0c0c0d;
     --avrel-surface: #141416;
+    --avrel-gallery-bg: #141416;
     --avrel-surface-elevated: #1a1a1d;
     --avrel-surface-subtle: #1e1e22;
     --avrel-surface-hover: #242429;
@@ -162,7 +165,6 @@
     --avrel-glass-bg-opaque: #1a1a1d;
     --avrel-glass-border: rgb(255 255 255 / 11%);
     --avrel-glass-blur: blur(20px) saturate(140%);
-    --avrel-icon-duotone-opacity: 0.36;
     --avrel-status-running: #6eb0ff;
     --avrel-status-running-bg: #112238;
     --avrel-status-running-border: #4d97f5;
@@ -172,6 +174,7 @@
     --avrel-status-warn: #fcd34d;
     --avrel-status-warn-bg: #332610;
     --avrel-status-warn-border: #fbbf24;
+    --avrel-status-warn-dot: #f59e0b;
     --avrel-status-error: #fca5a5;
     --avrel-status-error-bg: #381818;
     --avrel-status-error-border: #f87171;

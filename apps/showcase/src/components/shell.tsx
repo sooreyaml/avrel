@@ -1,5 +1,11 @@
 "use client";
 
+import { ArrowUpRightIcon } from "@phosphor-icons/react/ArrowUpRight";
+import { GithubLogoIcon } from "@phosphor-icons/react/GithubLogo";
+import { ListIcon } from "@phosphor-icons/react/List";
+import { MoonIcon } from "@phosphor-icons/react/Moon";
+import { SunIcon } from "@phosphor-icons/react/Sun";
+import { XIcon } from "@phosphor-icons/react/X";
 import { ErrorBanner } from "@avrel/ui/primitives";
 import { ThemeProvider } from "@avrel/ui/theme-provider";
 import Link from "next/link";
@@ -98,7 +104,7 @@ export function Shell({ children }: { children: ReactNode }) {
           <a className="skip-link" href="#main-content">
             Skip to content
           </a>
-          <header className="site-header">
+          <header className="site-header" data-avrel-sticky-header="">
             <div className="site-header__inner">
               <div className="site-header__left">
                 <Link href="/" className="site-header__brand">
@@ -131,15 +137,7 @@ export function Shell({ children }: { children: ReactNode }) {
                     className="site-nav__link site-nav__link--ext"
                   >
                     Storybook
-                    <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-                      <path
-                        d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5"
-                        stroke="currentColor"
-                        strokeWidth="1.3"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
+                    <ArrowUpRightIcon size={16} weight="regular" aria-hidden="true" />
                   </a>
                 </nav>
               </div>
@@ -154,19 +152,7 @@ export function Shell({ children }: { children: ReactNode }) {
                   aria-label="Avrel on GitHub"
                   title="GitHub"
                 >
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 16 16"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M8 1.33A6.67 6.67 0 005.89 14.32c.33.06.45-.14.45-.32v-1.15c-1.86.4-2.25-.9-2.25-.9-.3-.77-.74-.98-.74-.98-.61-.42.05-.41.05-.41.67.05 1.02.69 1.02.69.6 1.02 1.56.73 1.94.56.06-.43.23-.73.42-.9-1.48-.17-3.04-.74-3.04-3.3 0-.73.26-1.32.69-1.79-.07-.17-.3-.85.07-1.77 0 0 .56-.18 1.83.68a6.38 6.38 0 013.34 0c1.27-.86 1.83-.68 1.83-.68.37.92.14 1.6.07 1.77.43.47.69 1.06.69 1.79 0 2.57-1.56 3.13-3.05 3.3.24.21.45.62.45 1.24v1.84c0 .18.12.39.46.32A6.67 6.67 0 008 1.33z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
+                  <GithubLogoIcon size={16} weight="regular" aria-hidden="true" />
                 </a>
                 <ThemeCustomiser settings={settings} onChange={setSettings} />
                 <button
@@ -177,25 +163,9 @@ export function Shell({ children }: { children: ReactNode }) {
                   title={isDark ? "Light mode" : "Dark mode"}
                 >
                   {isDark ? (
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                      <circle cx="8" cy="8" r="3" stroke="currentColor" strokeWidth="1.4" />
-                      <path
-                        d="M8 1.75V3.1M8 12.9V14.25M1.75 8H3.1M12.9 8H14.25M3.58 3.58L4.53 4.53M11.47 11.47L12.42 12.42M12.42 3.58L11.47 4.53M4.53 11.47L3.58 12.42"
-                        stroke="currentColor"
-                        strokeWidth="1.4"
-                        strokeLinecap="round"
-                      />
-                    </svg>
+                    <SunIcon size={16} weight="regular" aria-hidden="true" />
                   ) : (
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                      <path
-                        d="M13.2 9.95A5.45 5.45 0 016.05 2.8a5.5 5.5 0 107.15 7.15z"
-                        stroke="currentColor"
-                        strokeWidth="1.4"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
+                    <MoonIcon size={16} weight="regular" aria-hidden="true" />
                   )}
                 </button>
                 <button
@@ -205,23 +175,11 @@ export function Shell({ children }: { children: ReactNode }) {
                   aria-label="Toggle navigation menu"
                   onClick={() => setMobileMenuOpen((v) => !v)}
                 >
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    {mobileMenuOpen ? (
-                      <path
-                        d="M4 4L12 12M12 4L4 12"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                      />
-                    ) : (
-                      <path
-                        d="M2.5 4.5H13.5M2.5 8H13.5M2.5 11.5H13.5"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                      />
-                    )}
-                  </svg>
+                  {mobileMenuOpen ? (
+                    <XIcon size={16} weight="regular" aria-hidden="true" />
+                  ) : (
+                    <ListIcon size={16} weight="regular" aria-hidden="true" />
+                  )}
                 </button>
               </div>
             </div>

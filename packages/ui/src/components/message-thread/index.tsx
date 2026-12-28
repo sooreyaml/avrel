@@ -359,7 +359,9 @@ export const MessageThread = forwardRef<HTMLDivElement, MessageThreadProps>(func
               </div>
             ) : (
               messages.map((message, index) => (
-                <div key={message.id}>{renderRow(message, index)}</div>
+                <div key={message.id} className="avrel-message-thread__item">
+                  {renderRow(message, index)}
+                </div>
               ))
             )}
             {error ? (

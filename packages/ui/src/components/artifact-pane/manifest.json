@@ -2,6 +2,7 @@
   "name": "artifact-pane",
   "type": "registry:ui",
   "dependencies": [
+    "@phosphor-icons/react",
     "@radix-ui/react-checkbox",
     "@radix-ui/react-dialog",
     "@radix-ui/react-tabs",
@@ -17,6 +18,7 @@
     "--avrel-border",
     "--avrel-border-strong",
     "--avrel-border-width",
+    "--avrel-code-bg",
     "--avrel-control-size",
     "--avrel-disabled-opacity",
     "--avrel-duration-caret",
@@ -76,6 +78,7 @@
     "--avrel-text-xs",
     "--avrel-viewport-height",
     "--avrel-viewport-top",
+    "--avrel-z-artifact",
     "--avrel-z-gate",
     "--avrel-z-gate-backdrop",
     "--avrel-z-sheet",

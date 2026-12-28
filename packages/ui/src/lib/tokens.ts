@@ -8,6 +8,7 @@ export type AvrelDensity = (typeof AVREL_DENSITIES)[number];
 export const AVREL_TOKEN_NAMES = [
   "--avrel-bg",
   "--avrel-surface",
+  "--avrel-gallery-bg",
   "--avrel-surface-elevated",
   "--avrel-surface-subtle",
   "--avrel-surface-hover",
@@ -37,7 +38,6 @@ export const AVREL_TOKEN_NAMES = [
   "--avrel-glass-bg-opaque",
   "--avrel-glass-border",
   "--avrel-glass-blur",
-  "--avrel-icon-duotone-opacity",
   "--avrel-status-running",
   "--avrel-status-running-bg",
   "--avrel-status-running-border",
@@ -47,6 +47,7 @@ export const AVREL_TOKEN_NAMES = [
   "--avrel-status-warn",
   "--avrel-status-warn-bg",
   "--avrel-status-warn-border",
+  "--avrel-status-warn-dot",
   "--avrel-status-error",
   "--avrel-status-error-bg",
   "--avrel-status-error-border",
@@ -120,10 +121,16 @@ export const AVREL_TOKEN_NAMES = [
   "--avrel-z-nav",
   "--avrel-z-sheet-backdrop",
   "--avrel-z-sheet",
+  "--avrel-z-artifact-backdrop",
+  "--avrel-z-artifact",
+  "--avrel-z-drawer-backdrop",
+  "--avrel-z-drawer",
   "--avrel-z-popover",
   "--avrel-z-gate-backdrop",
   "--avrel-z-gate",
+  "--avrel-z-command",
   "--avrel-z-toast",
+  "--avrel-z-skip-link",
 ] as const;
 
 export type AvrelTokenName = (typeof AVREL_TOKEN_NAMES)[number];
