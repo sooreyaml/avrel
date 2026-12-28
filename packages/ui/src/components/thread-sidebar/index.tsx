@@ -345,8 +345,9 @@ export const ThreadSidebar = forwardRef<HTMLElement, ThreadSidebarProps>(functio
                           <span
                             className="avrel-thread-sidebar__status"
                             data-status={thread.status}
+                            title={status}
                           >
-                            {status}
+                            <span className="avrel-visually-hidden">{status}</span>
                           </span>
                         ) : null}
                         {thread.unread ? (
@@ -367,10 +368,12 @@ export const ThreadSidebar = forwardRef<HTMLElement, ThreadSidebarProps>(functio
                             <Button
                               variant="ghost"
                               size="icon"
+                              className="avrel-thread-sidebar__delete"
                               aria-label={`Delete ${thread.title || "Untitled conversation"}`}
+                              title={`Delete ${thread.title || "Untitled conversation"}`}
                               tabIndex={thread.id === tabStop ? 0 : -1}
                             >
-                              <Icon name="trash" />
+                              <Icon name="trash" size={14} />
                             </Button>
                           </PopoverTrigger>
                           <PopoverContent aria-label="Delete conversation">

@@ -15,6 +15,7 @@ import {
 } from "react";
 
 import { cn } from "../../lib/cn.js";
+import { Icon } from "../../primitives/icons.js";
 import { useControllableState, useMediaQuery } from "../../lib/hooks.js";
 import type { AvrelElementProps } from "../../lib/interaction.js";
 import { Button } from "../../primitives/controls.js";
@@ -361,29 +362,70 @@ export const ArtifactPane = forwardRef<HTMLElement, ArtifactPaneProps>(function 
             </StatusBadge>
           ) : null}
         </div>
+        {artifact ? (
+          <div className="avrel-artifact-pane__modes" role="group" aria-label="Artifact view">
+            {artifact.kind !== "code" ? (
+              <Button
+                size="sm"
+                variant={mode !== "code" ? "primary" : "ghost"}
+                className="avrel-artifact-pane__mode-btn"
+                aria-pressed={mode !== "code"}
+                onClick={() => setMode(defaultMode(artifact.kind))}
+              >
+                {artifact.kind === "diff" ? "Diff" : "Preview"}
+              </Button>
+            ) : null}
+            <Button
+              size="sm"
+              variant={mode === "code" ? "primary" : "ghost"}
+              className="avrel-artifact-pane__mode-btn"
+              aria-pressed={mode === "code"}
+              onClick={() => setMode("code")}
+            >
+              Source
+            </Button>
+          </div>
+        ) : null}
         <div className="avrel-artifact-pane__toolbar" role="toolbar" aria-label="Artifact actions">
           {artifact ? (
             <>
-              <CopyButton getText={() => artifact.content} label="Copy artifact" text="Copy" />
-              <Button size="sm" variant="ghost" aria-label="Download artifact" onClick={download}>
-                Download
+              <CopyButton getText={() => artifact.content} label="Copy artifact" iconOnly />
+              <Button
+                size="icon"
+                variant="ghost"
+                className="avrel-artifact-pane__icon-btn"
+                aria-label="Download artifact"
+                title="Download artifact"
+                onClick={download}
+              >
+                <Icon name="download" size={14} />
               </Button>
             </>
           ) : null}
           <Button
-            size="sm"
+            size="icon"
             variant="ghost"
+            className="avrel-artifact-pane__icon-btn"
+            aria-label={fullscreen ? "Exit fullscreen" : "Fullscreen"}
+            title={fullscreen ? "Exit fullscreen" : "Fullscreen"}
             aria-pressed={fullscreen}
             onClick={() => {
               if (!fullscreen) rememberFocus();
               setFullscreen((value) => !value);
             }}
           >
-            {fullscreen ? "Exit fullscreen" : "Fullscreen"}
+            <Icon name="expand" size={14} />
           </Button>
           {!overlay ? (
-            <Button size="sm" variant="ghost" aria-label="Close artifacts" onClick={close}>
-              Close
+            <Button
+              size="icon"
+              variant="ghost"
+              className="avrel-artifact-pane__icon-btn"
+              aria-label="Close artifacts"
+              title="Close artifacts"
+              onClick={close}
+            >
+              <Icon name="close" size={14} />
             </Button>
           ) : null}
         </div>
@@ -394,36 +436,18 @@ export const ArtifactPane = forwardRef<HTMLElement, ArtifactPaneProps>(function 
 
       {artifact ? (
         <Tabs className="avrel-artifact-pane__tabs" value={artifact.id} onValueChange={select}>
-          <TabsList aria-label="Artifacts" className="avrel-artifact-pane__tablist">
-            {artifacts.map((item) => (
-              <TabsTrigger key={item.id} value={item.id} className="avrel-artifact-pane__tab">
-                {item.title || "Untitled artifact"}
-              </TabsTrigger>
-            ))}
-          </TabsList>
+          {artifacts.length > 1 ? (
+            <TabsList aria-label="Artifacts" className="avrel-artifact-pane__tablist">
+              {artifacts.map((item) => (
+                <TabsTrigger key={item.id} value={item.id} className="avrel-artifact-pane__tab">
+                  {item.title || "Untitled artifact"}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          ) : null}
           <TabsContent value={artifact.id} className="avrel-artifact-pane__tabpanel">
-            <div className="avrel-artifact-pane__viewbar">
-              <div className="avrel-panel-actions" role="group" aria-label="Artifact view">
-                {artifact.kind !== "code" ? (
-                  <Button
-                    size="sm"
-                    variant={mode !== "code" ? "primary" : "ghost"}
-                    aria-pressed={mode !== "code"}
-                    onClick={() => setMode(defaultMode(artifact.kind))}
-                  >
-                    {artifact.kind === "diff" ? "Diff" : "Preview"}
-                  </Button>
-                ) : null}
-                <Button
-                  size="sm"
-                  variant={mode === "code" ? "primary" : "ghost"}
-                  aria-pressed={mode === "code"}
-                  onClick={() => setMode("code")}
-                >
-                  Source
-                </Button>
-              </div>
-              {streaming ? (
+            {streaming ? (
+              <div className="avrel-artifact-pane__viewbar">
                 <div className="avrel-artifact-pane__tail">
                   <Checkbox
                     id={instanceId}
@@ -432,8 +456,8 @@ export const ArtifactPane = forwardRef<HTMLElement, ArtifactPaneProps>(function 
                   />
                   <label htmlFor={instanceId}>Auto-tail</label>
                 </div>
-              ) : null}
-            </div>
+              </div>
+            ) : null}
             {/* eslint-disable jsx-a11y/no-noninteractive-tabindex */}
             <div
               tabIndex={0}

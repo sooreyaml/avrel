@@ -130,6 +130,7 @@
 }
 
 .avrel-thread-sidebar__title {
+  flex: 1 1 auto;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -137,7 +138,9 @@
 }
 
 .avrel-thread-sidebar__status {
+  position: relative;
   flex: none;
+  flex-shrink: 0;
   width: 0.4375rem;
   height: 0.4375rem;
   border-radius: var(--avrel-radius-full);
@@ -148,6 +151,7 @@
   background: var(--avrel-status-running);
 }
 
+.avrel-thread-sidebar__status[data-status="awaiting_input"],
 .avrel-thread-sidebar__status[data-status="waiting"] {
   background: var(--avrel-status-warn);
 }
@@ -156,19 +160,34 @@
   background: var(--avrel-status-error);
 }
 
+.avrel-thread-sidebar__unread {
+  position: relative;
+  flex: none;
+  flex-shrink: 0;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: var(--avrel-radius-full);
+  background: var(--avrel-accent);
+}
+
 .avrel-thread-sidebar__delete {
+  flex: none;
+  flex-shrink: 0;
+  white-space: nowrap;
   width: 1.75rem;
   min-width: 1.75rem;
   height: 1.75rem;
   min-height: 1.75rem;
   margin-inline-end: 0.25rem;
+  padding: 0;
   border-radius: 0.5rem;
   opacity: 0;
   transition: opacity var(--avrel-duration-fast) var(--avrel-easing);
 }
 
 .avrel-thread-sidebar__item:hover .avrel-thread-sidebar__delete,
-.avrel-thread-sidebar__item:focus-within .avrel-thread-sidebar__delete {
+.avrel-thread-sidebar__item:focus-within .avrel-thread-sidebar__delete,
+.avrel-thread-sidebar__delete[aria-expanded="true"] {
   opacity: 1;
 }
 
