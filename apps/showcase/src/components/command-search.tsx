@@ -15,11 +15,41 @@ interface SearchItem {
 }
 
 const STATIC_PAGES: SearchItem[] = [
-  { id: "page-home", group: "Pages", title: "Overview", subtitle: "Landing page and interactive agent stage", href: "/" },
-  { id: "page-docs", group: "Pages", title: "Documentation", subtitle: "Install, connected setup, theming, and self-hosting", href: "/docs" },
-  { id: "page-components", group: "Pages", title: "Components Gallery", subtitle: "Browse all 16 agentic UI components", href: "/components" },
-  { id: "page-workspace", group: "Pages", title: "Workspace", subtitle: "Interactive replay & live backend workbench", href: "/workspace" },
-  { id: "page-protocol", group: "Pages", title: "Protocol Explorer", subtitle: "Avrel v1 streaming events, SSE & WebSocket", href: "/protocol" },
+  {
+    id: "page-home",
+    group: "Pages",
+    title: "Overview",
+    subtitle: "Landing page and interactive agent stage",
+    href: "/",
+  },
+  {
+    id: "page-docs",
+    group: "Pages",
+    title: "Documentation",
+    subtitle: "Install, connected setup, theming, and self-hosting",
+    href: "/docs",
+  },
+  {
+    id: "page-components",
+    group: "Pages",
+    title: "Components Gallery",
+    subtitle: "Browse all 16 agentic UI components",
+    href: "/components",
+  },
+  {
+    id: "page-workspace",
+    group: "Pages",
+    title: "Workspace",
+    subtitle: "Interactive replay & live backend workbench",
+    href: "/workspace",
+  },
+  {
+    id: "page-protocol",
+    group: "Pages",
+    title: "Protocol Explorer",
+    subtitle: "Avrel v1 streaming events, SSE & WebSocket",
+    href: "/protocol",
+  },
 ];
 
 export function CommandSearch() {
@@ -58,7 +88,9 @@ export function CommandSearch() {
     const q = query.trim().toLowerCase();
     if (!q) return items.slice(0, 14);
     return items
-      .filter((item) => (item.title + " " + item.subtitle + " " + item.group).toLowerCase().includes(q))
+      .filter((item) =>
+        (item.title + " " + item.subtitle + " " + item.group).toLowerCase().includes(q),
+      )
       .slice(0, 14);
   }, [items, query]);
 
@@ -75,11 +107,19 @@ export function CommandSearch() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
-  useEffect(() => {
+  const [wasOpen, setWasOpen] = useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
     if (open) {
       setQuery("");
       setActiveIndex(0);
-      window.setTimeout(() => inputRef.current?.focus(), 10);
+    }
+  }
+
+  useEffect(() => {
+    if (open) {
+      const timer = window.setTimeout(() => inputRef.current?.focus(), 10);
+      return () => window.clearTimeout(timer);
     }
   }, [open]);
 
@@ -98,7 +138,12 @@ export function CommandSearch() {
       >
         <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <circle cx="7.25" cy="7.25" r="4.75" stroke="currentColor" strokeWidth="1.5" />
-          <path d="M10.75 10.75L13.75 13.75" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+          <path
+            d="M10.75 10.75L13.75 13.75"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+          />
         </svg>
         <span className="cmd-trigger__text">Search…</span>
         <kbd className="cmd-trigger__kbd">⌘K</kbd>
@@ -112,16 +157,16 @@ export function CommandSearch() {
             if (e.target === e.currentTarget) setOpen(false);
           }}
         >
-          <div
-            className="cmd-dialog"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Search Avrel"
-          >
+          <div className="cmd-dialog" role="dialog" aria-modal="true" aria-label="Search Avrel">
             <div className="cmd-dialog__input-row">
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <circle cx="7.25" cy="7.25" r="4.75" stroke="currentColor" strokeWidth="1.5" />
-                <path d="M10.75 10.75L13.75 13.75" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                <path
+                  d="M10.75 10.75L13.75 13.75"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                />
               </svg>
               <input
                 ref={inputRef}

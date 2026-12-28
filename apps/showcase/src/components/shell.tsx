@@ -154,7 +154,13 @@ export function Shell({ children }: { children: ReactNode }) {
                   aria-label="Avrel on GitHub"
                   title="GitHub"
                 >
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
                     <path
                       fillRule="evenodd"
                       d="M8 1.33A6.67 6.67 0 005.89 14.32c.33.06.45-.14.45-.32v-1.15c-1.86.4-2.25-.9-2.25-.9-.3-.77-.74-.98-.74-.98-.61-.42.05-.41.05-.41.67.05 1.02.69 1.02.69.6 1.02 1.56.73 1.94.56.06-.43.23-.73.42-.9-1.48-.17-3.04-.74-3.04-3.3 0-.73.26-1.32.69-1.79-.07-.17-.3-.85.07-1.77 0 0 .56-.18 1.83.68a6.38 6.38 0 013.34 0c1.27-.86 1.83-.68 1.83-.68.37.92.14 1.6.07 1.77.43.47.69 1.06.69 1.79 0 2.57-1.56 3.13-3.05 3.3.24.21.45.62.45 1.24v1.84c0 .18.12.39.46.32A6.67 6.67 0 008 1.33z"
@@ -166,9 +172,7 @@ export function Shell({ children }: { children: ReactNode }) {
                 <button
                   type="button"
                   className="icon-btn"
-                  onClick={() =>
-                    setSettings({ ...settings, mode: isDark ? "light" : "dark" })
-                  }
+                  onClick={() => setSettings({ ...settings, mode: isDark ? "light" : "dark" })}
                   aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
                   title={isDark ? "Light mode" : "Dark mode"}
                 >
@@ -203,9 +207,19 @@ export function Shell({ children }: { children: ReactNode }) {
                 >
                   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                     {mobileMenuOpen ? (
-                      <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                      <path
+                        d="M4 4L12 12M12 4L4 12"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                      />
                     ) : (
-                      <path d="M2.5 4.5H13.5M2.5 8H13.5M2.5 11.5H13.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                      <path
+                        d="M2.5 4.5H13.5M2.5 8H13.5M2.5 11.5H13.5"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                      />
                     )}
                   </svg>
                 </button>
@@ -256,7 +270,7 @@ export function Shell({ children }: { children: ReactNode }) {
                 <span className="site-header__mark site-header__mark--sm" aria-hidden="true">
                   A
                 </span>
-                <span>Avrel · Open-source agentic UI kit by YAML</span>
+                <span>Avrel · Open-source agentic UI kit</span>
               </div>
               <div className="site-footer__links">
                 <Link href="/docs">Docs</Link>

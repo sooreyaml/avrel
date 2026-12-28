@@ -77,7 +77,8 @@ function highlightCodeLine(text: string): ReactNode {
     const token = match[0];
     let kind: "comment" | "string" | "number" | "keyword" | "type" = "keyword";
     if (token.startsWith("//") || token.startsWith("#")) kind = "comment";
-    else if (token.startsWith('"') || token.startsWith("'") || token.startsWith("`")) kind = "string";
+    else if (token.startsWith('"') || token.startsWith("'") || token.startsWith("`"))
+      kind = "string";
     else if (/^\d/.test(token)) kind = "number";
     else if (/^[A-Z]/.test(token) && token !== "True" && token !== "False" && token !== "None") {
       kind = "type";
@@ -137,7 +138,10 @@ export default function DiffViewer({
 }: DiffViewerProps): ReactElement {
   const [layout, setLayout] = useState<"unified" | "split">("unified");
   const lines = useMemo(() => parseUnifiedDiff(content), [content]);
-  const splitRows = useMemo(() => (layout === "split" ? buildSplitRows(lines) : []), [layout, lines]);
+  const splitRows = useMemo(
+    () => (layout === "split" ? buildSplitRows(lines) : []),
+    [layout, lines],
+  );
   if (lines.length === 0) return <p className="avrel-panel-text">No changes.</p>;
   const added = lines.filter((line) => line.kind === "add").length;
   const removed = lines.filter((line) => line.kind === "remove").length;
@@ -242,7 +246,10 @@ export default function DiffViewer({
                     <td className="avrel-diff-viewer__code" data-kind={row.left?.kind ?? "empty"}>
                       {row.left ? highlightCodeLine(row.left.text) : " "}
                     </td>
-                    <td className="avrel-diff-viewer__number" data-kind={row.right?.kind ?? "empty"}>
+                    <td
+                      className="avrel-diff-viewer__number"
+                      data-kind={row.right?.kind ?? "empty"}
+                    >
                       {row.right?.newLine ?? ""}
                     </td>
                     <td className="avrel-diff-viewer__code" data-kind={row.right?.kind ?? "empty"}>

@@ -90,7 +90,7 @@ export function ReplayBar({
         </span>
       </div>
       <div className="replay-bar__options">
-        <label className="check" htmlFor="replay-interactive">
+        <label className="replay-bar__check" htmlFor="replay-interactive">
           <Checkbox
             id="replay-interactive"
             checked={state.interactive}
@@ -98,7 +98,7 @@ export function ReplayBar({
           />
           <span>Pause for my input</span>
         </label>
-        <label className="check" htmlFor="replay-reconnect">
+        <label className="replay-bar__check" htmlFor="replay-reconnect">
           <Checkbox
             id="replay-reconnect"
             checked={state.simulateReconnect}

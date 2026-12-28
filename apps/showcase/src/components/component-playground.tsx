@@ -27,7 +27,7 @@ export function ComponentPlayground({ component }: { component: CatalogEntry }) 
   const hasStates = STATE_SUPPORTED.has(component.slug);
 
   const controlledCode = [
-    'import { ' + component.name + ' } from "@avrel/ui/' + component.slug + '";',
+    "import { " + component.name + ' } from "@avrel/ui/' + component.slug + '";',
     'import "@avrel/ui/styles.css";',
     "",
     "export function Example() {",
@@ -37,7 +37,7 @@ export function ComponentPlayground({ component }: { component: CatalogEntry }) 
 
   const connectedCode = [
     'import { AvrelProvider } from "@avrel/adapters";',
-    'import { Connected' + component.name + ' } from "@avrel/ui/' + component.slug + '/connected";',
+    "import { Connected" + component.name + ' } from "@avrel/ui/' + component.slug + '/connected";',
     'import "@avrel/ui/styles.css";',
     "",
     "export function ConnectedExample() {",
@@ -130,7 +130,11 @@ export function ComponentPlayground({ component }: { component: CatalogEntry }) 
             ) : null}
 
             {stageTab === "preview" ? (
-              <div className="segmented playground__viewports" role="group" aria-label="Viewport size">
+              <div
+                className="segmented playground__viewports"
+                role="group"
+                aria-label="Viewport size"
+              >
                 {(["desktop", "tablet", "mobile"] as const).map((vp) => (
                   <button
                     key={vp}

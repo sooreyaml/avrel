@@ -12,9 +12,7 @@
     "tailwind-merge",
     "unified"
   ],
-  "registryDependencies": [
-    "theme-provider"
-  ],
+  "registryDependencies": ["theme-provider"],
   "cssVars": [
     "--avrel-accent",
     "--avrel-accent-fg",
@@ -67,7 +65,5 @@
     "--avrel-text-xl",
     "--avrel-text-xs"
   ],
-  "peerDependencies": [
-    "@avrel/adapters"
-  ]
+  "peerDependencies": ["@avrel/adapters"]
 }

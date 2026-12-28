@@ -2,11 +2,7 @@
 
 import type { AvrelTheme, AvrelTokenName } from "@avrel/ui/controlled";
 import { useEffect, useRef, useState } from "react";
-import {
-  DEFAULT_THEME_SETTINGS,
-  exportThemeCss,
-  type ThemeSettings,
-} from "../lib/theme";
+import { DEFAULT_THEME_SETTINGS, exportThemeCss, type ThemeSettings } from "../lib/theme";
 import { CopyButtonInline } from "./code-snippet";
 
 const PRESETS: readonly { value: AvrelTheme; label: string }[] = [
@@ -64,8 +60,7 @@ export function ThemeCustomiser({
   }
 
   const hasCustom =
-    settings.theme !== DEFAULT_THEME_SETTINGS.theme ||
-    Object.keys(settings.tokens).length > 0;
+    settings.theme !== DEFAULT_THEME_SETTINGS.theme || Object.keys(settings.tokens).length > 0;
 
   return (
     <div className="theme-pop" ref={wrapRef}>

@@ -41,7 +41,11 @@ const DEMO_SCENARIOS: readonly DemoScenario[] = [
       "Checked github.get_diff on PR #482, inspected exponential backoff bounds in packages/adapters/src/sse.ts, and verified jitter prevents thundering-herd reconnects.",
     toolName: "github.get_diff",
     toolDurationMs: 280,
-    toolArgs: { repo: "sooreyaml/avrel", pull_number: 482, paths: ["packages/adapters/src/sse.ts"] },
+    toolArgs: {
+      repo: "sooreyaml/avrel",
+      pull_number: 482,
+      paths: ["packages/adapters/src/sse.ts"],
+    },
     toolOutput: { files_changed: 2, additions: 34, deletions: 9, unbounded_retry: true },
     answer:
       "Found an unbounded retry loop in `sse.ts` [1]. Cap the delay at `30_000ms` with full jitter [2]:\n\n```ts\nexport function nextRetryDelay(attempt: number): number {\n  const cap = Math.min(30_000, 500 * 2 ** attempt);\n  return Math.round(Math.random() * cap);\n}\n```",
@@ -65,7 +69,10 @@ const DEMO_SCENARIOS: readonly DemoScenario[] = [
       tool_name: "github.push_commit",
       title: "Push bounded backoff fix to PR #482?",
       description: "Commits the capped jitter helper to branch fix/retry-backoff and re-runs CI.",
-      args: { branch: "fix/retry-backoff", message: "fix(adapters): cap SSE retry backoff with full jitter" },
+      args: {
+        branch: "fix/retry-backoff",
+        message: "fix(adapters): cap SSE retry backoff with full jitter",
+      },
       editable_fields: ["message"],
     },
   },
@@ -110,7 +117,8 @@ const DEMO_SCENARIOS: readonly DemoScenario[] = [
   {
     id: "incident-triage",
     label: "Incident Triage",
-    userPrompt: "Checkout p99 latency spiked to 4.2s in eu-west-2. Diagnose and propose mitigation.",
+    userPrompt:
+      "Checkout p99 latency spiked to 4.2s in eu-west-2. Diagnose and propose mitigation.",
     toolCount: 3,
     durationMs: 1900,
     reasoning:
@@ -134,7 +142,8 @@ const DEMO_SCENARIOS: readonly DemoScenario[] = [
         index: 2,
         title: "Runbook: Checkout Pool Saturation",
         sourceUrl: "https://avrelkit.com/docs",
-        snippet: "Keep worker concurrency <= 20 per replica unless PgBouncer transaction pooling is enabled.",
+        snippet:
+          "Keep worker concurrency <= 20 per replica unless PgBouncer transaction pooling is enabled.",
       },
     ],
     approval: {
@@ -157,15 +166,13 @@ export function HeroAgentStage() {
   const scenario = DEMO_SCENARIOS.find((s) => s.id === activeTab) ?? DEMO_SCENARIOS[0]!;
   const isStreaming = visibleChars < scenario.answer.length;
 
+  const replayHero = () => {
+    setReplaySeed((n) => n + 1);
+    setVisibleChars(window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 9999 : 0);
+  };
+
   useEffect(() => {
-    const reduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced || replaySeed === 0) {
-      setVisibleChars(scenario.answer.length);
-      return;
-    }
-    setVisibleChars(0);
+    if (replaySeed === 0 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = window.setInterval(() => {
       setVisibleChars((prev) => {
         const next = prev + 8;
@@ -203,7 +210,7 @@ export function HeroAgentStage() {
               onClick={() => {
                 setActiveTab(s.id);
                 setActiveCitation(null);
-                setReplaySeed((n) => n + 1);
+                replayHero();
               }}
             >
               {s.label}
@@ -220,7 +227,7 @@ export function HeroAgentStage() {
               return next;
             });
             setActiveCitation(null);
-            setReplaySeed((n) => n + 1);
+            replayHero();
           }}
         >
           <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">

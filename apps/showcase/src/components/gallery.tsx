@@ -58,7 +58,12 @@ export function Gallery() {
           <span className="sr-only">Search components</span>
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <circle cx="7.25" cy="7.25" r="4.75" stroke="currentColor" strokeWidth="1.5" />
-            <path d="M10.75 10.75L13.75 13.75" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+            <path
+              d="M10.75 10.75L13.75 13.75"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+            />
           </svg>
           <input
             id="component-search"

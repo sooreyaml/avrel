@@ -40,7 +40,15 @@ export function HomeInstallPill({ command = "npx avrel init" }: { command?: stri
           </svg>
         ) : (
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1.5" stroke="currentColor" strokeWidth="1.4" />
+            <rect
+              x="5.5"
+              y="5.5"
+              width="7.5"
+              height="7.5"
+              rx="1.5"
+              stroke="currentColor"
+              strokeWidth="1.4"
+            />
             <path
               d="M10.5 5.5V4C10.5 3.17 9.83 2.5 9 2.5H4C3.17 2.5 2.5 3.17 2.5 4V9C2.5 9.83 3.17 10.5 4 10.5H5.5"
               stroke="currentColor"

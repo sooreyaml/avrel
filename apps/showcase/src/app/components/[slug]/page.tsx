@@ -38,7 +38,9 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
   return (
     <DocsLayout
       toc={toc}
-      prev={prev ? { href: "/components/" + prev.slug, label: prev.name, eyebrow: "Previous" } : null}
+      prev={
+        prev ? { href: "/components/" + prev.slug, label: prev.name, eyebrow: "Previous" } : null
+      }
       next={next ? { href: "/components/" + next.slug, label: next.name, eyebrow: "Next" } : null}
     >
       <article className="doc-article">
@@ -100,7 +102,10 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
           <h2 id="a11y-heading">Keyboard &amp; Accessibility</h2>
           <p className="doc-prose">{component.a11y}</p>
           <div className="doc-meta-links">
-            <a className="btn-chassis btn-chassis--outline btn-chassis--sm" href={"/r/" + component.slug + ".json"}>
+            <a
+              className="btn-chassis btn-chassis--outline btn-chassis--sm"
+              href={"/r/" + component.slug + ".json"}
+            >
               Registry JSON
             </a>
             {connected ? (

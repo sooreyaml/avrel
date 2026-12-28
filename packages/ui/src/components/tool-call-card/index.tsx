@@ -196,10 +196,17 @@ export const ToolCallCard = forwardRef<HTMLElement, ToolCallCardProps>(function 
             <ErrorBanner>{data.error}</ErrorBanner>
           </div>
         ) : null}
-        <CollapsibleContent className="avrel-panel-body avrel-tool-call-card__body" data-disclosure="">
+        <CollapsibleContent
+          className="avrel-panel-body avrel-tool-call-card__body"
+          data-disclosure=""
+        >
           <div className="avrel-panel-header avrel-tool-call-card__toolbar">
             {hasOutput ? (
-              <div className="avrel-tool-call-card__tabs" role="tablist" aria-label={`${name} payload view`}>
+              <div
+                className="avrel-tool-call-card__tabs"
+                role="tablist"
+                aria-label={`${name} payload view`}
+              >
                 {(["all", "request", "response"] as const).map((tab) => (
                   <button
                     key={tab}

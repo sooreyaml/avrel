@@ -11,8 +11,8 @@ export default function ComponentsPage() {
         <p className="eyebrow">Component gallery</p>
         <h1>Components</h1>
         <p className="lead">
-          Sixteen accessible React primitives for streaming chat, execution traces, human-in-the-loop
-          approvals, and rich surfaces.
+          Sixteen accessible React primitives for streaming chat, execution traces,
+          human-in-the-loop approvals, and rich surfaces.
         </p>
       </div>
       <Suspense fallback={<p className="muted">Loading components…</p>}>

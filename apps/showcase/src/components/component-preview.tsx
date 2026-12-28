@@ -26,14 +26,16 @@ const citations = [
     index: 1,
     title: "HTML Standard: Server-sent events",
     sourceUrl: "https://html.spec.whatwg.org/multipage/server-sent-events.html",
-    snippet: "Server-sent events deliver a resumable stream of updates over HTTP with Last-Event-ID.",
+    snippet:
+      "Server-sent events deliver a resumable stream of updates over HTTP with Last-Event-ID.",
   },
   {
     id: "preview-2",
     index: 2,
     title: "MDN: WebSockets API",
     sourceUrl: "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API",
-    snippet: "WebSockets provide full-duplex bidirectional communication over a persistent connection.",
+    snippet:
+      "WebSockets provide full-duplex bidirectional communication over a persistent connection.",
   },
 ];
 
@@ -65,6 +67,12 @@ const SAMPLE_DIFF = [
   " }",
 ].join("\n");
 
+const MINI_DIFF = [
+  "@@ -1,2 +1,2 @@",
+  "-return 500 * 2 ** attempt;",
+  "+return Math.min(30_000, delay);",
+].join("\n");
+
 export type PreviewState = "default" | "streaming" | "error";
 
 export function ComponentPreview({
@@ -81,19 +89,25 @@ export function ComponentPreview({
   const [notice, setNotice] = useState("");
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("one");
-  const [streamLen, setStreamLen] = useState(RICH_STREAMING_MARKDOWN.length);
+  const streamKey = slug + ":" + variant + ":" + previewState + ":" + replayKey;
+  const [previousStreamKey, setPreviousStreamKey] = useState(streamKey);
+  const shouldStream =
+    slug === "streaming-message" &&
+    variant !== "mini" &&
+    previewState !== "error" &&
+    !(replayKey === 0 && previewState === "default");
+  const [streamLen, setStreamLen] = useState(() =>
+    shouldStream ? 0 : RICH_STREAMING_MARKDOWN.length,
+  );
+  if (streamKey !== previousStreamKey) {
+    setPreviousStreamKey(streamKey);
+    if (slug === "streaming-message" && variant !== "mini") {
+      setStreamLen(shouldStream ? 0 : RICH_STREAMING_MARKDOWN.length);
+    }
+  }
 
   useEffect(() => {
-    if (slug !== "streaming-message" || variant === "mini") return;
-    if (previewState === "error") {
-      setStreamLen(RICH_STREAMING_MARKDOWN.length);
-      return;
-    }
-    if (replayKey === 0 && previewState === "default") {
-      setStreamLen(RICH_STREAMING_MARKDOWN.length);
-      return;
-    }
-    setStreamLen(0);
+    if (!shouldStream) return;
     const timer = window.setInterval(() => {
       setStreamLen((prev) => {
         const next = prev + 10;
@@ -105,7 +119,7 @@ export function ComponentPreview({
       });
     }, 22);
     return () => window.clearInterval(timer);
-  }, [slug, variant, previewState, replayKey]);
+  }, [shouldStream, streamKey]);
 
   const done = () => setNotice("Response recorded.");
   const isMini = variant === "mini";
@@ -146,7 +160,11 @@ export function ComponentPreview({
           content={RICH_STREAMING_MARKDOWN.slice(0, streamLen)}
           isStreaming={previewState === "streaming" || streamLen < RICH_STREAMING_MARKDOWN.length}
           citations={citations}
-          error={previewState === "error" ? "Stream interrupted before completion (502 Bad Gateway)." : null}
+          error={
+            previewState === "error"
+              ? "Stream interrupted before completion (502 Bad Gateway)."
+              : null
+          }
           {...(previewState === "error" ? { onRetry: () => setNotice("Retrying stream…") } : {})}
           onCitationClick={() => setOpen(true)}
         />
@@ -161,7 +179,7 @@ export function ComponentPreview({
               id: "2",
               role: "assistant",
               content:
-                "Added **resumable SSE/WS streaming**, Request/Response tool tabs, and YAML theming.",
+                "Added **resumable SSE/WS streaming**, Request/Response tool tabs, and customizable theming.",
             },
           ]}
         />
@@ -208,7 +226,12 @@ export function ComponentPreview({
           defaultView="request"
           call={{
             name: "github.get_diff",
-            status: previewState === "error" ? "error" : previewState === "streaming" ? "running" : "done",
+            status:
+              previewState === "error"
+                ? "error"
+                : previewState === "streaming"
+                  ? "running"
+                  : "done",
             args: { repo: "sooreyaml/avrel", pull_number: 482 },
             output:
               previewState === "error"
@@ -299,7 +322,7 @@ export function ComponentPreview({
               ? {
                   kind: "email",
                   subject: "Release update",
-                  recipients: ["team@yamlgroup.com"],
+                  recipients: ["team@avrelkit.com"],
                   content: "Avrel v1 is ready for final review.",
                 }
               : {
@@ -338,7 +361,7 @@ export function ComponentPreview({
               id: "diff",
               kind: "diff",
               title: "retry.ts",
-              content: SAMPLE_DIFF,
+              content: isMini ? MINI_DIFF : SAMPLE_DIFF,
               status: "complete",
             },
             {

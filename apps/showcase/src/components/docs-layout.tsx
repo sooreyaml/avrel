@@ -116,7 +116,12 @@ export function DocsLayout({
           onClick={() => setDrawerOpen((v) => !v)}
         >
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M2.5 4.5H13.5M2.5 8H13.5M2.5 11.5H13.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+            <path
+              d="M2.5 4.5H13.5M2.5 8H13.5M2.5 11.5H13.5"
+              stroke="currentColor"
+              strokeWidth="1.4"
+              strokeLinecap="round"
+            />
           </svg>
           {drawerOpen ? "Hide menu" : "Docs menu"}
         </button>

@@ -40,7 +40,11 @@ export default function DocsPage() {
   return (
     <DocsLayout
       toc={TOC}
-      next={{ href: "/components/streaming-message", label: "StreamingMessage", eyebrow: "Components" }}
+      next={{
+        href: "/components/streaming-message",
+        label: "StreamingMessage",
+        eyebrow: "Components",
+      }}
     >
       <article className="doc-article">
         <header className="doc-header">
@@ -53,7 +57,10 @@ export default function DocsPage() {
 
         <section className="docs-section" id="install">
           <h2>1. Install with npm</h2>
-          <CodeSnippet label="pnpm / npm" code="pnpm add @avrel/ui @avrel/adapters @avrel/protocol" />
+          <CodeSnippet
+            label="pnpm / npm"
+            code="pnpm add @avrel/ui @avrel/adapters @avrel/protocol"
+          />
         </section>
 
         <section className="docs-section" id="cli">
@@ -101,7 +108,7 @@ export default function DocsPage() {
         <section className="docs-section" id="theming">
           <h2>Theming</h2>
           <p className="doc-prose">
-            Avrel ships with <strong>Minimal</strong> (YAML light-first &amp; clean dark pair),{" "}
+            Avrel ships with <strong>Minimal</strong> (light-first with a clean dark pair),{" "}
             <strong>Studio</strong>, and <strong>Terminal</strong> presets. Open the palette icon in
             the top bar to live-edit tokens and copy the generated CSS.
           </p>

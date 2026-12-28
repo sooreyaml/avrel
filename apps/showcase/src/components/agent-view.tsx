@@ -19,10 +19,20 @@ import { ConnectedQuestionCard } from "@avrel/ui/question-card/connected";
 import { ConnectedReasoningBlock } from "@avrel/ui/reasoning-block/connected";
 import { ConnectedSubagentActivity } from "@avrel/ui/subagent-activity/connected";
 import { ConnectedToolCallCard } from "@avrel/ui/tool-call-card/connected";
-import { Button, ErrorBanner, Tabs, TabsContent, TabsList, TabsTrigger } from "@avrel/ui/primitives";
+import {
+  Button,
+  ErrorBanner,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@avrel/ui/primitives";
 import { useState } from "react";
 
-const RUN_LABELS: Record<AvrelRunStatus | "idle", { label: string; tone: "idle" | "live" | "ok" | "warn" | "error" }> = {
+const RUN_LABELS: Record<
+  AvrelRunStatus | "idle",
+  { label: string; tone: "idle" | "live" | "ok" | "warn" | "error" }
+> = {
   idle: { label: "Idle", tone: "idle" },
   pending: { label: "Pending", tone: "live" },
   running: { label: "Running", tone: "live" },
@@ -94,7 +104,8 @@ export function AgentView({
       <div className="agent-view__status">
         <span className={"ws-status-pill ws-status-pill--" + run.tone}>
           <span className={"status-dot status-dot--" + run.tone} aria-hidden="true" />
-          {run.label} · {mode === "replay" ? "Recorded trace" : TRANSPORT_LABELS[agent.transportStatus]}
+          {run.label} ·{" "}
+          {mode === "replay" ? "Recorded trace" : TRANSPORT_LABELS[agent.transportStatus]}
         </span>
         {mode === "live" &&
         (agent.transportStatus === "error" ||
