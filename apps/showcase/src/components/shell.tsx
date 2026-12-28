@@ -1,9 +1,12 @@
 "use client";
 
 import { ArrowUpRightIcon } from "@phosphor-icons/react/ArrowUpRight";
+import { BookOpenIcon } from "@phosphor-icons/react/BookOpen";
 import { GithubLogoIcon } from "@phosphor-icons/react/GithubLogo";
 import { ListIcon } from "@phosphor-icons/react/List";
 import { MoonIcon } from "@phosphor-icons/react/Moon";
+import { PlayCircleIcon } from "@phosphor-icons/react/PlayCircle";
+import { SquaresFourIcon } from "@phosphor-icons/react/SquaresFour";
 import { SunIcon } from "@phosphor-icons/react/Sun";
 import { XIcon } from "@phosphor-icons/react/X";
 import { ErrorBanner } from "@avrel/ui/primitives";
@@ -35,10 +38,9 @@ export function useShowcaseTheme() {
 }
 
 const NAV = [
-  { href: "/docs", label: "Docs" },
-  { href: "/components", label: "Components" },
-  { href: "/workspace", label: "Workspace" },
-  { href: "/protocol", label: "Protocol" },
+  { href: "/docs", label: "Docs", desc: "Guides, install, and the protocol", Icon: BookOpenIcon },
+  { href: "/components", label: "Components", desc: "All 16 primitives", Icon: SquaresFourIcon },
+  { href: "/demo", label: "Demo", desc: "Run a live agent scenario", Icon: PlayCircleIcon },
 ] as const;
 
 export function Shell({ children }: { children: ReactNode }) {
@@ -130,15 +132,6 @@ export function Shell({ children }: { children: ReactNode }) {
                       </Link>
                     );
                   })}
-                  <a
-                    href={storybookHref}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="site-nav__link site-nav__link--ext"
-                  >
-                    Storybook
-                    <ArrowUpRightIcon size={16} weight="regular" aria-hidden="true" />
-                  </a>
                 </nav>
               </div>
 
@@ -188,25 +181,43 @@ export function Shell({ children }: { children: ReactNode }) {
               <nav className="mobile-nav" aria-label="Mobile navigation">
                 {NAV.map((item) => {
                   const active = pathname.startsWith(item.href);
+                  const ItemIcon = item.Icon;
                   return (
                     <Link
                       key={item.href}
                       href={item.href}
-                      className="mobile-nav__link"
+                      className="mobile-nav__link mobile-nav__link--rich"
                       aria-current={active ? "page" : undefined}
+                      onClick={() => setMobileMenuOpen(false)}
                     >
-                      {item.label}
+                      <ItemIcon size={18} weight="regular" aria-hidden="true" />
+                      <span className="mobile-nav__copy">
+                        <span className="mobile-nav__title">{item.label}</span>
+                        <span className="mobile-nav__desc">{item.desc}</span>
+                      </span>
                     </Link>
                   );
                 })}
-                <a
-                  href={storybookHref}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mobile-nav__link"
-                >
-                  Storybook ↗
-                </a>
+                <div className="mobile-nav__secondary">
+                  <a
+                    href={storybookHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mobile-nav__ext"
+                  >
+                    Storybook
+                    <ArrowUpRightIcon size={13} weight="regular" aria-hidden="true" />
+                  </a>
+                  <a
+                    href="https://github.com/sooreyaml/avrel"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mobile-nav__ext"
+                  >
+                    GitHub
+                    <ArrowUpRightIcon size={13} weight="regular" aria-hidden="true" />
+                  </a>
+                </div>
               </nav>
             ) : null}
           </header>
@@ -215,7 +226,7 @@ export function Shell({ children }: { children: ReactNode }) {
             {configError ? (
               <div className="site-main__banner">
                 <ErrorBanner>
-                  Unable to load deployment settings. Replay mode is still available.
+                  Unable to load deployment settings. Offline demo mode is still available.
                 </ErrorBanner>
               </div>
             ) : null}
@@ -223,21 +234,49 @@ export function Shell({ children }: { children: ReactNode }) {
           </main>
 
           <footer className="site-footer">
-            <div className="site-footer__inner">
-              <div className="site-footer__brand">
-                <span className="site-header__mark site-header__mark--sm" aria-hidden="true">
-                  A
-                </span>
-                <span>Avrel · Open-source agentic UI kit</span>
+            <div className="site-footer__inner site-footer__inner--cols">
+              <div className="site-footer__brand-col">
+                <div className="site-footer__brand">
+                  <span className="site-header__mark site-header__mark--sm" aria-hidden="true">
+                    A
+                  </span>
+                  <span>Avrel · Open-source agentic UI kit</span>
+                </div>
+                <p className="site-footer__tagline">
+                  React primitives and a resumable streaming protocol for agent interfaces.
+                </p>
               </div>
-              <div className="site-footer__links">
-                <Link href="/docs">Docs</Link>
-                <Link href="/components">Components</Link>
-                <Link href="/workspace">Workspace</Link>
-                <a href="/r/index.json">Registry JSON</a>
-                <a href="https://github.com/sooreyaml/avrel" target="_blank" rel="noreferrer">
-                  GitHub
-                </a>
+              <div className="site-footer__cols">
+                <div className="site-footer__col">
+                  <p className="site-footer__heading">Product</p>
+                  <Link href="/docs">Docs</Link>
+                  <Link href="/components">Components</Link>
+                  <Link href="/demo">Demo</Link>
+                </div>
+                <div className="site-footer__col">
+                  <p className="site-footer__heading">Developers</p>
+                  <Link href="/docs/protocol">Protocol</Link>
+                  <a href="/r/index.json">Registry JSON</a>
+                  <a href={storybookHref} target="_blank" rel="noreferrer">
+                    Storybook
+                    <ArrowUpRightIcon size={12} weight="regular" aria-hidden="true" />
+                  </a>
+                </div>
+                <div className="site-footer__col">
+                  <p className="site-footer__heading">Community</p>
+                  <a href="https://github.com/sooreyaml/avrel" target="_blank" rel="noreferrer">
+                    GitHub
+                    <ArrowUpRightIcon size={12} weight="regular" aria-hidden="true" />
+                  </a>
+                  <a
+                    href="https://github.com/sooreyaml/avrel/releases"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Releases
+                    <ArrowUpRightIcon size={12} weight="regular" aria-hidden="true" />
+                  </a>
+                </div>
               </div>
             </div>
           </footer>

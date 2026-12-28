@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type MouseEvent } from "react";
 import { Icon } from "@avrel/ui/primitives";
 import { CodeBlock } from "@avrel/ui/streaming-message";
 
@@ -21,7 +21,8 @@ export function CopyButtonInline({
 }) {
   const [copied, setCopied] = useState(false);
 
-  async function handleCopy() {
+  async function handleCopy(event: MouseEvent<HTMLButtonElement>) {
+    event.stopPropagation();
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
@@ -34,7 +35,7 @@ export function CopyButtonInline({
   return (
     <button
       type="button"
-      onClick={() => void handleCopy()}
+      onClick={(event) => void handleCopy(event)}
       className={`copy-btn ${copied ? "copy-btn--copied" : ""} ${className}`.trim()}
       aria-label={copied ? "Copied to clipboard" : label}
     >

@@ -29,6 +29,13 @@ const config: NextConfig = {
     };
     return config;
   },
+  async redirects() {
+    return [
+      { source: "/workspace", destination: "/demo", permanent: true },
+      { source: "/workspace/:path*", destination: "/demo", permanent: true },
+      { source: "/protocol", destination: "/docs/protocol", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

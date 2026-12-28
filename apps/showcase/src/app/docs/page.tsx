@@ -8,7 +8,7 @@ import { pageMetadata } from "../../lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Documentation",
   description:
-    "Install @avrel/ui via npm or the shadcn-compatible CLI, connect SSE/WebSocket backends, customize themes, and self-host.",
+    "Install @avrel/ui via npm or the shadcn-compatible CLI, connect SSE/WebSocket backends, inspect the protocol, customize themes, and self-host.",
   path: "/docs",
 });
 
@@ -47,9 +47,9 @@ export default function DocsPage() {
     <DocsLayout
       toc={TOC}
       next={{
-        href: "/components/streaming-message",
-        label: "StreamingMessage",
-        eyebrow: "Components",
+        href: "/docs/protocol",
+        label: "Protocol",
+        eyebrow: "Get Started",
       }}
     >
       <article className="doc-article">
@@ -91,7 +91,12 @@ export default function DocsPage() {
           <h2>2. Render a connected agent</h2>
           <p className="doc-prose">
             Use <code>transport="ws"</code> to connect over WebSockets. Import from{" "}
-            <code>@avrel/ui/controlled</code> if you only need controlled components.
+            <code>@avrel/ui/controlled</code> if you only need controlled components. Explore every
+            canonical event in the{" "}
+            <Link className="inline-link" href="/docs/protocol">
+              Protocol reference
+            </Link>
+            .
           </p>
           <CodeSnippet label="TSX" language="tsx" code={connectedExample} />
         </section>
@@ -106,11 +111,20 @@ export default function DocsPage() {
             }
           />
           <p className="doc-prose">
-            Open the{" "}
-            <Link className="inline-link" href="/workspace">
-              workspace
+            Browse the live SSE and WebSocket backend examples in{" "}
+            <a
+              className="inline-link"
+              href="https://github.com/sooreyaml/avrel/tree/main/examples/backends"
+              target="_blank"
+              rel="noreferrer"
+            >
+              examples/backends on GitHub
+            </a>
+            , or try a guided run directly in the{" "}
+            <Link className="inline-link" href="/demo">
+              interactive Demo
             </Link>
-            , switch the header toggle to <strong>Live backend</strong>, and enter your backend URL.
+            .
           </p>
         </section>
 
@@ -127,7 +141,8 @@ export default function DocsPage() {
           <h2>Self-hosting</h2>
           <p className="doc-prose">
             The Showcase, Storybook, and optional FastAPI reference backend run as Docker containers
-            behind Coolify and Traefik. Replay mode works completely offline with zero API keys.
+            behind Coolify and Traefik. The browser Demo works completely offline with zero API
+            keys.
           </p>
         </section>
       </article>

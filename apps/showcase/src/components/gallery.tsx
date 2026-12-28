@@ -4,10 +4,10 @@ import { ArrowUpRightIcon } from "@phosphor-icons/react/ArrowUpRight";
 import { MagnifyingGlassIcon } from "@phosphor-icons/react/MagnifyingGlass";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useRef, type KeyboardEvent } from "react";
-import { COMPONENTS, LAYERS } from "../lib/catalog";
+import { COMPONENTS, LAYERS, type Layer } from "../lib/catalog";
 import { CopyButtonInline } from "./code-snippet";
 import { ComponentPreview } from "./component-preview";
+import { ComponentsShell, type CategoryFilter } from "./components-shell";
 
 const SUMMARIES: Record<string, string> = {
   "streaming-message": "Stream Markdown with highlighted code and citations.",
@@ -28,16 +28,17 @@ const SUMMARIES: Record<string, string> = {
   "theme-provider": "Apply themes, color modes, and density settings.",
 };
 
-const FILTERS = ["all", ...LAYERS] as const;
+function resolveLayer(raw: string | null): CategoryFilter {
+  if (!raw || raw === "all") return "all";
+  return (LAYERS as readonly string[]).includes(raw) ? (raw as Layer) : "all";
+}
 
 export function Gallery() {
   const params = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
   const query = params.get("q") ?? "";
-  const requested = params.get("layer") ?? "all";
-  const layer = (FILTERS as readonly string[]).includes(requested) ? requested : "all";
-  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const layer = resolveLayer(params.get("layer"));
 
   function update(key: string, value: string) {
     const next = new URLSearchParams(params.toString());
@@ -53,91 +54,42 @@ export function Gallery() {
     return matchesLayer && text.includes(query.trim().toLowerCase());
   });
 
-  function onTabKey(event: KeyboardEvent<HTMLButtonElement>, index: number) {
-    let next: number;
-    switch (event.key) {
-      case "ArrowRight":
-        next = (index + 1) % FILTERS.length;
-        break;
-      case "ArrowLeft":
-        next = (index - 1 + FILTERS.length) % FILTERS.length;
-        break;
-      case "Home":
-        next = 0;
-        break;
-      case "End":
-        next = FILTERS.length - 1;
-        break;
-      default:
-        return;
-    }
-    event.preventDefault();
-    const value = FILTERS[next];
-    if (value !== undefined) {
-      update("layer", value);
-      tabs.current[next]?.focus();
-    }
-  }
+  const heading = layer === "all" ? "All components" : layer;
+  const countInCategory =
+    layer === "all" ? COMPONENTS.length : COMPONENTS.filter((c) => c.layer === layer).length;
 
   return (
-    <div className="gallery">
-      <div className="gallery-toolbar">
-        <div className="filter-chips" role="tablist" aria-label="Filter by category">
-          {FILTERS.map((filter, index) => {
-            const count =
-              filter === "all"
-                ? COMPONENTS.length
-                : COMPONENTS.filter((c) => c.layer === filter).length;
-            const active = layer === filter;
-            return (
-              <button
-                key={filter}
-                ref={(element) => {
-                  tabs.current[index] = element;
-                }}
-                id={"gallery-tab-" + index}
-                type="button"
-                role="tab"
-                className="filter-chip"
-                aria-selected={active}
-                aria-controls="gallery-panel"
-                tabIndex={active ? 0 : -1}
-                data-active={active ? "true" : undefined}
-                onClick={() => update("layer", filter)}
-                onKeyDown={(event) => onTabKey(event, index)}
-              >
-                {filter === "all" ? "All" : filter}{" "}
-                <span className="filter-chip__count">({count})</span>
-              </button>
-            );
-          })}
+    <ComponentsShell activeLayer={layer} onSelectLayer={(next) => update("layer", next)}>
+      <div className="gallery">
+        <header className="gallery-header">
+          <p className="eyebrow">Components</p>
+          <h1>{heading}</h1>
+          <p className="lead">
+            {countInCategory} accessible React primitives for streaming chat, execution traces,
+            human-in-the-loop approvals, and rich surfaces. Select any card to open it.
+          </p>
+        </header>
+
+        <div className="gallery-toolbar">
+          <label className="gallery-search" htmlFor="component-search">
+            <span className="sr-only">Search components</span>
+            <MagnifyingGlassIcon size={16} weight="regular" aria-hidden="true" />
+            <input
+              id="component-search"
+              type="search"
+              value={query}
+              onChange={(e) => update("q", e.target.value)}
+              placeholder="Search components…"
+            />
+          </label>
+          <span className="gallery-count" role="status" aria-live="polite">
+            {filtered.length} of {COMPONENTS.length}
+          </span>
         </div>
 
-        <label className="gallery-search" htmlFor="component-search">
-          <span className="sr-only">Search components</span>
-          <MagnifyingGlassIcon size={16} weight="regular" aria-hidden="true" />
-          <input
-            id="component-search"
-            type="search"
-            value={query}
-            onChange={(e) => update("q", e.target.value)}
-            placeholder="Search components…"
-          />
-        </label>
-      </div>
-
-      <p className="sr-only" role="status">
-        Showing {filtered.length} of {COMPONENTS.length} components
-      </p>
-
-      <div
-        id="gallery-panel"
-        role="tabpanel"
-        aria-labelledby={"gallery-tab-" + FILTERS.findIndex((filter) => filter === layer)}
-      >
         {filtered.length === 0 ? (
           <div className="empty-state">
-            <p>No components match your filter.</p>
+            <p>No components match “{query || layer}”.</p>
             <button
               type="button"
               className="btn-chassis btn-chassis--grey"
@@ -150,11 +102,7 @@ export function Gallery() {
           <div className="gallery-grid">
             {filtered.map((c) => (
               <article className="gallery-card" key={c.slug} data-component={c.slug}>
-                <div
-                  className="gallery-card__stage"
-                  role="group"
-                  aria-label={c.name + " live preview"}
-                >
+                <div className="gallery-card__stage" aria-hidden="true" inert={true}>
                   <div className="gallery-card__stage-inner">
                     <ComponentPreview slug={c.slug} variant="mini" />
                   </div>
@@ -162,7 +110,9 @@ export function Gallery() {
                 <div className="gallery-card__body">
                   <div className="gallery-card__meta">
                     <h2 className="gallery-card__title">
-                      <Link href={"/components/" + c.slug}>{c.name}</Link>
+                      <Link href={"/components/" + c.slug} className="gallery-card__hit">
+                        {c.name}
+                      </Link>
                     </h2>
                     <span className="gallery-card__layer">{c.layer}</span>
                   </div>
@@ -176,20 +126,15 @@ export function Gallery() {
                     label="Copy CLI"
                     className="gallery-card__cli"
                   />
-                  <Link
-                    className="gallery-card__link"
-                    href={"/components/" + c.slug}
-                    aria-label={"Open " + c.name}
-                  >
-                    Open
-                    <ArrowUpRightIcon size={16} weight="regular" aria-hidden="true" />
-                  </Link>
+                  <span className="gallery-card__arrow" aria-hidden="true">
+                    <ArrowUpRightIcon size={16} weight="regular" />
+                  </span>
                 </div>
               </article>
             ))}
           </div>
         )}
       </div>
-    </div>
+    </ComponentsShell>
   );
 }

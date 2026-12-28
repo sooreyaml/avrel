@@ -135,7 +135,7 @@ const DEMO_SCENARIOS: readonly DemoScenario[] = [
         id: "i1",
         index: 1,
         title: "pg_stat_activity · checkout-primary",
-        sourceUrl: "https://avrelkit.com/protocol",
+        sourceUrl: "https://avrelkit.com/docs/protocol",
         snippet: "100/100 connections active; 42 queries waiting on pool checkout.",
       },
       {

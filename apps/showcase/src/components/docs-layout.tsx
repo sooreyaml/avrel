@@ -1,10 +1,11 @@
 "use client";
 
+import { ArrowUpRightIcon } from "@phosphor-icons/react/ArrowUpRight";
 import { ListIcon } from "@phosphor-icons/react/List";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
-import { COMPONENTS, LAYERS } from "../lib/catalog";
+import { useRuntimeConfig } from "./shell";
 
 export interface TocItem {
   id: string;
@@ -29,6 +30,8 @@ export function DocsLayout({
   next?: AdjacentLink | null;
 }) {
   const pathname = usePathname();
+  const config = useRuntimeConfig();
+  const storybookHref = config.storybookUrl || "https://storybook.avrelkit.com";
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   const sidebarContent = (
@@ -48,62 +51,72 @@ export function DocsLayout({
           </li>
           <li>
             <Link
-              href="/components"
+              href="/docs#install"
               className="docs-sidebar__link"
-              aria-current={pathname === "/components" ? "page" : undefined}
               onClick={() => setDrawerOpen(false)}
             >
-              All Components
+              Installation
             </Link>
           </li>
           <li>
             <Link
-              href="/workspace"
+              href="/docs#theming"
               className="docs-sidebar__link"
-              aria-current={pathname === "/workspace" ? "page" : undefined}
               onClick={() => setDrawerOpen(false)}
             >
-              Interactive Workspace
+              Theming
             </Link>
           </li>
           <li>
             <Link
-              href="/protocol"
+              href="/docs/protocol"
               className="docs-sidebar__link"
-              aria-current={pathname === "/protocol" ? "page" : undefined}
+              aria-current={pathname === "/docs/protocol" ? "page" : undefined}
               onClick={() => setDrawerOpen(false)}
             >
-              Protocol Explorer
+              Protocol
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/demo"
+              className="docs-sidebar__link"
+              aria-current={pathname === "/demo" ? "page" : undefined}
+              onClick={() => setDrawerOpen(false)}
+            >
+              Demo
             </Link>
           </li>
         </ul>
       </div>
 
-      {LAYERS.map((layer) => {
-        const layerItems = COMPONENTS.filter((c) => c.layer === layer);
-        return (
-          <div className="docs-sidebar__group" key={layer}>
-            <p className="docs-sidebar__heading">{layer}</p>
-            <ul className="docs-sidebar__list">
-              {layerItems.map((c) => {
-                const href = "/components/" + c.slug;
-                return (
-                  <li key={c.slug}>
-                    <Link
-                      href={href}
-                      className="docs-sidebar__link"
-                      aria-current={pathname === href ? "page" : undefined}
-                      onClick={() => setDrawerOpen(false)}
-                    >
-                      {c.name}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        );
-      })}
+      <div className="docs-sidebar__group">
+        <p className="docs-sidebar__heading">Reference</p>
+        <ul className="docs-sidebar__list">
+          <li>
+            <Link
+              href="/components"
+              className="docs-sidebar__link"
+              aria-current={pathname === "/components" ? "page" : undefined}
+              onClick={() => setDrawerOpen(false)}
+            >
+              Components
+            </Link>
+          </li>
+          <li>
+            <a
+              href={storybookHref}
+              target="_blank"
+              rel="noreferrer"
+              className="docs-sidebar__link docs-sidebar__link--ext"
+              onClick={() => setDrawerOpen(false)}
+            >
+              Storybook
+              <ArrowUpRightIcon size={13} weight="regular" aria-hidden="true" />
+            </a>
+          </li>
+        </ul>
+      </div>
     </div>
   );
 

@@ -3,19 +3,20 @@
 import { MagnifyingGlassIcon } from "@phosphor-icons/react/MagnifyingGlass";
 import { AVREL_EVENT_TYPES } from "@avrel/protocol";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { COMPONENTS } from "../lib/catalog";
-import { SCENARIOS, SCENARIO_IDS } from "../lib/scenarios";
+
+type SearchGroup = "Pages" | "Docs" | "Demo scenarios" | "Components" | "Protocol";
 
 interface SearchItem {
   id: string;
-  group: "Pages" | "Components" | "Scenarios" | "Protocol";
+  group: SearchGroup;
   title: string;
   subtitle: string;
   href: string;
 }
 
-const STATIC_PAGES: SearchItem[] = [
+const STATIC_ITEMS: SearchItem[] = [
   {
     id: "page-home",
     group: "Pages",
@@ -24,32 +25,67 @@ const STATIC_PAGES: SearchItem[] = [
     href: "/",
   },
   {
-    id: "page-docs",
-    group: "Pages",
-    title: "Documentation",
-    subtitle: "Install, connected setup, theming, and self-hosting",
-    href: "/docs",
-  },
-  {
     id: "page-components",
     group: "Pages",
-    title: "Components Gallery",
+    title: "Components",
     subtitle: "Browse all 16 agentic UI components",
     href: "/components",
   },
   {
-    id: "page-workspace",
+    id: "page-demo",
     group: "Pages",
-    title: "Workspace",
-    subtitle: "Interactive replay & live backend workbench",
-    href: "/workspace",
+    title: "Demo",
+    subtitle: "Pick a scenario and watch an agent run",
+    href: "/demo",
   },
   {
-    id: "page-protocol",
-    group: "Pages",
-    title: "Protocol Explorer",
+    id: "doc-intro",
+    group: "Docs",
+    title: "Introduction",
+    subtitle: "What Avrel is and how it fits together",
+    href: "/docs",
+  },
+  {
+    id: "doc-install",
+    group: "Docs",
+    title: "Installation",
+    subtitle: "npm, CLI, and shadcn-compatible registry setup",
+    href: "/docs#install",
+  },
+  {
+    id: "doc-protocol",
+    group: "Docs",
+    title: "Protocol",
     subtitle: "Avrel v1 streaming events, SSE & WebSocket",
-    href: "/protocol",
+    href: "/docs/protocol",
+  },
+  {
+    id: "doc-theming",
+    group: "Docs",
+    title: "Theming",
+    subtitle: "Tokens, modes, presets, and density",
+    href: "/docs#theming",
+  },
+  {
+    id: "demo-code-review",
+    group: "Demo scenarios",
+    title: "Code review agent",
+    subtitle: "Reviews PR #482, finds a retry bug, asks before pushing a fix",
+    href: "/demo?scenario=code-review",
+  },
+  {
+    id: "demo-research",
+    group: "Demo scenarios",
+    title: "Research agent",
+    subtitle: "Searches sources, cites them, asks before publishing a brief",
+    href: "/demo?scenario=research",
+  },
+  {
+    id: "demo-email-triage",
+    group: "Demo scenarios",
+    title: "Email triage",
+    subtitle: "Sorts the inbox, drafts replies, asks before sending",
+    href: "/demo?scenario=email-triage",
   },
 ];
 
@@ -68,21 +104,14 @@ export function CommandSearch() {
       subtitle: `${c.layer} · ${c.description}`,
       href: "/components/" + c.slug,
     }));
-    const scenarioItems: SearchItem[] = SCENARIO_IDS.map((id) => ({
-      id: "scen-" + id,
-      group: "Scenarios",
-      title: SCENARIOS[id].title,
-      subtitle: SCENARIOS[id].description,
-      href: "/workspace?scenario=" + id,
-    }));
     const protoItems: SearchItem[] = AVREL_EVENT_TYPES.slice(0, 12).map((evt) => ({
       id: "evt-" + evt,
       group: "Protocol",
       title: evt,
       subtitle: "Avrel v1 canonical protocol event",
-      href: "/protocol#events",
+      href: "/docs/protocol#events",
     }));
-    return [...STATIC_PAGES, ...compItems, ...scenarioItems, ...protoItems];
+    return [...STATIC_ITEMS, ...compItems, ...protoItems];
   }, []);
 
   const filtered = useMemo(() => {
@@ -92,7 +121,7 @@ export function CommandSearch() {
       .filter((item) =>
         (item.title + " " + item.subtitle + " " + item.group).toLowerCase().includes(q),
       )
-      .slice(0, 14);
+      .slice(0, 16);
   }, [items, query]);
 
   useEffect(() => {
@@ -135,7 +164,7 @@ export function CommandSearch() {
         type="button"
         className="cmd-trigger"
         onClick={() => setOpen(true)}
-        aria-label="Search documentation and components (Command K)"
+        aria-label="Search documentation, components, and demo (Command K)"
       >
         <MagnifyingGlassIcon size={16} weight="regular" aria-hidden="true" />
         <span className="cmd-trigger__text">Search…</span>
@@ -150,14 +179,19 @@ export function CommandSearch() {
             if (e.target === e.currentTarget) setOpen(false);
           }}
         >
-          <div className="cmd-dialog" role="dialog" aria-modal="true" aria-label="Search Avrel">
+          <div
+            className="cmd-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Search documentation, components, and demo"
+          >
             <div className="cmd-dialog__input-row">
               <MagnifyingGlassIcon size={16} weight="regular" aria-hidden="true" />
               <input
                 ref={inputRef}
                 type="search"
                 className="cmd-dialog__input"
-                placeholder="Search components, docs, scenarios, protocol events…"
+                placeholder="Search docs, components, demo…"
                 value={query}
                 onChange={(e) => {
                   setQuery(e.target.value);
@@ -189,24 +223,33 @@ export function CommandSearch() {
               {filtered.length === 0 ? (
                 <p className="cmd-dialog__empty">No matches for “{query}”.</p>
               ) : (
-                filtered.map((item, idx) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    role="option"
-                    aria-selected={idx === activeIndex}
-                    data-active={idx === activeIndex ? "true" : undefined}
-                    className="cmd-dialog__item"
-                    onMouseEnter={() => setActiveIndex(idx)}
-                    onClick={() => navigate(item.href)}
-                  >
-                    <span className="cmd-dialog__item-main">
-                      <span className="cmd-dialog__item-title">{item.title}</span>
-                      <span className="cmd-dialog__item-sub">{item.subtitle}</span>
-                    </span>
-                    <span className="cmd-dialog__item-group">{item.group}</span>
-                  </button>
-                ))
+                filtered.map((item, idx) => {
+                  const prevGroup = idx > 0 ? filtered[idx - 1]?.group : null;
+                  const showGroup = item.group !== prevGroup;
+                  return (
+                    <Fragment key={item.id}>
+                      {showGroup ? (
+                        <p className="cmd-dialog__group-label" role="presentation">
+                          {item.group}
+                        </p>
+                      ) : null}
+                      <button
+                        type="button"
+                        role="option"
+                        aria-selected={idx === activeIndex}
+                        data-active={idx === activeIndex ? "true" : undefined}
+                        className="cmd-dialog__item"
+                        onMouseEnter={() => setActiveIndex(idx)}
+                        onClick={() => navigate(item.href)}
+                      >
+                        <span className="cmd-dialog__item-main">
+                          <span className="cmd-dialog__item-title">{item.title}</span>
+                          <span className="cmd-dialog__item-sub">{item.subtitle}</span>
+                        </span>
+                      </button>
+                    </Fragment>
+                  );
+                })
               )}
             </div>
           </div>

@@ -1,6 +1,11 @@
+import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowUpRight";
+import { PlayIcon } from "@phosphor-icons/react/dist/ssr/Play";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ComponentPreview } from "../components/component-preview";
+import { HeroAgentStage } from "../components/hero-agent-stage";
+import { HomeInstallPill } from "../components/home-install";
+import { COMPONENTS, type ComponentSlug } from "../lib/catalog";
 import { getAvrelRelease } from "../lib/release";
 import { pageMetadata } from "../lib/seo";
 
@@ -11,9 +16,6 @@ export const metadata: Metadata = pageMetadata({
   path: "/",
   absoluteTitle: true,
 });
-import { HeroAgentStage } from "../components/hero-agent-stage";
-import { HomeInstallPill } from "../components/home-install";
-import { COMPONENTS, type ComponentSlug } from "../lib/catalog";
 
 const FEATURED_SLUGS: readonly ComponentSlug[] = [
   "streaming-message",
@@ -52,8 +54,9 @@ export default function HomePage() {
             <Link className="btn-chassis btn-chassis--primary btn-chassis--lg" href="/components">
               Browse components
             </Link>
-            <Link className="btn-chassis btn-chassis--grey btn-chassis--lg" href="/workspace">
-              Open workspace
+            <Link className="btn-chassis btn-chassis--grey btn-chassis--lg" href="/demo">
+              <PlayIcon size={14} weight="fill" aria-hidden="true" />
+              Try the demo
             </Link>
           </div>
 
@@ -80,18 +83,27 @@ export default function HomePage() {
 
         <div className="showcase-grid">
           {featured.map((c) => (
-            <article className="gallery-card" key={c.slug}>
-              <div className="gallery-card__stage">
+            <article className="gallery-card" key={c.slug} data-component={c.slug}>
+              <div className="gallery-card__stage" aria-hidden="true" inert={true}>
                 <div className="gallery-card__stage-inner">
                   <ComponentPreview slug={c.slug} variant="mini" />
                 </div>
               </div>
               <div className="gallery-card__body">
-                <span className="gallery-card__layer">{c.layer}</span>
-                <h3 className="gallery-card__title">
-                  <Link href={"/components/" + c.slug}>{c.name}</Link>
-                </h3>
+                <div className="gallery-card__meta">
+                  <h3 className="gallery-card__title">
+                    <Link href={"/components/" + c.slug} className="gallery-card__hit">
+                      {c.name}
+                    </Link>
+                  </h3>
+                  <span className="gallery-card__layer">{c.layer}</span>
+                </div>
                 <p className="gallery-card__desc">{c.description}</p>
+              </div>
+              <div className="gallery-card__footer gallery-card__footer--home">
+                <span className="gallery-card__arrow" aria-hidden="true">
+                  <ArrowUpRightIcon size={16} weight="regular" />
+                </span>
               </div>
             </article>
           ))}
@@ -138,7 +150,7 @@ export default function HomePage() {
               Stream tokens, tool calls, reasoning traces, and human-in-the-loop approvals over
               resumable SSE + POST or full-duplex WebSockets.
             </p>
-            <Link className="arch-card__link" href="/protocol">
+            <Link className="arch-card__link" href="/docs/protocol">
               Protocol explorer →
             </Link>
           </article>

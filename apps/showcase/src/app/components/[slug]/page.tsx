@@ -1,9 +1,10 @@
+import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowUpRight";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { InstallSnippets } from "../../../components/code-snippet";
+import { CopyButtonInline, InstallSnippets } from "../../../components/code-snippet";
 import { ComponentPlayground } from "../../../components/component-playground";
-import { DocsLayout } from "../../../components/docs-layout";
+import { ComponentsShell, StorybookDetailLink } from "../../../components/components-shell";
 import { COMPONENTS, findComponent, getAdjacentComponents } from "../../../lib/catalog";
 import { pageMetadata } from "../../../lib/seo";
 
@@ -33,45 +34,53 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
 
   const connected = component.slug !== "theme-provider";
   const { prev, next } = getAdjacentComponents(component.slug);
-
-  const toc = [
-    { id: "install", label: "Installation" },
-    { id: "preview-heading", label: "Interactive preview" },
-    { id: "usage", label: "Usage" },
-    { id: "api", label: "Props API" },
-    { id: "accessibility", label: "Accessibility" },
-  ];
+  const related = COMPONENTS.filter(
+    (c) => c.layer === component.layer && c.slug !== component.slug,
+  );
 
   return (
-    <DocsLayout
-      toc={toc}
-      prev={
-        prev ? { href: "/components/" + prev.slug, label: prev.name, eyebrow: "Previous" } : null
-      }
-      next={next ? { href: "/components/" + next.slug, label: next.name, eyebrow: "Next" } : null}
+    <ComponentsShell
+      activeLayer={component.layer}
+      activeSlug={component.slug}
+      activeName={component.name}
     >
-      <article className="doc-article">
+      <article className="doc-article detail-article">
         <nav className="breadcrumb" aria-label="Breadcrumb">
           <Link href="/components">Components</Link>
           <span aria-hidden="true">/</span>
-          <span>{component.layer}</span>
+          <Link href={"/components?layer=" + encodeURIComponent(component.layer)}>
+            {component.layer}
+          </Link>
           <span aria-hidden="true">/</span>
           <span aria-current="page">{component.name}</span>
         </nav>
 
-        <header className="doc-header">
-          <h1>{component.name}</h1>
-          <p className="doc-header__lead">{component.description}</p>
+        <header className="doc-header detail-header">
+          <div className="detail-header__row">
+            <div className="detail-header__copy">
+              <h1>{component.name}</h1>
+              <p className="doc-header__lead">{component.description}</p>
+            </div>
+            <div className="detail-header__actions">
+              <CopyButtonInline
+                text={"npx avrel add " + component.slug}
+                label="Copy CLI"
+                className="detail-header__cli"
+              />
+              <StorybookDetailLink slug={component.slug} />
+            </div>
+          </div>
         </header>
 
-        <section className="docs-section" id="install" aria-labelledby="install-heading">
-          <h2 id="install-heading" className="sr-only">
-            Installation
-          </h2>
-          <InstallSnippets slug={component.slug} />
-        </section>
-
-        <ComponentPlayground component={component} />
+        <ComponentPlayground
+          component={component}
+          installSlot={
+            <section className="docs-section" id="install" aria-labelledby="install-heading">
+              <h2 id="install-heading">Installation</h2>
+              <InstallSnippets slug={component.slug} />
+            </section>
+          }
+        />
 
         <section className="docs-section" id="api" aria-labelledby="api-heading">
           <h2 id="api-heading">Props API</h2>
@@ -125,7 +134,48 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
             ) : null}
           </div>
         </section>
+
+        {related.length > 0 ? (
+          <section className="docs-section" id="related" aria-labelledby="related-heading">
+            <h2 id="related-heading">Related in {component.layer}</h2>
+            <div className="related-grid">
+              {related.map((item) => (
+                <Link key={item.slug} href={"/components/" + item.slug} className="related-card">
+                  <span className="related-card__head">
+                    <span className="related-card__name">{item.name}</span>
+                    <ArrowUpRightIcon size={15} weight="regular" aria-hidden="true" />
+                  </span>
+                  <span className="related-card__desc">{item.description}</span>
+                </Link>
+              ))}
+            </div>
+          </section>
+        ) : null}
+
+        {prev || next ? (
+          <nav className="docs-pager" aria-label="Adjacent components">
+            {prev ? (
+              <Link href={"/components/" + prev.slug} className="docs-pager__card">
+                <span className="docs-pager__eyebrow">← Previous</span>
+                <span className="docs-pager__label">{prev.name}</span>
+              </Link>
+            ) : (
+              <div />
+            )}
+            {next ? (
+              <Link
+                href={"/components/" + next.slug}
+                className="docs-pager__card docs-pager__card--next"
+              >
+                <span className="docs-pager__eyebrow">Next →</span>
+                <span className="docs-pager__label">{next.name}</span>
+              </Link>
+            ) : (
+              <div />
+            )}
+          </nav>
+        ) : null}
       </article>
-    </DocsLayout>
+    </ComponentsShell>
   );
 }

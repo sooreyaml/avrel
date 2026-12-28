@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import type { CatalogEntry } from "../lib/catalog";
 import { CodeSnippet, CopyButtonInline } from "./code-snippet";
 import { ComponentPreview, type PreviewState } from "./component-preview";
@@ -16,7 +16,13 @@ const STATE_SUPPORTED = new Set([
   "connector-status-bar",
 ]);
 
-export function ComponentPlayground({ component }: { component: CatalogEntry }) {
+export function ComponentPlayground({
+  component,
+  installSlot,
+}: {
+  component: CatalogEntry;
+  installSlot?: ReactNode;
+}) {
   const [stageTab, setStageTab] = useState<StageTab>("preview");
   const [viewport, setViewport] = useState<Viewport>("desktop");
   const [previewState, setPreviewState] = useState<PreviewState>("default");
@@ -171,6 +177,8 @@ export function ComponentPlayground({ component }: { component: CatalogEntry }) 
           </div>
         )}
       </section>
+
+      {installSlot}
 
       <section className="docs-section" id="usage" aria-labelledby="usage-heading">
         <div className="docs-section__row">
