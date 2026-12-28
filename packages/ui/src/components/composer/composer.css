@@ -35,9 +35,12 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.avrel-composer__chip {
+.avrel-composer__attachment {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
@@ -49,21 +52,13 @@
   font-size: var(--avrel-text-xs);
 }
 
-.avrel-composer__chip[data-status="error"] {
+.avrel-composer__attachment[data-status="error"] {
   border-color: var(--avrel-status-error-border);
   background: var(--avrel-status-error-bg);
   color: var(--avrel-status-error);
 }
 
-.avrel-composer__thumb {
-  width: 1.5rem;
-  height: 1.5rem;
-  flex: none;
-  border-radius: 0.375rem;
-  object-fit: cover;
-}
-
-.avrel-composer__chip-name {
+.avrel-composer__attachment-name {
   min-width: 0;
   max-width: 12rem;
   overflow: hidden;
@@ -72,29 +67,25 @@
   font-weight: var(--avrel-font-medium);
 }
 
-.avrel-composer__chip-meta {
+.avrel-composer__attachment-meta {
   color: var(--avrel-fg-subtle);
   font-family: var(--avrel-font-mono);
   font-size: 0.6875rem;
   font-variant-numeric: tabular-nums;
 }
 
-.avrel-composer__chip-remove {
-  width: 1.5rem;
-  min-width: 1.5rem;
-  min-height: 1.5rem;
-  height: 1.5rem;
-}
-
-.avrel-composer__input {
+/* Seamless, borderless, transparent textarea inside the floating 24px container. */
+.avrel-composer .avrel-composer__textarea {
   display: block;
   width: 100%;
   min-width: 0;
   min-height: 3.25rem;
   max-height: var(--avrel-composer-max-height);
-  padding: 0.125rem 0.125rem;
+  padding: 0.125rem;
   border: 0;
+  border-radius: 0;
   background: transparent;
+  box-shadow: none;
   color: var(--avrel-fg);
   font-family: var(--avrel-font-body);
   font-size: var(--avrel-text-prose);
@@ -103,21 +94,29 @@
   overflow-y: auto;
 }
 
-.avrel-composer__input:focus {
+.avrel-composer .avrel-composer__textarea:hover:not(:disabled),
+.avrel-composer .avrel-composer__textarea:focus,
+.avrel-composer .avrel-composer__textarea:focus-visible {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
   outline: none;
 }
 
-.avrel-composer__input::placeholder {
+.avrel-composer .avrel-composer__textarea::placeholder {
   color: var(--avrel-fg-subtle);
   opacity: 1;
 }
 
-.avrel-composer__bar {
+/* Single horizontal footer row: tools on left, hint + circular send button pinned right. */
+.avrel-composer__toolbar {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--avrel-space-2);
+  gap: 0.5rem;
+  width: 100%;
+  min-width: 0;
   padding-top: 0.125rem;
 }
 
@@ -126,6 +125,12 @@
   display: flex;
   align-items: center;
   gap: 0.375rem;
+  min-width: 0;
+}
+
+.avrel-composer__actions {
+  margin-inline-start: auto;
+  flex: none;
 }
 
 .avrel-composer__actions .avrel-button[data-variant="primary"],
@@ -141,10 +146,21 @@
   color: var(--avrel-fg-subtle);
   font-family: var(--avrel-font-meta);
   font-size: 0.6875rem;
+  white-space: nowrap;
   margin-inline-end: 0.25rem;
 }
 
+.avrel-composer__drop {
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--avrel-radius-md);
+  background: var(--avrel-surface);
+  color: var(--avrel-fg-muted);
+  font-size: var(--avrel-text-xs);
+  text-align: center;
+}
+
 .avrel-composer__file,
+.avrel-composer__file-input,
 .avrel-composer input[type="file"] {
   position: absolute;
   width: 1px;

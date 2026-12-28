@@ -67,12 +67,6 @@ const SAMPLE_DIFF = [
   " }",
 ].join("\n");
 
-const MINI_DIFF = [
-  "@@ -1,2 +1,2 @@",
-  "-return 500 * 2 ** attempt;",
-  "+return Math.min(30_000, delay);",
-].join("\n");
-
 export type PreviewState = "default" | "streaming" | "error";
 
 export function ComponentPreview({
@@ -441,7 +435,22 @@ export function ComponentPreview({
       );
       break;
     case "artifact-pane":
-      content = (
+      content = isMini ? (
+        <ArtifactPane
+          resizable={false}
+          artifacts={[
+            {
+              id: "code",
+              kind: "code",
+              language: "ts",
+              title: "retry.ts",
+              content:
+                "export function nextRetryDelay(attempt: number) {\n  const cap = Math.min(30_000, 500 * 2 ** attempt);\n  return Math.round(Math.random() * cap);\n}",
+              status: "complete",
+            },
+          ]}
+        />
+      ) : (
         <ArtifactPane
           resizable={false}
           artifacts={[
@@ -449,7 +458,7 @@ export function ComponentPreview({
               id: "diff",
               kind: "diff",
               title: "retry.ts",
-              content: isMini ? MINI_DIFF : SAMPLE_DIFF,
+              content: SAMPLE_DIFF,
               status: "complete",
             },
             {
