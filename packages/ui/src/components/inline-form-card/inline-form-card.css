@@ -1,17 +1,31 @@
+.avrel-inline-form-card__select-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.avrel-inline-form-card__select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-inline-end: 2.25rem;
+  cursor: pointer;
+}
+
+.avrel-inline-form-card__select-chevron {
+  position: absolute;
+  right: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  color: var(--avrel-fg-subtle);
+  pointer-events: none;
+}
+
 .avrel-inline-form-card__array-item {
   display: flex;
   align-items: center;
-  gap: var(--avrel-space-2);
-  min-width: 0;
+  gap: 0.5rem;
 }
+
 .avrel-inline-form-card__summary-item {
   display: contents;
-}
-.avrel-inline-form-card__array-item > input {
-  flex: 1 1 0;
-  min-width: 0;
-}
-.avrel-inline-form-card__array-item > button {
-  flex: none;
-  white-space: nowrap;
 }

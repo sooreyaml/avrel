@@ -1,5 +1,7 @@
 "use client";
 
+import { Icon } from "../../primitives/icons.js";
+
 import { useId, useState, type ReactElement } from "react";
 
 import { isRecord, put } from "../../lib/interaction.js";
@@ -227,7 +229,12 @@ function JsonNode({
         }}
       >
         <span className="avrel-json-tree__chevron" aria-hidden="true">
-          {open ? "▾" : "▸"}
+          <Icon
+            name="chevronRight"
+            size={12}
+            className="avrel-chevron"
+            data-open={open ? "true" : undefined}
+          />
         </span>
         {prefix}
         <span className="avrel-json-tree__count">{summary}</span>

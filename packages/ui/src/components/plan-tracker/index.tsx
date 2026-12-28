@@ -10,7 +10,8 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "../../primitives/collapsible.js";
-import { panelClass } from "../../primitives/surface.js";
+import { cn } from "../../lib/cn.js";
+import { Icon, type IconName } from "../../primitives/icons.js";
 
 export type AvrelPlanStep = PlanStep;
 
@@ -23,12 +24,12 @@ export interface PlanTrackerProps extends AvrelElementProps {
   showProgressBar?: boolean;
 }
 
-const STEP: Record<AvrelPlanStep["status"], { label: string; icon: string }> = {
-  pending: { label: "Pending", icon: "○" },
-  active: { label: "In progress", icon: "●" },
-  done: { label: "Completed", icon: "✓" },
-  skipped: { label: "Skipped", icon: "–" },
-  failed: { label: "Failed", icon: "!" },
+const STEP: Record<AvrelPlanStep["status"], { label: string; icon: IconName }> = {
+  pending: { label: "Pending", icon: "circle" },
+  active: { label: "In progress", icon: "circle" },
+  done: { label: "Completed", icon: "checkCircle" },
+  skipped: { label: "Skipped", icon: "circle" },
+  failed: { label: "Failed", icon: "xCircle" },
 };
 
 /** Done and skipped steps are settled; skipped steps count toward overall progress. */
@@ -72,22 +73,6 @@ export const PlanTracker = forwardRef<HTMLElement, PlanTrackerProps>(function Pl
 
   const body = (
     <div className="avrel-panel-body" {...(collapsible ? { "data-disclosure": "" } : {})}>
-      {showProgressBar ? (
-        <div
-          className="avrel-plan-tracker__progress"
-          role="progressbar"
-          aria-label={`${title} progress`}
-          aria-valuemin={0}
-          aria-valuemax={Math.max(1, progress.total)}
-          aria-valuenow={progress.settled}
-          aria-valuetext={summary}
-        >
-          <div
-            className="avrel-plan-tracker__progress-fill"
-            style={{ width: `${progress.percent}%` }}
-          />
-        </div>
-      ) : null}
       {steps.length === 0 ? (
         <p className="avrel-panel-text">No steps yet.</p>
       ) : (
@@ -101,12 +86,27 @@ export const PlanTracker = forwardRef<HTMLElement, PlanTrackerProps>(function Pl
                 data-status={step.status}
                 aria-current={step.status === "active" ? "step" : undefined}
               >
-                <span className="avrel-plan-tracker__icon" aria-hidden="true">
-                  {meta.icon}
+                <span
+                  className="avrel-plan-tracker__icon"
+                  data-status={step.status}
+                  aria-hidden="true"
+                >
+                  {step.status === "active" ? (
+                    <span className="avrel-spinner" />
+                  ) : (
+                    <Icon name={meta.icon} size={16} />
+                  )}
                 </span>
                 <div className="avrel-plan-tracker__content">
-                  <span className="avrel-plan-tracker__step-title">{step.title}</span>
-                  <span className="avrel-plan-tracker__status">{meta.label}</span>
+                  <span
+                    className={cn(
+                      "avrel-plan-tracker__step-title",
+                      step.status === "active" && "avrel-shimmer",
+                    )}
+                  >
+                    {step.title}
+                  </span>
+                  <span className="avrel-visually-hidden">{meta.label}</span>
                   {step.detail ? (
                     <span className="avrel-plan-tracker__detail">{step.detail}</span>
                   ) : null}
@@ -119,12 +119,58 @@ export const PlanTracker = forwardRef<HTMLElement, PlanTrackerProps>(function Pl
     </div>
   );
 
+  const circumference = 2 * Math.PI * 6;
+  const dashOffset = circumference * (1 - progress.percent / 100);
   const heading = (
     <>
-      <span id={id} className="avrel-panel-title">
+      {showProgressBar ? (
+        <span
+          className="avrel-plan-tracker__ring"
+          role="progressbar"
+          aria-label={`${title} progress`}
+          aria-valuemin={0}
+          aria-valuemax={Math.max(1, progress.total)}
+          aria-valuenow={progress.settled}
+          aria-valuetext={summary}
+        >
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+            <circle
+              cx="8"
+              cy="8"
+              r="6"
+              fill="none"
+              stroke="var(--avrel-hairline-strong)"
+              strokeWidth="2"
+            />
+            <circle
+              cx="8"
+              cy="8"
+              r="6"
+              fill="none"
+              stroke="var(--avrel-fg)"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeDasharray={circumference}
+              strokeDashoffset={dashOffset}
+              transform="rotate(-90 8 8)"
+            />
+          </svg>
+        </span>
+      ) : null}
+      <span id={id} className="avrel-plan-tracker__title">
         {title}
       </span>
-      <span className="avrel-plan-tracker__summary">{summary}</span>
+      <span className="avrel-plan-tracker__summary">
+        {progress.total > 0 ? `${progress.done}/${progress.total}` : summary}
+      </span>
+      {collapsible ? (
+        <Icon
+          name="chevronRight"
+          size={14}
+          className="avrel-chevron"
+          data-open={open ? "true" : undefined}
+        />
+      ) : null}
     </>
   );
 
@@ -133,19 +179,21 @@ export const PlanTracker = forwardRef<HTMLElement, PlanTrackerProps>(function Pl
       {...rest}
       ref={ref}
       aria-labelledby={rest["aria-labelledby"] ?? id}
-      className={panelClass("plan-tracker", className)}
+      className={cn("avrel-plan-tracker", className)}
       data-avrel-component="plan-tracker"
       data-state={state}
       data-orientation={orientation}
     >
       {collapsible ? (
         <Collapsible open={open} onOpenChange={setOpen}>
-          <CollapsibleTrigger className="avrel-panel-trigger">{heading}</CollapsibleTrigger>
+          <CollapsibleTrigger className="avrel-plan-tracker__header-trigger">
+            {heading}
+          </CollapsibleTrigger>
           <CollapsibleContent>{body}</CollapsibleContent>
         </Collapsible>
       ) : (
         <>
-          <div className="avrel-panel-header">{heading}</div>
+          <div className="avrel-plan-tracker__header">{heading}</div>
           {body}
         </>
       )}

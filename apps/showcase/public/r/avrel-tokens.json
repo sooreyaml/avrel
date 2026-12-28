@@ -10,7 +10,7 @@
   "files": [
     {
       "path": "packages/ui/src/tokens/base.css",
-      "content": "/* Shared Avrel tokens. Palette values live exclusively in src/themes/. */\n:root,\n[data-avrel-theme],\n[data-avrel-preset] {\n  --avrel-duration-fast: 140ms;\n  --avrel-duration-normal: 220ms;\n  --avrel-duration-caret: 1s;\n  --avrel-easing: cubic-bezier(0.22, 1, 0.36, 1);\n\n  --avrel-space-1: 0.25rem;\n  --avrel-space-2: 0.5rem;\n  --avrel-space-3: 0.75rem;\n  --avrel-space-4: 1rem;\n  --avrel-space-5: 1.25rem;\n  --avrel-space-6: 1.5rem;\n  --avrel-space-8: 2rem;\n\n  --avrel-text-xs: 0.75rem;\n  --avrel-text-sm: 0.875rem;\n  --avrel-text-md: 1rem;\n  --avrel-text-lg: 1.125rem;\n  --avrel-text-xl: 1.375rem;\n  --avrel-line-height: 1.6;\n  --avrel-line-height-tight: 1.3;\n  --avrel-font-regular: 400;\n  --avrel-font-medium: 500;\n  --avrel-font-semibold: 600;\n\n  --avrel-border-width: 1px;\n  --avrel-focus-width: 2px;\n  --avrel-control-size: 2.5rem;\n  --avrel-content-width: 48rem;\n  --avrel-sidebar-width: 18rem;\n  --avrel-sidebar-rail-width: 3.75rem;\n  --avrel-composer-max-height: 12rem;\n  --avrel-thread-height: 32rem;\n  --avrel-disabled-opacity: 0.5;\n\n  --avrel-safe-top: env(safe-area-inset-top, 0px);\n  --avrel-safe-right: env(safe-area-inset-right, 0px);\n  --avrel-safe-bottom: env(safe-area-inset-bottom, 0px);\n  --avrel-safe-left: env(safe-area-inset-left, 0px);\n  --avrel-viewport-height: 100dvh;\n  --avrel-viewport-top: 0px;\n  --avrel-bottom-bar-height: 0px;\n\n  /* Single central stacking scale. */\n  --avrel-z-content: 0;\n  --avrel-z-sticky: 10;\n  --avrel-z-nav: 20;\n  --avrel-z-sheet-backdrop: 30;\n  --avrel-z-sheet: 40;\n  --avrel-z-popover: 50;\n  --avrel-z-gate-backdrop: 60;\n  --avrel-z-gate: 70;\n  --avrel-z-toast: 80;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  :root,\n  [data-avrel-theme],\n  [data-avrel-preset] {\n    --avrel-duration-fast: 0ms;\n    --avrel-duration-normal: 0ms;\n    --avrel-duration-caret: 0ms;\n  }\n}\n\n@theme inline {\n  --color-avrel-bg: var(--avrel-bg);\n  --color-avrel-surface: var(--avrel-surface);\n  --color-avrel-surface-elevated: var(--avrel-surface-elevated);\n  --color-avrel-surface-subtle: var(--avrel-surface-subtle);\n  --color-avrel-border: var(--avrel-border);\n  --color-avrel-border-strong: var(--avrel-border-strong);\n  --color-avrel-ring: var(--avrel-ring);\n  --color-avrel-fg: var(--avrel-fg);\n  --color-avrel-fg-muted: var(--avrel-fg-muted);\n  --color-avrel-fg-subtle: var(--avrel-fg-subtle);\n  --color-avrel-accent: var(--avrel-accent);\n  --color-avrel-accent-fg: var(--avrel-accent-fg);\n  --color-avrel-accent-soft: var(--avrel-accent-soft);\n  --color-avrel-status-running: var(--avrel-status-running);\n  --color-avrel-status-running-bg: var(--avrel-status-running-bg);\n  --color-avrel-status-running-border: var(--avrel-status-running-border);\n  --color-avrel-status-success: var(--avrel-status-success);\n  --color-avrel-status-success-bg: var(--avrel-status-success-bg);\n  --color-avrel-status-success-border: var(--avrel-status-success-border);\n  --color-avrel-status-error: var(--avrel-status-error);\n  --color-avrel-status-error-bg: var(--avrel-status-error-bg);\n  --color-avrel-status-error-border: var(--avrel-status-error-border);\n  --color-avrel-status-warn: var(--avrel-status-warn);\n  --color-avrel-status-warn-bg: var(--avrel-status-warn-bg);\n  --color-avrel-status-warn-border: var(--avrel-status-warn-border);\n  --radius-avrel-sm: var(--avrel-radius-sm);\n  --radius-avrel-md: var(--avrel-radius-md);\n  --radius-avrel-lg: var(--avrel-radius-lg);\n  --font-avrel-sans: var(--avrel-font-sans);\n  --font-avrel-mono: var(--avrel-font-mono);\n  --shadow-avrel-sm: var(--avrel-shadow-sm);\n  --shadow-avrel-md: var(--avrel-shadow-md);\n  --ease-avrel: var(--avrel-easing);\n}\n",
+      "content": "/* Shared Avrel tokens. Palette values live exclusively in src/themes/. */\n:root,\n[data-avrel-theme],\n[data-avrel-preset] {\n  --avrel-duration-press: 100ms;\n  --avrel-duration-fast: 140ms;\n  --avrel-duration-normal: 220ms;\n  --avrel-duration-disclosure: 240ms;\n  --avrel-duration-drawer: 300ms;\n  --avrel-duration-caret: 1s;\n  --avrel-easing: cubic-bezier(0.22, 1, 0.36, 1);\n\n  --avrel-space-1: 0.25rem;\n  --avrel-space-2: 0.5rem;\n  --avrel-space-3: 0.75rem;\n  --avrel-space-4: 1rem;\n  --avrel-space-5: 1.25rem;\n  --avrel-space-6: 1.5rem;\n  --avrel-space-8: 2rem;\n\n  --avrel-card-pad: 1.25rem;\n  --avrel-card-gap: 1rem;\n  --avrel-row-height: 2.25rem;\n\n  --avrel-text-xs: 0.75rem;\n  --avrel-text-sm: 0.875rem;\n  --avrel-text-prose: 0.9375rem;\n  --avrel-text-md: 0.9375rem;\n  --avrel-text-lg: 1.0625rem;\n  --avrel-text-xl: 1.375rem;\n  --avrel-line-height: 1.6;\n  --avrel-line-height-tight: 1.35;\n  --avrel-font-regular: 400;\n  --avrel-font-medium: 500;\n  --avrel-font-semibold: 600;\n\n  --avrel-border-width: 1px;\n  --avrel-focus-width: 2px;\n  --avrel-control-size: 2.25rem;\n  --avrel-content-width: 45rem;\n  --avrel-sidebar-width: 17.5rem;\n  --avrel-sidebar-rail-width: 3.75rem;\n  --avrel-composer-max-height: 12rem;\n  --avrel-thread-height: 32rem;\n  --avrel-disabled-opacity: 0.48;\n\n  --avrel-safe-top: env(safe-area-inset-top, 0px);\n  --avrel-safe-right: env(safe-area-inset-right, 0px);\n  --avrel-safe-bottom: env(safe-area-inset-bottom, 0px);\n  --avrel-safe-left: env(safe-area-inset-left, 0px);\n  --avrel-viewport-height: 100dvh;\n  --avrel-viewport-top: 0px;\n  --avrel-bottom-bar-height: 0px;\n\n  /* Single central stacking scale. */\n  --avrel-z-content: 0;\n  --avrel-z-sticky: 10;\n  --avrel-z-nav: 20;\n  --avrel-z-sheet-backdrop: 30;\n  --avrel-z-sheet: 40;\n  --avrel-z-popover: 50;\n  --avrel-z-gate-backdrop: 60;\n  --avrel-z-gate: 70;\n  --avrel-z-toast: 80;\n}\n\n[data-avrel-density=\"compact\"] {\n  --avrel-card-pad: 0.875rem;\n  --avrel-card-gap: 0.75rem;\n  --avrel-row-height: 2rem;\n  --avrel-control-size: 2rem;\n}\n\n@media (max-width: 640px) {\n  :root,\n  [data-avrel-theme],\n  [data-avrel-preset] {\n    --avrel-card-pad: 1rem;\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  :root,\n  [data-avrel-theme],\n  [data-avrel-preset] {\n    --avrel-duration-press: 0ms;\n    --avrel-duration-fast: 0ms;\n    --avrel-duration-normal: 0ms;\n    --avrel-duration-disclosure: 0ms;\n    --avrel-duration-drawer: 0ms;\n    --avrel-duration-caret: 0ms;\n  }\n}\n\n@media (prefers-reduced-transparency: reduce) {\n  :root,\n  [data-avrel-theme],\n  [data-avrel-preset] {\n    --avrel-glass-bg: var(--avrel-glass-bg-opaque);\n    --avrel-glass-blur: none;\n  }\n}\n\n@theme inline {\n  --color-avrel-bg: var(--avrel-bg);\n  --color-avrel-surface: var(--avrel-surface);\n  --color-avrel-surface-elevated: var(--avrel-surface-elevated);\n  --color-avrel-surface-subtle: var(--avrel-surface-subtle);\n  --color-avrel-border: var(--avrel-border);\n  --color-avrel-border-strong: var(--avrel-border-strong);\n  --color-avrel-ring: var(--avrel-ring);\n  --color-avrel-fg: var(--avrel-fg);\n  --color-avrel-fg-muted: var(--avrel-fg-muted);\n  --color-avrel-fg-subtle: var(--avrel-fg-subtle);\n  --color-avrel-primary: var(--avrel-primary);\n  --color-avrel-primary-fg: var(--avrel-primary-fg);\n  --color-avrel-accent: var(--avrel-accent);\n  --color-avrel-accent-fg: var(--avrel-accent-fg);\n  --color-avrel-accent-soft: var(--avrel-accent-soft);\n  --color-avrel-status-running: var(--avrel-status-running);\n  --color-avrel-status-running-bg: var(--avrel-status-running-bg);\n  --color-avrel-status-running-border: var(--avrel-status-running-border);\n  --color-avrel-status-success: var(--avrel-status-success);\n  --color-avrel-status-success-bg: var(--avrel-status-success-bg);\n  --color-avrel-status-success-border: var(--avrel-status-success-border);\n  --color-avrel-status-error: var(--avrel-status-error);\n  --color-avrel-status-error-bg: var(--avrel-status-error-bg);\n  --color-avrel-status-error-border: var(--avrel-status-error-border);\n  --color-avrel-status-warn: var(--avrel-status-warn);\n  --color-avrel-status-warn-bg: var(--avrel-status-warn-bg);\n  --color-avrel-status-warn-border: var(--avrel-status-warn-border);\n  --radius-avrel-sm: var(--avrel-radius-sm);\n  --radius-avrel-md: var(--avrel-radius-md);\n  --radius-avrel-lg: var(--avrel-radius-lg);\n  --radius-avrel-xl: var(--avrel-radius-xl);\n  --font-avrel-sans: var(--avrel-font-sans);\n  --font-avrel-mono: var(--avrel-font-mono);\n  --shadow-avrel-sm: var(--avrel-shadow-sm);\n  --shadow-avrel-md: var(--avrel-shadow-md);\n  --ease-avrel: var(--avrel-easing);\n}\n",
       "type": "registry:component",
       "target": "@components/avrel/_styles/tokens/base.css"
     }
@@ -29,8 +29,11 @@
   },
   "css": {
     ":root, [data-avrel-theme], [data-avrel-preset]": {
+      "--avrel-duration-press": "100ms",
       "--avrel-duration-fast": "140ms",
       "--avrel-duration-normal": "220ms",
+      "--avrel-duration-disclosure": "240ms",
+      "--avrel-duration-drawer": "300ms",
       "--avrel-duration-caret": "1s",
       "--avrel-easing": "cubic-bezier(0.22, 1, 0.36, 1)",
       "--avrel-space-1": "0.25rem",
@@ -40,25 +43,29 @@
       "--avrel-space-5": "1.25rem",
       "--avrel-space-6": "1.5rem",
       "--avrel-space-8": "2rem",
+      "--avrel-card-pad": "1.25rem",
+      "--avrel-card-gap": "1rem",
+      "--avrel-row-height": "2.25rem",
       "--avrel-text-xs": "0.75rem",
       "--avrel-text-sm": "0.875rem",
-      "--avrel-text-md": "1rem",
-      "--avrel-text-lg": "1.125rem",
+      "--avrel-text-prose": "0.9375rem",
+      "--avrel-text-md": "0.9375rem",
+      "--avrel-text-lg": "1.0625rem",
       "--avrel-text-xl": "1.375rem",
       "--avrel-line-height": "1.6",
-      "--avrel-line-height-tight": "1.3",
+      "--avrel-line-height-tight": "1.35",
       "--avrel-font-regular": "400",
       "--avrel-font-medium": "500",
       "--avrel-font-semibold": "600",
       "--avrel-border-width": "1px",
       "--avrel-focus-width": "2px",
-      "--avrel-control-size": "2.5rem",
-      "--avrel-content-width": "48rem",
-      "--avrel-sidebar-width": "18rem",
+      "--avrel-control-size": "2.25rem",
+      "--avrel-content-width": "45rem",
+      "--avrel-sidebar-width": "17.5rem",
       "--avrel-sidebar-rail-width": "3.75rem",
       "--avrel-composer-max-height": "12rem",
       "--avrel-thread-height": "32rem",
-      "--avrel-disabled-opacity": "0.5",
+      "--avrel-disabled-opacity": "0.48",
       "--avrel-safe-top": "env(safe-area-inset-top, 0px)",
       "--avrel-safe-right": "env(safe-area-inset-right, 0px)",
       "--avrel-safe-bottom": "env(safe-area-inset-bottom, 0px)",
@@ -76,11 +83,31 @@
       "--avrel-z-gate": "70",
       "--avrel-z-toast": "80"
     },
+    "[data-avrel-density=\"compact\"]": {
+      "--avrel-card-pad": "0.875rem",
+      "--avrel-card-gap": "0.75rem",
+      "--avrel-row-height": "2rem",
+      "--avrel-control-size": "2rem"
+    },
+    "@media (max-width: 640px)": {
+      ":root, [data-avrel-theme], [data-avrel-preset]": {
+        "--avrel-card-pad": "1rem"
+      }
+    },
     "@media (prefers-reduced-motion: reduce)": {
       ":root, [data-avrel-theme], [data-avrel-preset]": {
+        "--avrel-duration-press": "0ms",
         "--avrel-duration-fast": "0ms",
         "--avrel-duration-normal": "0ms",
+        "--avrel-duration-disclosure": "0ms",
+        "--avrel-duration-drawer": "0ms",
         "--avrel-duration-caret": "0ms"
+      }
+    },
+    "@media (prefers-reduced-transparency: reduce)": {
+      ":root, [data-avrel-theme], [data-avrel-preset]": {
+        "--avrel-glass-bg": "var(--avrel-glass-bg-opaque)",
+        "--avrel-glass-blur": "none"
       }
     }
   },
@@ -97,6 +124,8 @@
       "color-avrel-fg": "var(--avrel-fg)",
       "color-avrel-fg-muted": "var(--avrel-fg-muted)",
       "color-avrel-fg-subtle": "var(--avrel-fg-subtle)",
+      "color-avrel-primary": "var(--avrel-primary)",
+      "color-avrel-primary-fg": "var(--avrel-primary-fg)",
       "color-avrel-accent": "var(--avrel-accent)",
       "color-avrel-accent-fg": "var(--avrel-accent-fg)",
       "color-avrel-accent-soft": "var(--avrel-accent-soft)",
@@ -115,6 +144,7 @@
       "radius-avrel-sm": "var(--avrel-radius-sm)",
       "radius-avrel-md": "var(--avrel-radius-md)",
       "radius-avrel-lg": "var(--avrel-radius-lg)",
+      "radius-avrel-xl": "var(--avrel-radius-xl)",
       "font-avrel-sans": "var(--avrel-font-sans)",
       "font-avrel-mono": "var(--avrel-font-mono)",
       "shadow-avrel-sm": "var(--avrel-shadow-sm)",

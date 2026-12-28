@@ -61,6 +61,7 @@ describe("ApprovalCard", () => {
   it("denies with a trimmed reason", async () => {
     const user = createUser();
     const { onDeny, onApprove } = setup();
+    await user.click(screen.getByRole("button", { name: "Deny" }));
     await user.type(screen.getByLabelText("Denial reason (optional)"), "  Not now  ");
     await user.click(screen.getByRole("button", { name: "Deny" }));
     expect(onDeny).toHaveBeenCalledWith("Not now");
@@ -253,6 +254,7 @@ describe("ApprovalCard", () => {
       );
     });
     await screen.findByText("Approve delete_file?");
+    await user.click(screen.getByRole("button", { name: "Deny" }));
     await user.click(screen.getByRole("button", { name: "Deny" }));
     await waitFor(() =>
       expect(submit).toHaveBeenLastCalledWith(

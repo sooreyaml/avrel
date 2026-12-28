@@ -19,8 +19,9 @@ import {
   type SubmissionOptions,
 } from "../../lib/interaction.js";
 import { Button, Input, Textarea } from "../../primitives/controls.js";
+import { Icon } from "../../primitives/icons.js";
 import { Checkbox, RadioGroup, RadioGroupItem } from "../../primitives/selection.js";
-import { ErrorBanner, panelClass, StatusBadge } from "../../primitives/surface.js";
+import { decisionCardClass, ErrorBanner, StatusBadge } from "../../primitives/surface.js";
 import { assignRef } from "../../lib/hooks.js";
 import { Gate, type GateOptions } from "../../primitives/gate.js";
 
@@ -244,7 +245,7 @@ export const QuestionCard = forwardRef<HTMLElement, QuestionCardProps>(function 
         ref={setRef}
         aria-label={rest["aria-label"] ?? request.title}
         aria-busy={submission.submitting || undefined}
-        className={panelClass("question-card", className)}
+        className={decisionCardClass("question-card", className)}
         data-avrel-component="question-card"
         data-state={state}
       >
@@ -387,21 +388,36 @@ export const QuestionCard = forwardRef<HTMLElement, QuestionCardProps>(function 
                     >
                       {options.map((option, optionIndex) => {
                         const oid = `${qid}-o${optionIndex}`;
+                        const checked = !a.other && a.selected.includes(option.id);
                         return (
                           <div
-                            className="avrel-choice"
+                            className="avrel-question-card__option"
                             key={option.id}
-                            data-selected={!a.other && a.selected.includes(option.id)}
+                            data-selected={checked}
                           >
-                            <RadioGroupItem id={oid} value={option.id} />
-                            <label className="avrel-choice__label" htmlFor={oid}>
-                              {option.label}
+                            <span className="avrel-question-card__keyhint" aria-hidden="true">
+                              {optionIndex + 1}
+                            </span>
+                            <RadioGroupItem
+                              id={oid}
+                              value={option.id}
+                              className="avrel-question-card__control"
+                            />
+                            <label className="avrel-question-card__option-label" htmlFor={oid}>
+                              <span className="avrel-question-card__option-title">
+                                {option.label}
+                              </span>
                               {option.description ? (
-                                <span className="avrel-choice__description">
+                                <span className="avrel-question-card__option-desc">
                                   {option.description}
                                 </span>
                               ) : null}
                             </label>
+                            {checked ? (
+                              <span className="avrel-question-card__check" aria-hidden="true">
+                                <Icon name="checkCircle" size={18} />
+                              </span>
+                            ) : null}
                           </div>
                         );
                       })}

@@ -87,6 +87,8 @@ export function ComponentPreview({
   replayKey?: number;
 }) {
   const [notice, setNotice] = useState("");
+  const [demoMode, setDemoMode] = useState<"light" | "dark" | "system">("light");
+  const [demoDensity, setDemoDensity] = useState<"comfortable" | "compact">("comfortable");
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("one");
   const streamKey = slug + ":" + variant + ":" + previewState + ":" + replayKey;
@@ -127,23 +129,109 @@ export function ComponentPreview({
   let content;
   switch (slug) {
     case "theme-provider":
-      content = (
-        <div className="component-preview__themes">
-          {(["minimal", "studio", "terminal"] as const).map((theme) => (
-            <ThemeProvider key={theme} theme={theme} className="component-preview__theme">
-              <strong>
-                {theme === "minimal" ? "Minimal" : theme === "studio" ? "Studio" : "Terminal"}
-              </strong>
-              {!isMini ? <p>Consistent components, distinct geometry.</p> : null}
+      content = isMini ? (
+        <div className="component-preview__theme-split">
+          {(["light", "dark"] as const).map((m) => (
+            <ThemeProvider
+              key={m}
+              theme="minimal"
+              mode={m}
+              density="compact"
+              className="component-preview__theme-card"
+            >
+              <div className="component-preview__theme-card-head">
+                <span>{m === "light" ? "Light" : "Dark"}</span>
+              </div>
+              <ToolCallCard
+                call={{
+                  id: "tp-" + m,
+                  name: "read_diff",
+                  status: "done",
+                  args: { path: "src/ui.css" },
+                  duration_ms: 84,
+                }}
+              />
               <Button
                 variant="primary"
-                size={isMini ? "sm" : "default"}
-                onClick={() => setNotice("Selected " + theme + " preview.")}
+                size="sm"
+                onClick={() => setNotice("Selected " + m + " mode.")}
               >
-                {theme}
+                Approve
               </Button>
             </ThemeProvider>
           ))}
+        </div>
+      ) : (
+        <div className="component-preview__theme-demo">
+          <div className="component-preview__theme-controls">
+            <div className="avrel-segmented" role="tablist" aria-label="Theme mode">
+              {(["light", "dark", "system"] as const).map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  role="tab"
+                  aria-selected={demoMode === m}
+                  className="avrel-segmented__item"
+                  onClick={() => setDemoMode(m)}
+                >
+                  {m === "light" ? "Light" : m === "dark" ? "Dark" : "System"}
+                </button>
+              ))}
+            </div>
+            <div className="avrel-segmented" role="tablist" aria-label="Density">
+              {(["comfortable", "compact"] as const).map((d) => (
+                <button
+                  key={d}
+                  type="button"
+                  role="tab"
+                  aria-selected={demoDensity === d}
+                  className="avrel-segmented__item"
+                  onClick={() => setDemoDensity(d)}
+                >
+                  {d === "comfortable" ? "Comfortable" : "Compact"}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="component-preview__theme-split">
+            {(["light", "dark"] as const).map((m) => (
+              <ThemeProvider
+                key={m}
+                theme="minimal"
+                mode={demoMode === "system" ? m : m}
+                density={demoDensity}
+                className="component-preview__theme-card"
+              >
+                <div className="component-preview__theme-card-head">
+                  <span>{m === "light" ? "Minimal · Light" : "Minimal · Dark"}</span>
+                  <span>{demoDensity}</span>
+                </div>
+                <ToolCallCard
+                  call={{
+                    id: "tp-full-" + m,
+                    name: "read_diff",
+                    status: "done",
+                    args: { path: "packages/ui/src/themes/minimal.css" },
+                    duration_ms: 92,
+                  }}
+                />
+                <ApprovalCard
+                  request={{
+                    tool_name: "deploy_staging",
+                    title: "Deploy staging build?",
+                    description: "Push verified bundle to staging cluster.",
+                    args: { target: "staging", sha: "v2-circl" },
+                  }}
+                  onApprove={() => setNotice("Approved in " + m + " preview.")}
+                  onDeny={() => setNotice("Denied in " + m + " preview.")}
+                />
+                <Composer
+                  placeholder="Ask Avrel…"
+                  onSend={({ content: text }) => setNotice("Sent (" + m + "): " + text)}
+                />
+              </ThemeProvider>
+            ))}
+          </div>
         </div>
       );
       break;

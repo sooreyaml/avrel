@@ -20,6 +20,7 @@
         "avrel-lib-interaction",
         "avrel-primitive-controls",
         "avrel-primitive-gate",
+        "avrel-primitive-icons",
         "avrel-primitive-surface",
         "avrel-styles",
         "theme-minimal",
@@ -145,6 +146,7 @@
             "avrel-lib-interaction",
             "avrel-primitive-controls",
             "avrel-primitive-gate",
+            "avrel-primitive-icons",
             "avrel-primitive-surface",
             "avrel-styles",
             "theme-minimal",
@@ -167,6 +169,8 @@
           "color-avrel-fg": "var(--avrel-fg)",
           "color-avrel-fg-muted": "var(--avrel-fg-muted)",
           "color-avrel-fg-subtle": "var(--avrel-fg-subtle)",
+          "color-avrel-primary": "var(--avrel-primary)",
+          "color-avrel-primary-fg": "var(--avrel-primary-fg)",
           "color-avrel-accent": "var(--avrel-accent)",
           "color-avrel-accent-fg": "var(--avrel-accent-fg)",
           "color-avrel-accent-soft": "var(--avrel-accent-soft)",
@@ -185,6 +189,7 @@
           "radius-avrel-sm": "var(--avrel-radius-sm)",
           "radius-avrel-md": "var(--avrel-radius-md)",
           "radius-avrel-lg": "var(--avrel-radius-lg)",
+          "radius-avrel-xl": "var(--avrel-radius-xl)",
           "font-avrel-sans": "var(--avrel-font-sans)",
           "font-avrel-mono": "var(--avrel-font-mono)",
           "shadow-avrel-sm": "var(--avrel-shadow-sm)",
@@ -356,6 +361,8 @@
           "color-avrel-fg": "var(--avrel-fg)",
           "color-avrel-fg-muted": "var(--avrel-fg-muted)",
           "color-avrel-fg-subtle": "var(--avrel-fg-subtle)",
+          "color-avrel-primary": "var(--avrel-primary)",
+          "color-avrel-primary-fg": "var(--avrel-primary-fg)",
           "color-avrel-accent": "var(--avrel-accent)",
           "color-avrel-accent-fg": "var(--avrel-accent-fg)",
           "color-avrel-accent-soft": "var(--avrel-accent-soft)",
@@ -374,6 +381,7 @@
           "radius-avrel-sm": "var(--avrel-radius-sm)",
           "radius-avrel-md": "var(--avrel-radius-md)",
           "radius-avrel-lg": "var(--avrel-radius-lg)",
+          "radius-avrel-xl": "var(--avrel-radius-xl)",
           "font-avrel-sans": "var(--avrel-font-sans)",
           "font-avrel-mono": "var(--avrel-font-mono)",
           "shadow-avrel-sm": "var(--avrel-shadow-sm)",
@@ -602,6 +610,8 @@
           "color-avrel-fg": "var(--avrel-fg)",
           "color-avrel-fg-muted": "var(--avrel-fg-muted)",
           "color-avrel-fg-subtle": "var(--avrel-fg-subtle)",
+          "color-avrel-primary": "var(--avrel-primary)",
+          "color-avrel-primary-fg": "var(--avrel-primary-fg)",
           "color-avrel-accent": "var(--avrel-accent)",
           "color-avrel-accent-fg": "var(--avrel-accent-fg)",
           "color-avrel-accent-soft": "var(--avrel-accent-soft)",
@@ -620,6 +630,7 @@
           "radius-avrel-sm": "var(--avrel-radius-sm)",
           "radius-avrel-md": "var(--avrel-radius-md)",
           "radius-avrel-lg": "var(--avrel-radius-lg)",
+          "radius-avrel-xl": "var(--avrel-radius-xl)",
           "font-avrel-sans": "var(--avrel-font-sans)",
           "font-avrel-mono": "var(--avrel-font-mono)",
           "shadow-avrel-sm": "var(--avrel-shadow-sm)",
@@ -830,6 +841,8 @@
           "color-avrel-fg": "var(--avrel-fg)",
           "color-avrel-fg-muted": "var(--avrel-fg-muted)",
           "color-avrel-fg-subtle": "var(--avrel-fg-subtle)",
+          "color-avrel-primary": "var(--avrel-primary)",
+          "color-avrel-primary-fg": "var(--avrel-primary-fg)",
           "color-avrel-accent": "var(--avrel-accent)",
           "color-avrel-accent-fg": "var(--avrel-accent-fg)",
           "color-avrel-accent-soft": "var(--avrel-accent-soft)",
@@ -848,6 +861,7 @@
           "radius-avrel-sm": "var(--avrel-radius-sm)",
           "radius-avrel-md": "var(--avrel-radius-md)",
           "radius-avrel-lg": "var(--avrel-radius-lg)",
+          "radius-avrel-xl": "var(--avrel-radius-xl)",
           "font-avrel-sans": "var(--avrel-font-sans)",
           "font-avrel-mono": "var(--avrel-font-mono)",
           "shadow-avrel-sm": "var(--avrel-shadow-sm)",
@@ -1199,6 +1213,8 @@
           "color-avrel-fg": "var(--avrel-fg)",
           "color-avrel-fg-muted": "var(--avrel-fg-muted)",
           "color-avrel-fg-subtle": "var(--avrel-fg-subtle)",
+          "color-avrel-primary": "var(--avrel-primary)",
+          "color-avrel-primary-fg": "var(--avrel-primary-fg)",
           "color-avrel-accent": "var(--avrel-accent)",
           "color-avrel-accent-fg": "var(--avrel-accent-fg)",
           "color-avrel-accent-soft": "var(--avrel-accent-soft)",
@@ -1217,6 +1233,7 @@
           "radius-avrel-sm": "var(--avrel-radius-sm)",
           "radius-avrel-md": "var(--avrel-radius-md)",
           "radius-avrel-lg": "var(--avrel-radius-lg)",
+          "radius-avrel-xl": "var(--avrel-radius-xl)",
           "font-avrel-sans": "var(--avrel-font-sans)",
           "font-avrel-mono": "var(--avrel-font-mono)",
           "shadow-avrel-sm": "var(--avrel-shadow-sm)",
@@ -1384,6 +1401,8 @@
           "color-avrel-fg": "var(--avrel-fg)",
           "color-avrel-fg-muted": "var(--avrel-fg-muted)",
           "color-avrel-fg-subtle": "var(--avrel-fg-subtle)",
+          "color-avrel-primary": "var(--avrel-primary)",
+          "color-avrel-primary-fg": "var(--avrel-primary-fg)",
           "color-avrel-accent": "var(--avrel-accent)",
           "color-avrel-accent-fg": "var(--avrel-accent-fg)",
           "color-avrel-accent-soft": "var(--avrel-accent-soft)",
@@ -1402,6 +1421,7 @@
           "radius-avrel-sm": "var(--avrel-radius-sm)",
           "radius-avrel-md": "var(--avrel-radius-md)",
           "radius-avrel-lg": "var(--avrel-radius-lg)",
+          "radius-avrel-xl": "var(--avrel-radius-xl)",
           "font-avrel-sans": "var(--avrel-font-sans)",
           "font-avrel-mono": "var(--avrel-font-mono)",
           "shadow-avrel-sm": "var(--avrel-shadow-sm)",
@@ -1606,6 +1626,8 @@
           "color-avrel-fg": "var(--avrel-fg)",
           "color-avrel-fg-muted": "var(--avrel-fg-muted)",
           "color-avrel-fg-subtle": "var(--avrel-fg-subtle)",
+          "color-avrel-primary": "var(--avrel-primary)",
+          "color-avrel-primary-fg": "var(--avrel-primary-fg)",
           "color-avrel-accent": "var(--avrel-accent)",
           "color-avrel-accent-fg": "var(--avrel-accent-fg)",
           "color-avrel-accent-soft": "var(--avrel-accent-soft)",
@@ -1624,6 +1646,7 @@
           "radius-avrel-sm": "var(--avrel-radius-sm)",
           "radius-avrel-md": "var(--avrel-radius-md)",
           "radius-avrel-lg": "var(--avrel-radius-lg)",
+          "radius-avrel-xl": "var(--avrel-radius-xl)",
           "font-avrel-sans": "var(--avrel-font-sans)",
           "font-avrel-mono": "var(--avrel-font-mono)",
           "shadow-avrel-sm": "var(--avrel-shadow-sm)",
@@ -1723,6 +1746,8 @@
           "color-avrel-fg": "var(--avrel-fg)",
           "color-avrel-fg-muted": "var(--avrel-fg-muted)",
           "color-avrel-fg-subtle": "var(--avrel-fg-subtle)",
+          "color-avrel-primary": "var(--avrel-primary)",
+          "color-avrel-primary-fg": "var(--avrel-primary-fg)",
           "color-avrel-accent": "var(--avrel-accent)",
           "color-avrel-accent-fg": "var(--avrel-accent-fg)",
           "color-avrel-accent-soft": "var(--avrel-accent-soft)",
@@ -1741,6 +1766,7 @@
           "radius-avrel-sm": "var(--avrel-radius-sm)",
           "radius-avrel-md": "var(--avrel-radius-md)",
           "radius-avrel-lg": "var(--avrel-radius-lg)",
+          "radius-avrel-xl": "var(--avrel-radius-xl)",
           "font-avrel-sans": "var(--avrel-font-sans)",
           "font-avrel-mono": "var(--avrel-font-mono)",
           "shadow-avrel-sm": "var(--avrel-shadow-sm)",
@@ -1932,6 +1958,7 @@
       "registryDependencies": [
         "avrel-lib-interaction",
         "avrel-primitive-controls",
+        "avrel-primitive-icons",
         "avrel-utils"
       ],
       "files": [
@@ -1939,6 +1966,11 @@
           "path": "packages/ui/src/primitives/controls.tsx",
           "type": "registry:component",
           "target": "@components/avrel/_primitives/controls.tsx"
+        },
+        {
+          "path": "packages/ui/src/primitives/icons.tsx",
+          "type": "registry:component",
+          "target": "@components/avrel/_primitives/icons.tsx"
         },
         {
           "path": "packages/ui/src/primitives/surface.tsx",
@@ -1965,6 +1997,7 @@
           "registryDependencies": [
             "avrel-lib-interaction",
             "avrel-primitive-controls",
+            "avrel-primitive-icons",
             "avrel-utils"
           ],
           "owners": {}
@@ -2108,6 +2141,8 @@
           "color-avrel-fg": "var(--avrel-fg)",
           "color-avrel-fg-muted": "var(--avrel-fg-muted)",
           "color-avrel-fg-subtle": "var(--avrel-fg-subtle)",
+          "color-avrel-primary": "var(--avrel-primary)",
+          "color-avrel-primary-fg": "var(--avrel-primary-fg)",
           "color-avrel-accent": "var(--avrel-accent)",
           "color-avrel-accent-fg": "var(--avrel-accent-fg)",
           "color-avrel-accent-soft": "var(--avrel-accent-soft)",
@@ -2126,6 +2161,7 @@
           "radius-avrel-sm": "var(--avrel-radius-sm)",
           "radius-avrel-md": "var(--avrel-radius-md)",
           "radius-avrel-lg": "var(--avrel-radius-lg)",
+          "radius-avrel-xl": "var(--avrel-radius-xl)",
           "font-avrel-sans": "var(--avrel-font-sans)",
           "font-avrel-mono": "var(--avrel-font-mono)",
           "shadow-avrel-sm": "var(--avrel-shadow-sm)",
@@ -2298,6 +2334,8 @@
           "color-avrel-fg": "var(--avrel-fg)",
           "color-avrel-fg-muted": "var(--avrel-fg-muted)",
           "color-avrel-fg-subtle": "var(--avrel-fg-subtle)",
+          "color-avrel-primary": "var(--avrel-primary)",
+          "color-avrel-primary-fg": "var(--avrel-primary-fg)",
           "color-avrel-accent": "var(--avrel-accent)",
           "color-avrel-accent-fg": "var(--avrel-accent-fg)",
           "color-avrel-accent-soft": "var(--avrel-accent-soft)",
@@ -2316,6 +2354,7 @@
           "radius-avrel-sm": "var(--avrel-radius-sm)",
           "radius-avrel-md": "var(--avrel-radius-md)",
           "radius-avrel-lg": "var(--avrel-radius-lg)",
+          "radius-avrel-xl": "var(--avrel-radius-xl)",
           "font-avrel-sans": "var(--avrel-font-sans)",
           "font-avrel-mono": "var(--avrel-font-mono)",
           "shadow-avrel-sm": "var(--avrel-shadow-sm)",
@@ -2456,6 +2495,8 @@
           "color-avrel-fg": "var(--avrel-fg)",
           "color-avrel-fg-muted": "var(--avrel-fg-muted)",
           "color-avrel-fg-subtle": "var(--avrel-fg-subtle)",
+          "color-avrel-primary": "var(--avrel-primary)",
+          "color-avrel-primary-fg": "var(--avrel-primary-fg)",
           "color-avrel-accent": "var(--avrel-accent)",
           "color-avrel-accent-fg": "var(--avrel-accent-fg)",
           "color-avrel-accent-soft": "var(--avrel-accent-soft)",
@@ -2474,6 +2515,7 @@
           "radius-avrel-sm": "var(--avrel-radius-sm)",
           "radius-avrel-md": "var(--avrel-radius-md)",
           "radius-avrel-lg": "var(--avrel-radius-lg)",
+          "radius-avrel-xl": "var(--avrel-radius-xl)",
           "font-avrel-sans": "var(--avrel-font-sans)",
           "font-avrel-mono": "var(--avrel-font-mono)",
           "shadow-avrel-sm": "var(--avrel-shadow-sm)",
@@ -2597,6 +2639,8 @@
           "color-avrel-fg": "var(--avrel-fg)",
           "color-avrel-fg-muted": "var(--avrel-fg-muted)",
           "color-avrel-fg-subtle": "var(--avrel-fg-subtle)",
+          "color-avrel-primary": "var(--avrel-primary)",
+          "color-avrel-primary-fg": "var(--avrel-primary-fg)",
           "color-avrel-accent": "var(--avrel-accent)",
           "color-avrel-accent-fg": "var(--avrel-accent-fg)",
           "color-avrel-accent-soft": "var(--avrel-accent-soft)",
@@ -2615,6 +2659,7 @@
           "radius-avrel-sm": "var(--avrel-radius-sm)",
           "radius-avrel-md": "var(--avrel-radius-md)",
           "radius-avrel-lg": "var(--avrel-radius-lg)",
+          "radius-avrel-xl": "var(--avrel-radius-xl)",
           "font-avrel-sans": "var(--avrel-font-sans)",
           "font-avrel-mono": "var(--avrel-font-mono)",
           "shadow-avrel-sm": "var(--avrel-shadow-sm)",
@@ -2733,6 +2778,8 @@
           "color-avrel-fg": "var(--avrel-fg)",
           "color-avrel-fg-muted": "var(--avrel-fg-muted)",
           "color-avrel-fg-subtle": "var(--avrel-fg-subtle)",
+          "color-avrel-primary": "var(--avrel-primary)",
+          "color-avrel-primary-fg": "var(--avrel-primary-fg)",
           "color-avrel-accent": "var(--avrel-accent)",
           "color-avrel-accent-fg": "var(--avrel-accent-fg)",
           "color-avrel-accent-soft": "var(--avrel-accent-soft)",
@@ -2751,6 +2798,7 @@
           "radius-avrel-sm": "var(--avrel-radius-sm)",
           "radius-avrel-md": "var(--avrel-radius-md)",
           "radius-avrel-lg": "var(--avrel-radius-lg)",
+          "radius-avrel-xl": "var(--avrel-radius-xl)",
           "font-avrel-sans": "var(--avrel-font-sans)",
           "font-avrel-mono": "var(--avrel-font-mono)",
           "shadow-avrel-sm": "var(--avrel-shadow-sm)",
@@ -2775,6 +2823,7 @@
       "registryDependencies": [
         "avrel-lib-interaction",
         "avrel-primitive-controls",
+        "avrel-primitive-icons",
         "avrel-primitive-popover",
         "avrel-primitive-surface",
         "avrel-styles",
@@ -2807,6 +2856,11 @@
           "path": "packages/ui/src/primitives/controls.tsx",
           "type": "registry:component",
           "target": "@components/avrel/_primitives/controls.tsx"
+        },
+        {
+          "path": "packages/ui/src/primitives/icons.tsx",
+          "type": "registry:component",
+          "target": "@components/avrel/_primitives/icons.tsx"
         },
         {
           "path": "packages/ui/src/primitives/popover.tsx",
@@ -2865,6 +2919,7 @@
           "registryDependencies": [
             "avrel-lib-interaction",
             "avrel-primitive-controls",
+            "avrel-primitive-icons",
             "avrel-primitive-popover",
             "avrel-primitive-surface",
             "avrel-styles",
@@ -2888,6 +2943,8 @@
           "color-avrel-fg": "var(--avrel-fg)",
           "color-avrel-fg-muted": "var(--avrel-fg-muted)",
           "color-avrel-fg-subtle": "var(--avrel-fg-subtle)",
+          "color-avrel-primary": "var(--avrel-primary)",
+          "color-avrel-primary-fg": "var(--avrel-primary-fg)",
           "color-avrel-accent": "var(--avrel-accent)",
           "color-avrel-accent-fg": "var(--avrel-accent-fg)",
           "color-avrel-accent-soft": "var(--avrel-accent-soft)",
@@ -2906,6 +2963,7 @@
           "radius-avrel-sm": "var(--avrel-radius-sm)",
           "radius-avrel-md": "var(--avrel-radius-md)",
           "radius-avrel-lg": "var(--avrel-radius-lg)",
+          "radius-avrel-xl": "var(--avrel-radius-xl)",
           "font-avrel-sans": "var(--avrel-font-sans)",
           "font-avrel-mono": "var(--avrel-font-mono)",
           "shadow-avrel-sm": "var(--avrel-shadow-sm)",
@@ -2957,6 +3015,11 @@
           "path": "packages/ui/src/primitives/controls.tsx",
           "type": "registry:component",
           "target": "@components/avrel/_primitives/controls.tsx"
+        },
+        {
+          "path": "packages/ui/src/primitives/icons.tsx",
+          "type": "registry:component",
+          "target": "@components/avrel/_primitives/icons.tsx"
         },
         {
           "path": "packages/ui/src/primitives/popover.tsx",
@@ -3042,6 +3105,8 @@
           "color-avrel-fg": "var(--avrel-fg)",
           "color-avrel-fg-muted": "var(--avrel-fg-muted)",
           "color-avrel-fg-subtle": "var(--avrel-fg-subtle)",
+          "color-avrel-primary": "var(--avrel-primary)",
+          "color-avrel-primary-fg": "var(--avrel-primary-fg)",
           "color-avrel-accent": "var(--avrel-accent)",
           "color-avrel-accent-fg": "var(--avrel-accent-fg)",
           "color-avrel-accent-soft": "var(--avrel-accent-soft)",
@@ -3060,6 +3125,7 @@
           "radius-avrel-sm": "var(--avrel-radius-sm)",
           "radius-avrel-md": "var(--avrel-radius-md)",
           "radius-avrel-lg": "var(--avrel-radius-lg)",
+          "radius-avrel-xl": "var(--avrel-radius-xl)",
           "font-avrel-sans": "var(--avrel-font-sans)",
           "font-avrel-mono": "var(--avrel-font-mono)",
           "shadow-avrel-sm": "var(--avrel-shadow-sm)",
@@ -3085,6 +3151,7 @@
         "avrel-lib-interaction",
         "avrel-primitive-controls",
         "avrel-primitive-gate",
+        "avrel-primitive-icons",
         "avrel-primitive-surface",
         "avrel-styles",
         "theme-minimal",
@@ -3194,6 +3261,7 @@
             "avrel-lib-interaction",
             "avrel-primitive-controls",
             "avrel-primitive-gate",
+            "avrel-primitive-icons",
             "avrel-primitive-surface",
             "avrel-styles",
             "theme-minimal",
@@ -3215,6 +3283,8 @@
           "color-avrel-fg": "var(--avrel-fg)",
           "color-avrel-fg-muted": "var(--avrel-fg-muted)",
           "color-avrel-fg-subtle": "var(--avrel-fg-subtle)",
+          "color-avrel-primary": "var(--avrel-primary)",
+          "color-avrel-primary-fg": "var(--avrel-primary-fg)",
           "color-avrel-accent": "var(--avrel-accent)",
           "color-avrel-accent-fg": "var(--avrel-accent-fg)",
           "color-avrel-accent-soft": "var(--avrel-accent-soft)",
@@ -3233,6 +3303,7 @@
           "radius-avrel-sm": "var(--avrel-radius-sm)",
           "radius-avrel-md": "var(--avrel-radius-md)",
           "radius-avrel-lg": "var(--avrel-radius-lg)",
+          "radius-avrel-xl": "var(--avrel-radius-xl)",
           "font-avrel-sans": "var(--avrel-font-sans)",
           "font-avrel-mono": "var(--avrel-font-mono)",
           "shadow-avrel-sm": "var(--avrel-shadow-sm)",
@@ -3391,6 +3462,8 @@
           "color-avrel-fg": "var(--avrel-fg)",
           "color-avrel-fg-muted": "var(--avrel-fg-muted)",
           "color-avrel-fg-subtle": "var(--avrel-fg-subtle)",
+          "color-avrel-primary": "var(--avrel-primary)",
+          "color-avrel-primary-fg": "var(--avrel-primary-fg)",
           "color-avrel-accent": "var(--avrel-accent)",
           "color-avrel-accent-fg": "var(--avrel-accent-fg)",
           "color-avrel-accent-soft": "var(--avrel-accent-soft)",
@@ -3409,6 +3482,7 @@
           "radius-avrel-sm": "var(--avrel-radius-sm)",
           "radius-avrel-md": "var(--avrel-radius-md)",
           "radius-avrel-lg": "var(--avrel-radius-lg)",
+          "radius-avrel-xl": "var(--avrel-radius-xl)",
           "font-avrel-sans": "var(--avrel-font-sans)",
           "font-avrel-mono": "var(--avrel-font-mono)",
           "shadow-avrel-sm": "var(--avrel-shadow-sm)",
@@ -3436,6 +3510,7 @@
         "avrel-primitive-checkbox",
         "avrel-primitive-controls",
         "avrel-primitive-gate",
+        "avrel-primitive-icons",
         "avrel-primitive-surface",
         "avrel-styles",
         "theme-minimal",
@@ -3546,6 +3621,7 @@
             "avrel-primitive-checkbox",
             "avrel-primitive-controls",
             "avrel-primitive-gate",
+            "avrel-primitive-icons",
             "avrel-primitive-surface",
             "avrel-styles",
             "theme-minimal",
@@ -3567,6 +3643,8 @@
           "color-avrel-fg": "var(--avrel-fg)",
           "color-avrel-fg-muted": "var(--avrel-fg-muted)",
           "color-avrel-fg-subtle": "var(--avrel-fg-subtle)",
+          "color-avrel-primary": "var(--avrel-primary)",
+          "color-avrel-primary-fg": "var(--avrel-primary-fg)",
           "color-avrel-accent": "var(--avrel-accent)",
           "color-avrel-accent-fg": "var(--avrel-accent-fg)",
           "color-avrel-accent-soft": "var(--avrel-accent-soft)",
@@ -3585,6 +3663,7 @@
           "radius-avrel-sm": "var(--avrel-radius-sm)",
           "radius-avrel-md": "var(--avrel-radius-md)",
           "radius-avrel-lg": "var(--avrel-radius-lg)",
+          "radius-avrel-xl": "var(--avrel-radius-xl)",
           "font-avrel-sans": "var(--avrel-font-sans)",
           "font-avrel-mono": "var(--avrel-font-mono)",
           "shadow-avrel-sm": "var(--avrel-shadow-sm)",
@@ -3742,6 +3821,8 @@
           "color-avrel-fg": "var(--avrel-fg)",
           "color-avrel-fg-muted": "var(--avrel-fg-muted)",
           "color-avrel-fg-subtle": "var(--avrel-fg-subtle)",
+          "color-avrel-primary": "var(--avrel-primary)",
+          "color-avrel-primary-fg": "var(--avrel-primary-fg)",
           "color-avrel-accent": "var(--avrel-accent)",
           "color-avrel-accent-fg": "var(--avrel-accent-fg)",
           "color-avrel-accent-soft": "var(--avrel-accent-soft)",
@@ -3760,6 +3841,7 @@
           "radius-avrel-sm": "var(--avrel-radius-sm)",
           "radius-avrel-md": "var(--avrel-radius-md)",
           "radius-avrel-lg": "var(--avrel-radius-lg)",
+          "radius-avrel-xl": "var(--avrel-radius-xl)",
           "font-avrel-sans": "var(--avrel-font-sans)",
           "font-avrel-mono": "var(--avrel-font-mono)",
           "shadow-avrel-sm": "var(--avrel-shadow-sm)",
@@ -3793,6 +3875,7 @@
         "avrel-lib-hooks",
         "avrel-primitive-controls",
         "avrel-primitive-icons",
+        "avrel-primitive-surface",
         "avrel-styles",
         "avrel-utils",
         "streaming-message",
@@ -3836,6 +3919,11 @@
           "target": "@components/avrel/_primitives/icons.tsx"
         },
         {
+          "path": "packages/ui/src/primitives/surface.tsx",
+          "type": "registry:component",
+          "target": "@components/avrel/_primitives/surface.tsx"
+        },
+        {
           "path": "packages/ui/src/components/message-thread/index.tsx",
           "type": "registry:component",
           "target": "@components/avrel/message-thread/index.tsx"
@@ -3871,6 +3959,11 @@
           "target": "@lib/avrel/hooks.ts"
         },
         {
+          "path": "packages/ui/src/lib/interaction.ts",
+          "type": "registry:lib",
+          "target": "@lib/avrel/interaction.ts"
+        },
+        {
           "path": "packages/ui/src/lib/tokens.ts",
           "type": "registry:lib",
           "target": "@lib/avrel/tokens.ts"
@@ -3893,6 +3986,7 @@
             "avrel-lib-hooks",
             "avrel-primitive-controls",
             "avrel-primitive-icons",
+            "avrel-primitive-surface",
             "avrel-styles",
             "avrel-utils",
             "streaming-message",
@@ -3915,6 +4009,8 @@
           "color-avrel-fg": "var(--avrel-fg)",
           "color-avrel-fg-muted": "var(--avrel-fg-muted)",
           "color-avrel-fg-subtle": "var(--avrel-fg-subtle)",
+          "color-avrel-primary": "var(--avrel-primary)",
+          "color-avrel-primary-fg": "var(--avrel-primary-fg)",
           "color-avrel-accent": "var(--avrel-accent)",
           "color-avrel-accent-fg": "var(--avrel-accent-fg)",
           "color-avrel-accent-soft": "var(--avrel-accent-soft)",
@@ -3933,6 +4029,7 @@
           "radius-avrel-sm": "var(--avrel-radius-sm)",
           "radius-avrel-md": "var(--avrel-radius-md)",
           "radius-avrel-lg": "var(--avrel-radius-lg)",
+          "radius-avrel-xl": "var(--avrel-radius-xl)",
           "font-avrel-sans": "var(--avrel-font-sans)",
           "font-avrel-mono": "var(--avrel-font-mono)",
           "shadow-avrel-sm": "var(--avrel-shadow-sm)",
@@ -4003,6 +4100,11 @@
           "target": "@components/avrel/_primitives/icons.tsx"
         },
         {
+          "path": "packages/ui/src/primitives/surface.tsx",
+          "type": "registry:component",
+          "target": "@components/avrel/_primitives/surface.tsx"
+        },
+        {
           "path": "packages/ui/src/components/message-thread/connected.tsx",
           "type": "registry:component",
           "target": "@components/avrel/message-thread/connected.tsx"
@@ -4043,6 +4145,11 @@
           "target": "@lib/avrel/hooks.ts"
         },
         {
+          "path": "packages/ui/src/lib/interaction.ts",
+          "type": "registry:lib",
+          "target": "@lib/avrel/interaction.ts"
+        },
+        {
           "path": "packages/ui/src/lib/tokens.ts",
           "type": "registry:lib",
           "target": "@lib/avrel/tokens.ts"
@@ -4080,6 +4187,8 @@
           "color-avrel-fg": "var(--avrel-fg)",
           "color-avrel-fg-muted": "var(--avrel-fg-muted)",
           "color-avrel-fg-subtle": "var(--avrel-fg-subtle)",
+          "color-avrel-primary": "var(--avrel-primary)",
+          "color-avrel-primary-fg": "var(--avrel-primary-fg)",
           "color-avrel-accent": "var(--avrel-accent)",
           "color-avrel-accent-fg": "var(--avrel-accent-fg)",
           "color-avrel-accent-soft": "var(--avrel-accent-soft)",
@@ -4098,6 +4207,7 @@
           "radius-avrel-sm": "var(--avrel-radius-sm)",
           "radius-avrel-md": "var(--avrel-radius-md)",
           "radius-avrel-lg": "var(--avrel-radius-lg)",
+          "radius-avrel-xl": "var(--avrel-radius-xl)",
           "font-avrel-sans": "var(--avrel-font-sans)",
           "font-avrel-mono": "var(--avrel-font-mono)",
           "shadow-avrel-sm": "var(--avrel-shadow-sm)",
@@ -4123,8 +4233,9 @@
         "avrel-lib-hooks",
         "avrel-lib-interaction",
         "avrel-primitive-collapsible",
-        "avrel-primitive-surface",
+        "avrel-primitive-icons",
         "avrel-styles",
+        "avrel-utils",
         "theme-minimal",
         "theme-provider"
       ],
@@ -4155,14 +4266,9 @@
           "target": "@components/avrel/_primitives/collapsible.tsx"
         },
         {
-          "path": "packages/ui/src/primitives/controls.tsx",
+          "path": "packages/ui/src/primitives/icons.tsx",
           "type": "registry:component",
-          "target": "@components/avrel/_primitives/controls.tsx"
-        },
-        {
-          "path": "packages/ui/src/primitives/surface.tsx",
-          "type": "registry:component",
-          "target": "@components/avrel/_primitives/surface.tsx"
+          "target": "@components/avrel/_primitives/icons.tsx"
         },
         {
           "path": "packages/ui/src/components/plan-tracker/index.tsx",
@@ -4207,8 +4313,9 @@
             "avrel-lib-hooks",
             "avrel-lib-interaction",
             "avrel-primitive-collapsible",
-            "avrel-primitive-surface",
+            "avrel-primitive-icons",
             "avrel-styles",
+            "avrel-utils",
             "theme-minimal",
             "theme-provider"
           ],
@@ -4228,6 +4335,8 @@
           "color-avrel-fg": "var(--avrel-fg)",
           "color-avrel-fg-muted": "var(--avrel-fg-muted)",
           "color-avrel-fg-subtle": "var(--avrel-fg-subtle)",
+          "color-avrel-primary": "var(--avrel-primary)",
+          "color-avrel-primary-fg": "var(--avrel-primary-fg)",
           "color-avrel-accent": "var(--avrel-accent)",
           "color-avrel-accent-fg": "var(--avrel-accent-fg)",
           "color-avrel-accent-soft": "var(--avrel-accent-soft)",
@@ -4246,6 +4355,7 @@
           "radius-avrel-sm": "var(--avrel-radius-sm)",
           "radius-avrel-md": "var(--avrel-radius-md)",
           "radius-avrel-lg": "var(--avrel-radius-lg)",
+          "radius-avrel-xl": "var(--avrel-radius-xl)",
           "font-avrel-sans": "var(--avrel-font-sans)",
           "font-avrel-mono": "var(--avrel-font-mono)",
           "shadow-avrel-sm": "var(--avrel-shadow-sm)",
@@ -4299,14 +4409,9 @@
           "target": "@components/avrel/_primitives/collapsible.tsx"
         },
         {
-          "path": "packages/ui/src/primitives/controls.tsx",
+          "path": "packages/ui/src/primitives/icons.tsx",
           "type": "registry:component",
-          "target": "@components/avrel/_primitives/controls.tsx"
-        },
-        {
-          "path": "packages/ui/src/primitives/surface.tsx",
-          "type": "registry:component",
-          "target": "@components/avrel/_primitives/surface.tsx"
+          "target": "@components/avrel/_primitives/icons.tsx"
         },
         {
           "path": "packages/ui/src/components/plan-tracker/connected.tsx",
@@ -4377,6 +4482,8 @@
           "color-avrel-fg": "var(--avrel-fg)",
           "color-avrel-fg-muted": "var(--avrel-fg-muted)",
           "color-avrel-fg-subtle": "var(--avrel-fg-subtle)",
+          "color-avrel-primary": "var(--avrel-primary)",
+          "color-avrel-primary-fg": "var(--avrel-primary-fg)",
           "color-avrel-accent": "var(--avrel-accent)",
           "color-avrel-accent-fg": "var(--avrel-accent-fg)",
           "color-avrel-accent-soft": "var(--avrel-accent-soft)",
@@ -4395,6 +4502,7 @@
           "radius-avrel-sm": "var(--avrel-radius-sm)",
           "radius-avrel-md": "var(--avrel-radius-md)",
           "radius-avrel-lg": "var(--avrel-radius-lg)",
+          "radius-avrel-xl": "var(--avrel-radius-xl)",
           "font-avrel-sans": "var(--avrel-font-sans)",
           "font-avrel-mono": "var(--avrel-font-mono)",
           "shadow-avrel-sm": "var(--avrel-shadow-sm)",
@@ -4423,6 +4531,7 @@
         "avrel-lib-interaction",
         "avrel-primitive-controls",
         "avrel-primitive-gate",
+        "avrel-primitive-icons",
         "avrel-primitive-selection",
         "avrel-primitive-surface",
         "avrel-styles",
@@ -4539,6 +4648,7 @@
             "avrel-lib-interaction",
             "avrel-primitive-controls",
             "avrel-primitive-gate",
+            "avrel-primitive-icons",
             "avrel-primitive-selection",
             "avrel-primitive-surface",
             "avrel-styles",
@@ -4561,6 +4671,8 @@
           "color-avrel-fg": "var(--avrel-fg)",
           "color-avrel-fg-muted": "var(--avrel-fg-muted)",
           "color-avrel-fg-subtle": "var(--avrel-fg-subtle)",
+          "color-avrel-primary": "var(--avrel-primary)",
+          "color-avrel-primary-fg": "var(--avrel-primary-fg)",
           "color-avrel-accent": "var(--avrel-accent)",
           "color-avrel-accent-fg": "var(--avrel-accent-fg)",
           "color-avrel-accent-soft": "var(--avrel-accent-soft)",
@@ -4579,6 +4691,7 @@
           "radius-avrel-sm": "var(--avrel-radius-sm)",
           "radius-avrel-md": "var(--avrel-radius-md)",
           "radius-avrel-lg": "var(--avrel-radius-lg)",
+          "radius-avrel-xl": "var(--avrel-radius-xl)",
           "font-avrel-sans": "var(--avrel-font-sans)",
           "font-avrel-mono": "var(--avrel-font-mono)",
           "shadow-avrel-sm": "var(--avrel-shadow-sm)",
@@ -4742,6 +4855,8 @@
           "color-avrel-fg": "var(--avrel-fg)",
           "color-avrel-fg-muted": "var(--avrel-fg-muted)",
           "color-avrel-fg-subtle": "var(--avrel-fg-subtle)",
+          "color-avrel-primary": "var(--avrel-primary)",
+          "color-avrel-primary-fg": "var(--avrel-primary-fg)",
           "color-avrel-accent": "var(--avrel-accent)",
           "color-avrel-accent-fg": "var(--avrel-accent-fg)",
           "color-avrel-accent-soft": "var(--avrel-accent-soft)",
@@ -4760,6 +4875,7 @@
           "radius-avrel-sm": "var(--avrel-radius-sm)",
           "radius-avrel-md": "var(--avrel-radius-md)",
           "radius-avrel-lg": "var(--avrel-radius-lg)",
+          "radius-avrel-xl": "var(--avrel-radius-xl)",
           "font-avrel-sans": "var(--avrel-font-sans)",
           "font-avrel-mono": "var(--avrel-font-mono)",
           "shadow-avrel-sm": "var(--avrel-shadow-sm)",
@@ -4783,7 +4899,7 @@
       "registryDependencies": [
         "avrel-lib-interaction",
         "avrel-primitive-collapsible",
-        "avrel-primitive-surface",
+        "avrel-primitive-icons",
         "avrel-styles",
         "avrel-utils",
         "theme-minimal",
@@ -4816,14 +4932,9 @@
           "target": "@components/avrel/_primitives/collapsible.tsx"
         },
         {
-          "path": "packages/ui/src/primitives/controls.tsx",
+          "path": "packages/ui/src/primitives/icons.tsx",
           "type": "registry:component",
-          "target": "@components/avrel/_primitives/controls.tsx"
-        },
-        {
-          "path": "packages/ui/src/primitives/surface.tsx",
-          "type": "registry:component",
-          "target": "@components/avrel/_primitives/surface.tsx"
+          "target": "@components/avrel/_primitives/icons.tsx"
         },
         {
           "path": "packages/ui/src/components/reasoning-block/index.tsx",
@@ -4867,7 +4978,7 @@
           "registryDependencies": [
             "avrel-lib-interaction",
             "avrel-primitive-collapsible",
-            "avrel-primitive-surface",
+            "avrel-primitive-icons",
             "avrel-styles",
             "avrel-utils",
             "theme-minimal",
@@ -4889,6 +5000,8 @@
           "color-avrel-fg": "var(--avrel-fg)",
           "color-avrel-fg-muted": "var(--avrel-fg-muted)",
           "color-avrel-fg-subtle": "var(--avrel-fg-subtle)",
+          "color-avrel-primary": "var(--avrel-primary)",
+          "color-avrel-primary-fg": "var(--avrel-primary-fg)",
           "color-avrel-accent": "var(--avrel-accent)",
           "color-avrel-accent-fg": "var(--avrel-accent-fg)",
           "color-avrel-accent-soft": "var(--avrel-accent-soft)",
@@ -4907,6 +5020,7 @@
           "radius-avrel-sm": "var(--avrel-radius-sm)",
           "radius-avrel-md": "var(--avrel-radius-md)",
           "radius-avrel-lg": "var(--avrel-radius-lg)",
+          "radius-avrel-xl": "var(--avrel-radius-xl)",
           "font-avrel-sans": "var(--avrel-font-sans)",
           "font-avrel-mono": "var(--avrel-font-mono)",
           "shadow-avrel-sm": "var(--avrel-shadow-sm)",
@@ -4959,14 +5073,9 @@
           "target": "@components/avrel/_primitives/collapsible.tsx"
         },
         {
-          "path": "packages/ui/src/primitives/controls.tsx",
+          "path": "packages/ui/src/primitives/icons.tsx",
           "type": "registry:component",
-          "target": "@components/avrel/_primitives/controls.tsx"
-        },
-        {
-          "path": "packages/ui/src/primitives/surface.tsx",
-          "type": "registry:component",
-          "target": "@components/avrel/_primitives/surface.tsx"
+          "target": "@components/avrel/_primitives/icons.tsx"
         },
         {
           "path": "packages/ui/src/components/reasoning-block/connected.tsx",
@@ -5037,6 +5146,8 @@
           "color-avrel-fg": "var(--avrel-fg)",
           "color-avrel-fg-muted": "var(--avrel-fg-muted)",
           "color-avrel-fg-subtle": "var(--avrel-fg-subtle)",
+          "color-avrel-primary": "var(--avrel-primary)",
+          "color-avrel-primary-fg": "var(--avrel-primary-fg)",
           "color-avrel-accent": "var(--avrel-accent)",
           "color-avrel-accent-fg": "var(--avrel-accent-fg)",
           "color-avrel-accent-soft": "var(--avrel-accent-soft)",
@@ -5055,6 +5166,7 @@
           "radius-avrel-sm": "var(--avrel-radius-sm)",
           "radius-avrel-md": "var(--avrel-radius-md)",
           "radius-avrel-lg": "var(--avrel-radius-lg)",
+          "radius-avrel-xl": "var(--avrel-radius-xl)",
           "font-avrel-sans": "var(--avrel-font-sans)",
           "font-avrel-mono": "var(--avrel-font-mono)",
           "shadow-avrel-sm": "var(--avrel-shadow-sm)",
@@ -5195,6 +5307,8 @@
           "color-avrel-fg": "var(--avrel-fg)",
           "color-avrel-fg-muted": "var(--avrel-fg-muted)",
           "color-avrel-fg-subtle": "var(--avrel-fg-subtle)",
+          "color-avrel-primary": "var(--avrel-primary)",
+          "color-avrel-primary-fg": "var(--avrel-primary-fg)",
           "color-avrel-accent": "var(--avrel-accent)",
           "color-avrel-accent-fg": "var(--avrel-accent-fg)",
           "color-avrel-accent-soft": "var(--avrel-accent-soft)",
@@ -5213,6 +5327,7 @@
           "radius-avrel-sm": "var(--avrel-radius-sm)",
           "radius-avrel-md": "var(--avrel-radius-md)",
           "radius-avrel-lg": "var(--avrel-radius-lg)",
+          "radius-avrel-xl": "var(--avrel-radius-xl)",
           "font-avrel-sans": "var(--avrel-font-sans)",
           "font-avrel-mono": "var(--avrel-font-mono)",
           "shadow-avrel-sm": "var(--avrel-shadow-sm)",
@@ -5349,6 +5464,8 @@
           "color-avrel-fg": "var(--avrel-fg)",
           "color-avrel-fg-muted": "var(--avrel-fg-muted)",
           "color-avrel-fg-subtle": "var(--avrel-fg-subtle)",
+          "color-avrel-primary": "var(--avrel-primary)",
+          "color-avrel-primary-fg": "var(--avrel-primary-fg)",
           "color-avrel-accent": "var(--avrel-accent)",
           "color-avrel-accent-fg": "var(--avrel-accent-fg)",
           "color-avrel-accent-soft": "var(--avrel-accent-soft)",
@@ -5367,6 +5484,7 @@
           "radius-avrel-sm": "var(--avrel-radius-sm)",
           "radius-avrel-md": "var(--avrel-radius-md)",
           "radius-avrel-lg": "var(--avrel-radius-lg)",
+          "radius-avrel-xl": "var(--avrel-radius-xl)",
           "font-avrel-sans": "var(--avrel-font-sans)",
           "font-avrel-mono": "var(--avrel-font-mono)",
           "shadow-avrel-sm": "var(--avrel-shadow-sm)",
@@ -5388,8 +5506,10 @@
       "devDependencies": [],
       "registryDependencies": [
         "avrel-lib-interaction",
+        "avrel-primitive-icons",
         "avrel-primitive-surface",
         "avrel-styles",
+        "avrel-utils",
         "theme-minimal",
         "theme-provider"
       ],
@@ -5418,6 +5538,11 @@
           "path": "packages/ui/src/primitives/controls.tsx",
           "type": "registry:component",
           "target": "@components/avrel/_primitives/controls.tsx"
+        },
+        {
+          "path": "packages/ui/src/primitives/icons.tsx",
+          "type": "registry:component",
+          "target": "@components/avrel/_primitives/icons.tsx"
         },
         {
           "path": "packages/ui/src/primitives/surface.tsx",
@@ -5465,8 +5590,10 @@
           "component": "subagent-activity",
           "registryDependencies": [
             "avrel-lib-interaction",
+            "avrel-primitive-icons",
             "avrel-primitive-surface",
             "avrel-styles",
+            "avrel-utils",
             "theme-minimal",
             "theme-provider"
           ],
@@ -5486,6 +5613,8 @@
           "color-avrel-fg": "var(--avrel-fg)",
           "color-avrel-fg-muted": "var(--avrel-fg-muted)",
           "color-avrel-fg-subtle": "var(--avrel-fg-subtle)",
+          "color-avrel-primary": "var(--avrel-primary)",
+          "color-avrel-primary-fg": "var(--avrel-primary-fg)",
           "color-avrel-accent": "var(--avrel-accent)",
           "color-avrel-accent-fg": "var(--avrel-accent-fg)",
           "color-avrel-accent-soft": "var(--avrel-accent-soft)",
@@ -5504,6 +5633,7 @@
           "radius-avrel-sm": "var(--avrel-radius-sm)",
           "radius-avrel-md": "var(--avrel-radius-md)",
           "radius-avrel-lg": "var(--avrel-radius-lg)",
+          "radius-avrel-xl": "var(--avrel-radius-xl)",
           "font-avrel-sans": "var(--avrel-font-sans)",
           "font-avrel-mono": "var(--avrel-font-mono)",
           "shadow-avrel-sm": "var(--avrel-shadow-sm)",
@@ -5553,6 +5683,11 @@
           "path": "packages/ui/src/primitives/controls.tsx",
           "type": "registry:component",
           "target": "@components/avrel/_primitives/controls.tsx"
+        },
+        {
+          "path": "packages/ui/src/primitives/icons.tsx",
+          "type": "registry:component",
+          "target": "@components/avrel/_primitives/icons.tsx"
         },
         {
           "path": "packages/ui/src/primitives/surface.tsx",
@@ -5628,6 +5763,8 @@
           "color-avrel-fg": "var(--avrel-fg)",
           "color-avrel-fg-muted": "var(--avrel-fg-muted)",
           "color-avrel-fg-subtle": "var(--avrel-fg-subtle)",
+          "color-avrel-primary": "var(--avrel-primary)",
+          "color-avrel-primary-fg": "var(--avrel-primary-fg)",
           "color-avrel-accent": "var(--avrel-accent)",
           "color-avrel-accent-fg": "var(--avrel-accent-fg)",
           "color-avrel-accent-soft": "var(--avrel-accent-soft)",
@@ -5646,6 +5783,7 @@
           "radius-avrel-sm": "var(--avrel-radius-sm)",
           "radius-avrel-md": "var(--avrel-radius-md)",
           "radius-avrel-lg": "var(--avrel-radius-lg)",
+          "radius-avrel-xl": "var(--avrel-radius-xl)",
           "font-avrel-sans": "var(--avrel-font-sans)",
           "font-avrel-mono": "var(--avrel-font-mono)",
           "shadow-avrel-sm": "var(--avrel-shadow-sm)",
@@ -5778,6 +5916,8 @@
           "color-avrel-fg": "var(--avrel-fg)",
           "color-avrel-fg-muted": "var(--avrel-fg-muted)",
           "color-avrel-fg-subtle": "var(--avrel-fg-subtle)",
+          "color-avrel-primary": "var(--avrel-primary)",
+          "color-avrel-primary-fg": "var(--avrel-primary-fg)",
           "color-avrel-accent": "var(--avrel-accent)",
           "color-avrel-accent-fg": "var(--avrel-accent-fg)",
           "color-avrel-accent-soft": "var(--avrel-accent-soft)",
@@ -5796,6 +5936,7 @@
           "radius-avrel-sm": "var(--avrel-radius-sm)",
           "radius-avrel-md": "var(--avrel-radius-md)",
           "radius-avrel-lg": "var(--avrel-radius-lg)",
+          "radius-avrel-xl": "var(--avrel-radius-xl)",
           "font-avrel-sans": "var(--avrel-font-sans)",
           "font-avrel-mono": "var(--avrel-font-mono)",
           "shadow-avrel-sm": "var(--avrel-shadow-sm)",
@@ -6011,6 +6152,8 @@
           "color-avrel-fg": "var(--avrel-fg)",
           "color-avrel-fg-muted": "var(--avrel-fg-muted)",
           "color-avrel-fg-subtle": "var(--avrel-fg-subtle)",
+          "color-avrel-primary": "var(--avrel-primary)",
+          "color-avrel-primary-fg": "var(--avrel-primary-fg)",
           "color-avrel-accent": "var(--avrel-accent)",
           "color-avrel-accent-fg": "var(--avrel-accent-fg)",
           "color-avrel-accent-soft": "var(--avrel-accent-soft)",
@@ -6029,6 +6172,7 @@
           "radius-avrel-sm": "var(--avrel-radius-sm)",
           "radius-avrel-md": "var(--avrel-radius-md)",
           "radius-avrel-lg": "var(--avrel-radius-lg)",
+          "radius-avrel-xl": "var(--avrel-radius-xl)",
           "font-avrel-sans": "var(--avrel-font-sans)",
           "font-avrel-mono": "var(--avrel-font-mono)",
           "shadow-avrel-sm": "var(--avrel-shadow-sm)",
@@ -6158,6 +6302,8 @@
           "color-avrel-fg": "var(--avrel-fg)",
           "color-avrel-fg-muted": "var(--avrel-fg-muted)",
           "color-avrel-fg-subtle": "var(--avrel-fg-subtle)",
+          "color-avrel-primary": "var(--avrel-primary)",
+          "color-avrel-primary-fg": "var(--avrel-primary-fg)",
           "color-avrel-accent": "var(--avrel-accent)",
           "color-avrel-accent-fg": "var(--avrel-accent-fg)",
           "color-avrel-accent-soft": "var(--avrel-accent-soft)",
@@ -6176,6 +6322,7 @@
           "radius-avrel-sm": "var(--avrel-radius-sm)",
           "radius-avrel-md": "var(--avrel-radius-md)",
           "radius-avrel-lg": "var(--avrel-radius-lg)",
+          "radius-avrel-xl": "var(--avrel-radius-xl)",
           "font-avrel-sans": "var(--avrel-font-sans)",
           "font-avrel-mono": "var(--avrel-font-mono)",
           "shadow-avrel-sm": "var(--avrel-shadow-sm)",
@@ -6200,8 +6347,10 @@
         "avrel-lib-hooks",
         "avrel-lib-interaction",
         "avrel-primitive-collapsible",
+        "avrel-primitive-icons",
         "avrel-primitive-surface",
         "avrel-styles",
+        "avrel-utils",
         "theme-minimal",
         "theme-provider"
       ],
@@ -6235,6 +6384,11 @@
           "path": "packages/ui/src/primitives/controls.tsx",
           "type": "registry:component",
           "target": "@components/avrel/_primitives/controls.tsx"
+        },
+        {
+          "path": "packages/ui/src/primitives/icons.tsx",
+          "type": "registry:component",
+          "target": "@components/avrel/_primitives/icons.tsx"
         },
         {
           "path": "packages/ui/src/primitives/surface.tsx",
@@ -6289,8 +6443,10 @@
             "avrel-lib-hooks",
             "avrel-lib-interaction",
             "avrel-primitive-collapsible",
+            "avrel-primitive-icons",
             "avrel-primitive-surface",
             "avrel-styles",
+            "avrel-utils",
             "theme-minimal",
             "theme-provider"
           ],
@@ -6310,6 +6466,8 @@
           "color-avrel-fg": "var(--avrel-fg)",
           "color-avrel-fg-muted": "var(--avrel-fg-muted)",
           "color-avrel-fg-subtle": "var(--avrel-fg-subtle)",
+          "color-avrel-primary": "var(--avrel-primary)",
+          "color-avrel-primary-fg": "var(--avrel-primary-fg)",
           "color-avrel-accent": "var(--avrel-accent)",
           "color-avrel-accent-fg": "var(--avrel-accent-fg)",
           "color-avrel-accent-soft": "var(--avrel-accent-soft)",
@@ -6328,6 +6486,7 @@
           "radius-avrel-sm": "var(--avrel-radius-sm)",
           "radius-avrel-md": "var(--avrel-radius-md)",
           "radius-avrel-lg": "var(--avrel-radius-lg)",
+          "radius-avrel-xl": "var(--avrel-radius-xl)",
           "font-avrel-sans": "var(--avrel-font-sans)",
           "font-avrel-mono": "var(--avrel-font-mono)",
           "shadow-avrel-sm": "var(--avrel-shadow-sm)",
@@ -6383,6 +6542,11 @@
           "path": "packages/ui/src/primitives/controls.tsx",
           "type": "registry:component",
           "target": "@components/avrel/_primitives/controls.tsx"
+        },
+        {
+          "path": "packages/ui/src/primitives/icons.tsx",
+          "type": "registry:component",
+          "target": "@components/avrel/_primitives/icons.tsx"
         },
         {
           "path": "packages/ui/src/primitives/surface.tsx",
@@ -6463,6 +6627,8 @@
           "color-avrel-fg": "var(--avrel-fg)",
           "color-avrel-fg-muted": "var(--avrel-fg-muted)",
           "color-avrel-fg-subtle": "var(--avrel-fg-subtle)",
+          "color-avrel-primary": "var(--avrel-primary)",
+          "color-avrel-primary-fg": "var(--avrel-primary-fg)",
           "color-avrel-accent": "var(--avrel-accent)",
           "color-avrel-accent-fg": "var(--avrel-accent-fg)",
           "color-avrel-accent-soft": "var(--avrel-accent-soft)",
@@ -6481,6 +6647,7 @@
           "radius-avrel-sm": "var(--avrel-radius-sm)",
           "radius-avrel-md": "var(--avrel-radius-md)",
           "radius-avrel-lg": "var(--avrel-radius-lg)",
+          "radius-avrel-xl": "var(--avrel-radius-xl)",
           "font-avrel-sans": "var(--avrel-font-sans)",
           "font-avrel-mono": "var(--avrel-font-mono)",
           "shadow-avrel-sm": "var(--avrel-shadow-sm)",

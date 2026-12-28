@@ -23,6 +23,7 @@
     "--avrel-font-medium",
     "--avrel-font-meta",
     "--avrel-font-semibold",
+    "--avrel-hairline-strong",
     "--avrel-line-height",
     "--avrel-line-height-tight",
     "--avrel-radius-full",

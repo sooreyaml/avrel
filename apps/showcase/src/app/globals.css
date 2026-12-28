@@ -2430,3 +2430,45 @@ p {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Side-by-side Light/Dark ThemeProvider demo */
+.component-preview__theme-demo {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+}
+
+.component-preview__theme-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.component-preview__theme-split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 0.875rem;
+  width: 100%;
+}
+
+.component-preview__theme-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--avrel-hairline);
+  border-radius: 1rem;
+  background: var(--avrel-bg);
+}
+
+.component-preview__theme-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--avrel-fg-subtle);
+}

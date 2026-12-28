@@ -14,8 +14,10 @@ import {
 import { cn } from "../../lib/cn.js";
 import { useIsomorphicLayoutEffect, useMediaQuery } from "../../lib/hooks.js";
 import {
+  AVREL_DENSITIES,
   AVREL_THEMES,
   AVREL_TOKEN_NAMES,
+  type AvrelDensity,
   type AvrelMode,
   type AvrelResolvedMode,
   type AvrelTheme,
@@ -29,18 +31,22 @@ export interface AvrelThemeContextValue {
   theme: AvrelTheme;
   mode: AvrelMode;
   resolvedMode: AvrelResolvedMode;
+  density: AvrelDensity;
   tokens: ThemeTokenMap;
   setTheme: (theme: AvrelTheme) => void;
   setMode: (mode: AvrelMode) => void;
+  setDensity: (density: AvrelDensity) => void;
 }
 
 const defaultContext: AvrelThemeContextValue = {
   theme: "minimal",
   mode: "light",
   resolvedMode: "light",
+  density: "comfortable",
   tokens: {},
   setTheme: () => {},
   setMode: () => {},
+  setDensity: () => {},
 };
 
 export const AvrelThemeContext = createContext<AvrelThemeContextValue>(defaultContext);
@@ -57,11 +63,14 @@ export interface ThemeProviderProps extends Omit<HTMLAttributes<HTMLDivElement>,
   defaultTheme?: AvrelTheme;
   mode?: AvrelMode;
   defaultMode?: AvrelMode;
+  density?: AvrelDensity;
+  defaultDensity?: AvrelDensity;
   tokens?: AvrelTokenOverrides;
   scope?: "local" | "document";
   style?: CSSProperties;
   onThemeChange?: (theme: AvrelTheme) => void;
   onModeChange?: (mode: AvrelMode) => void;
+  onDensityChange?: (density: AvrelDensity) => void;
 }
 
 const knownTokens = new Set<string>(AVREL_TOKEN_NAMES);
@@ -82,11 +91,18 @@ function validTheme(theme: AvrelTheme | undefined): AvrelTheme | undefined {
   return theme !== undefined && AVREL_THEMES.includes(theme) ? theme : undefined;
 }
 
-export function themeAttributes(context: Pick<AvrelThemeContextValue, "theme" | "mode">) {
+function validDensity(density: AvrelDensity | undefined): AvrelDensity | undefined {
+  return density !== undefined && AVREL_DENSITIES.includes(density) ? density : undefined;
+}
+
+export function themeAttributes(
+  context: Pick<AvrelThemeContextValue, "theme" | "mode"> & { density?: AvrelDensity },
+) {
   return {
     "data-avrel-theme": context.theme,
     "data-avrel-preset": context.theme,
     "data-avrel-mode": context.mode,
+    ...(context.density ? { "data-avrel-density": context.density } : {}),
   };
 }
 
@@ -101,10 +117,13 @@ export const ThemeProvider = forwardRef<HTMLDivElement, ThemeProviderProps>(func
     defaultTheme,
     mode: modeProp,
     defaultMode,
+    density: densityProp,
+    defaultDensity,
     tokens,
     scope = "local",
     onThemeChange,
     onModeChange,
+    onDensityChange,
     className,
     style,
     children,
@@ -115,10 +134,12 @@ export const ThemeProvider = forwardRef<HTMLDivElement, ThemeProviderProps>(func
   const parent = useContext(AvrelThemeContext);
   const [localTheme, setLocalTheme] = useState<AvrelTheme | undefined>(defaultTheme);
   const [localMode, setLocalMode] = useState<AvrelMode | undefined>(defaultMode);
+  const [localDensity, setLocalDensity] = useState<AvrelDensity | undefined>(defaultDensity);
 
   const theme =
     validTheme(themeProp) ?? validTheme(preset) ?? validTheme(localTheme) ?? parent.theme;
   const mode = modeProp ?? localMode ?? parent.mode;
+  const density = validDensity(densityProp) ?? validDensity(localDensity) ?? parent.density;
   const prefersDark = useMediaQuery("(prefers-color-scheme: dark)");
   const resolvedMode: AvrelResolvedMode =
     mode === "system" ? (prefersDark ? "dark" : "light") : mode;
@@ -143,11 +164,18 @@ export const ThemeProvider = forwardRef<HTMLDivElement, ThemeProviderProps>(func
     },
     [modeProp, onModeChange],
   );
+  const setDensity = useCallback(
+    (next: AvrelDensity) => {
+      if (densityProp === undefined) setLocalDensity(next);
+      onDensityChange?.(next);
+    },
+    [densityProp, onDensityChange],
+  );
 
   useIsomorphicLayoutEffect(() => {
     if (scope !== "document") return;
     const element = document.documentElement;
-    const attributes = themeAttributes({ theme, mode });
+    const attributes = themeAttributes({ theme, mode, density });
     const previousAttributes = Object.keys(attributes).map(
       (key) => [key, element.getAttribute(key)] as const,
     );
@@ -169,11 +197,20 @@ export const ThemeProvider = forwardRef<HTMLDivElement, ThemeProviderProps>(func
         else element.style.removeProperty(key);
       }
     };
-  }, [scope, theme, mode, mergedTokens]);
+  }, [scope, theme, mode, density, mergedTokens]);
 
   const context = useMemo<AvrelThemeContextValue>(
-    () => ({ theme, mode, resolvedMode, tokens: mergedTokens, setTheme, setMode }),
-    [theme, mode, resolvedMode, mergedTokens, setTheme, setMode],
+    () => ({
+      theme,
+      mode,
+      resolvedMode,
+      density,
+      tokens: mergedTokens,
+      setTheme,
+      setMode,
+      setDensity,
+    }),
+    [theme, mode, resolvedMode, density, mergedTokens, setTheme, setMode, setDensity],
   );
 
   const hasOverrides = Object.keys(mergedTokens).length > 0;

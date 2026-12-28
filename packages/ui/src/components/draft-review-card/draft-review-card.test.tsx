@@ -97,6 +97,7 @@ describe("DraftReviewCard", () => {
     );
     expect(screen.queryByRole("button", { name: "Edit" })).toBeNull();
     expect(screen.getByText("#general")).toBeDefined();
+    click("Reject");
     change("Rejection reason (optional)", "Too early");
     click("Reject");
     expect((await screen.findByRole("alert")).textContent).toBe("Offline");
@@ -191,6 +192,7 @@ describe("DraftReviewCard", () => {
           ),
         );
       } else if (mode === "rejected") {
+        click("Reject");
         click("Reject");
         await waitFor(() =>
           expect(submit).toHaveBeenCalledWith(

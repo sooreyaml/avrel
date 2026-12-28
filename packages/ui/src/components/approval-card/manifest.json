@@ -30,6 +30,7 @@
     "--avrel-radius-full",
     "--avrel-radius-lg",
     "--avrel-radius-md",
+    "--avrel-radius-sm",
     "--avrel-ring",
     "--avrel-safe-bottom",
     "--avrel-safe-left",

@@ -11,7 +11,8 @@ import {
 } from "../../lib/interaction.js";
 import { Button, Input, Select } from "../../primitives/controls.js";
 import { Checkbox } from "../../primitives/checkbox.js";
-import { ErrorBanner, panelClass, StatusBadge } from "../../primitives/surface.js";
+import { Icon } from "../../primitives/icons.js";
+import { decisionCardClass, ErrorBanner, StatusBadge } from "../../primitives/surface.js";
 import { Gate, type GateOptions } from "../../primitives/gate.js";
 import {
   initialFormValues,
@@ -137,7 +138,7 @@ export const InlineFormCard = forwardRef<HTMLElement, InlineFormCardProps>(funct
         ref={ref}
         aria-label={rest["aria-label"] ?? title}
         aria-busy={submission.submitting || undefined}
-        className={panelClass("inline-form-card", className)}
+        className={decisionCardClass("inline-form-card", className)}
         data-avrel-component="inline-form-card"
         data-state={state}
       >
@@ -307,18 +308,24 @@ export const InlineFormCard = forwardRef<HTMLElement, InlineFormCardProps>(funct
                     <label className="avrel-form-field__label" htmlFor={fid}>
                       {labelText}
                     </label>
-                    <Select
-                      {...common}
-                      value={value === undefined || value === null ? "" : String(value)}
-                      onChange={(event) => change(name, event.target.value)}
-                    >
-                      <option value="">Select…</option>
-                      {field.enum.map((option) => (
-                        <option key={option} value={option}>
-                          {option}
-                        </option>
-                      ))}
-                    </Select>
+                    <div className="avrel-inline-form-card__select-wrap">
+                      <Select
+                        {...common}
+                        className="avrel-inline-form-card__select"
+                        value={value === undefined || value === null ? "" : String(value)}
+                        onChange={(event) => change(name, event.target.value)}
+                      >
+                        <option value="">Select…</option>
+                        {field.enum.map((option) => (
+                          <option key={option} value={option}>
+                            {option}
+                          </option>
+                        ))}
+                      </Select>
+                      <span className="avrel-inline-form-card__select-chevron" aria-hidden="true">
+                        <Icon name="chevronDown" size={15} />
+                      </span>
+                    </div>
                   </>
                 );
               } else {

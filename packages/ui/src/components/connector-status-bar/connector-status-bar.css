@@ -1,64 +1,197 @@
 .avrel-connector-status-bar {
-  box-sizing: border-box;
-  display: flex;
+  display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--avrel-space-2);
-  width: 100%;
-  min-width: 0;
-  padding: var(--avrel-space-2) var(--avrel-space-3);
-  border: var(--avrel-border-width) solid var(--avrel-border);
-  border-radius: var(--avrel-radius-md);
-  background: var(--avrel-surface);
-  color: var(--avrel-fg);
+  gap: 0.5rem;
+  max-width: 100%;
   font-family: var(--avrel-font-body);
-  font-size: var(--avrel-text-sm);
 }
-.avrel-connector-status-bar__transport,
-.avrel-connector-status-bar__actions {
-  display: flex;
-  flex-wrap: wrap;
+
+/* Compact pill with overlapping connector icons and status dot. */
+.avrel-connector-status-bar__pill {
+  display: inline-flex;
   align-items: center;
-  gap: var(--avrel-space-2);
-  min-width: 0;
-}
-.avrel-connector-status-bar__detail {
-  color: var(--avrel-fg-muted);
-  font-family: var(--avrel-font-meta);
+  gap: 0.5rem;
+  min-height: 2rem;
+  padding: 0.25rem 0.75rem 0.25rem 0.375rem;
+  border: 1px solid var(--avrel-hairline);
+  border-radius: var(--avrel-radius-full);
+  background: var(--avrel-surface-elevated);
+  color: var(--avrel-fg);
+  font: inherit;
   font-size: var(--avrel-text-xs);
+  font-weight: var(--avrel-font-medium);
+  cursor: pointer;
+  box-shadow: var(--avrel-shadow-card);
+  transition:
+    background-color var(--avrel-duration-fast) var(--avrel-easing),
+    border-color var(--avrel-duration-fast) var(--avrel-easing);
 }
+
+.avrel-connector-status-bar__pill:hover {
+  background: var(--avrel-surface);
+}
+
+.avrel-connector-status-bar__icons {
+  display: inline-flex;
+  align-items: center;
+}
+
+.avrel-connector-status-bar__icon-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: var(--avrel-radius-full);
+  background: var(--avrel-surface);
+  border: 1.5px solid var(--avrel-surface-elevated);
+  color: var(--avrel-fg-muted);
+}
+
+.avrel-connector-status-bar__icon-chip + .avrel-connector-status-bar__icon-chip {
+  margin-inline-start: -0.375rem;
+}
+
+.avrel-connector-status-bar__pill-text {
+  font-variant-numeric: tabular-nums;
+}
+
+.avrel-connector-status-bar__pill-status {
+  color: var(--avrel-fg-muted);
+}
+
+.avrel-connector-status-bar__dot {
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: var(--avrel-radius-full);
+  background: var(--avrel-fg-subtle);
+}
+
+.avrel-connector-status-bar__dot[data-tone="success"] {
+  background: var(--avrel-status-success);
+}
+
+.avrel-connector-status-bar__dot[data-tone="running"] {
+  background: var(--avrel-status-running);
+}
+
+.avrel-connector-status-bar__dot[data-tone="warn"] {
+  background: var(--avrel-status-warn);
+}
+
+.avrel-connector-status-bar__dot[data-tone="error"] {
+  background: var(--avrel-status-error);
+}
+
+.avrel-connector-status-bar__dot[data-pulse="true"] {
+  animation: avrel-pulse var(--avrel-duration-caret) ease-in-out infinite alternate;
+}
+
+/* 320px Liquid Glass popover. */
 .avrel-connector-status-bar__popover {
   width: 20rem;
-  max-height: min(24rem, var(--avrel-viewport-height));
-  overflow: auto;
-  overflow-wrap: anywhere;
+  max-width: calc(100vw - 2rem);
+  padding: 0.875rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
 }
+
+.avrel-connector-status-bar__popover-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
 .avrel-connector-status-bar__popover-title {
-  margin: 0 0 var(--avrel-space-2);
-  font-size: var(--avrel-text-sm);
+  margin: 0;
+  font-size: 0.875rem;
   font-weight: var(--avrel-font-semibold);
 }
+
+.avrel-connector-status-bar__meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.375rem 0.625rem;
+  border-radius: var(--avrel-radius-sm);
+  background: var(--avrel-surface);
+  color: var(--avrel-fg-muted);
+  font-size: var(--avrel-text-xs);
+}
+
+.avrel-connector-status-bar__mono {
+  font-family: var(--avrel-font-mono);
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--avrel-fg-subtle);
+}
+
 .avrel-connector-status-bar__list {
   display: flex;
   flex-direction: column;
-  gap: var(--avrel-space-3);
+  gap: 2px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
+
 .avrel-connector-status-bar__connector {
   display: flex;
-  flex-direction: column;
-  gap: var(--avrel-space-1);
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  padding: 0.375rem 0.5rem;
+  border-radius: var(--avrel-radius-md);
+  transition: background-color var(--avrel-duration-fast) var(--avrel-easing);
 }
+
+.avrel-connector-status-bar__connector:hover {
+  background: var(--avrel-surface);
+}
+
+.avrel-connector-status-bar__row-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.5rem;
+  background: var(--avrel-surface);
+  color: var(--avrel-fg-muted);
+}
+
+.avrel-connector-status-bar__connector-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
 .avrel-connector-status-bar__connector-line {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--avrel-space-2);
+  gap: 0.5rem;
 }
+
+.avrel-connector-status-bar__connector-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
 .avrel-connector-status-bar__name {
+  font-size: 0.8125rem;
   font-weight: var(--avrel-font-medium);
+  color: var(--avrel-fg);
+}
+
+.avrel-connector-status-bar__detail {
+  color: var(--avrel-fg-subtle);
+  font-size: var(--avrel-text-xs);
 }

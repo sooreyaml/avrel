@@ -1,5 +1,8 @@
 "use client";
 
+import { cn } from "../../lib/cn.js";
+import { Icon } from "../../primitives/icons.js";
+
 import {
   forwardRef,
   useMemo,
@@ -10,7 +13,7 @@ import {
 } from "react";
 
 import type { AvrelElementProps } from "../../lib/interaction.js";
-import { panelClass, StatusBadge, type StatusTone } from "../../primitives/surface.js";
+import { type StatusTone } from "../../primitives/surface.js";
 
 export type AvrelSubagentStatus = "spawned" | "running" | "completed" | "failed";
 
@@ -260,35 +263,56 @@ export const SubagentActivity = forwardRef<HTMLElement, SubagentActivityProps>(
                 select({ tree: item, depth, parent: null });
               }}
             >
-              <span
-                className="avrel-subagent-activity__chevron"
-                aria-hidden="true"
-                onClick={(event) => {
-                  if (!expandable) return;
-                  event.stopPropagation();
-                  focus(node.id);
-                  toggle(node.id);
-                }}
-              >
-                {expandable ? (open ? "▾" : "▸") : ""}
+              <span className="avrel-subagent-activity__avatar" aria-hidden="true">
+                <Icon name="bot" size={14} />
               </span>
               <div className="avrel-subagent-activity__content">
                 <div className="avrel-subagent-activity__line">
-                  <span className="avrel-subagent-activity__name">{node.name}</span>
-                  <StatusBadge tone={status.tone} pulse={node.status === "running"}>
-                    {status.label}
-                  </StatusBadge>
-                  <span className="avrel-subagent-activity__tools">
-                    {tools} {tools === 1 ? "tool" : "tools"}
+                  <span
+                    className={cn(
+                      "avrel-subagent-activity__name",
+                      node.status === "running" && "avrel-shimmer",
+                    )}
+                  >
+                    {node.name}
                   </span>
+                  {node.summary ? (
+                    <span className="avrel-subagent-activity__summary">{node.summary}</span>
+                  ) : null}
                 </div>
-                {node.summary ? (
-                  <div className="avrel-subagent-activity__summary">{node.summary}</div>
-                ) : null}
                 {hiddenCount > 0 ? (
                   <div className="avrel-subagent-activity__overflow">
                     +{hiddenCount} more nested {hiddenCount === 1 ? "subagent" : "subagents"} hidden
                   </div>
+                ) : null}
+              </div>
+              <div className="avrel-subagent-activity__right">
+                <span className="avrel-subagent-activity__tools">
+                  {tools} {tools === 1 ? "tool" : "tools"}
+                </span>
+                <span
+                  className="avrel-subagent-activity__dot"
+                  data-status={node.status}
+                  aria-hidden="true"
+                />
+                <span className="avrel-visually-hidden">{status.label}</span>
+                {expandable ? (
+                  <span
+                    className="avrel-subagent-activity__chevron"
+                    aria-hidden="true"
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      focus(node.id);
+                      toggle(node.id);
+                    }}
+                  >
+                    <Icon
+                      name="chevronRight"
+                      size={14}
+                      className="avrel-chevron"
+                      data-open={open ? "true" : undefined}
+                    />
+                  </span>
                 ) : null}
               </div>
             </div>
@@ -323,7 +347,7 @@ export const SubagentActivity = forwardRef<HTMLElement, SubagentActivityProps>(
         {...rest}
         ref={ref}
         aria-label={rest["aria-label"] ?? title}
-        className={panelClass("subagent-activity", className)}
+        className={cn("avrel-subagent-activity", className)}
         data-avrel-component="subagent-activity"
         data-state={state}
       >

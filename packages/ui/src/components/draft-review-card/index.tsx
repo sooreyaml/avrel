@@ -11,9 +11,10 @@ import {
 } from "../../lib/interaction.js";
 import { LazyDiff } from "./lazy-diff.js";
 import { Button, Input, Textarea } from "../../primitives/controls.js";
+import { Icon } from "../../primitives/icons.js";
 import {
+  decisionCardClass,
   ErrorBanner,
-  panelClass,
   ReasonField,
   StatusBadge,
   type StatusTone,
@@ -92,6 +93,7 @@ export const DraftReviewCard = forwardRef<HTMLElement, DraftReviewCardProps>(
     const [current, setCurrent] = useState<AvrelDraftPayload>(draft);
     const [recipients, setRecipients] = useState((draft.recipients ?? []).join(", "));
     const [reason, setReason] = useState("");
+    const [showRejectReason, setShowRejectReason] = useState(false);
     const [rejectedReason, setRejectedReason] = useState("");
     const [validation, setValidation] = useState<string | null>(null);
     const submission = useSubmission<"accepted" | "rejected">({
@@ -162,6 +164,10 @@ export const DraftReviewCard = forwardRef<HTMLElement, DraftReviewCardProps>(
 
     const reject = () => {
       if (locked || submission.lock.current || countdown.isExpiredNow()) return;
+      if (!showRejectReason) {
+        setShowRejectReason(true);
+        return;
+      }
       const trimmed = reason.trim();
       void submission.submit("rejected", async () => {
         if (trimmed) await onReject(trimmed);
@@ -199,12 +205,20 @@ export const DraftReviewCard = forwardRef<HTMLElement, DraftReviewCardProps>(
           ref={ref}
           aria-label={rest["aria-label"] ?? heading}
           aria-busy={submission.submitting || undefined}
-          className={panelClass("draft-review-card", className)}
+          className={decisionCardClass("draft-review-card", className)}
           data-avrel-component="draft-review-card"
           data-state={state}
           data-kind={current.kind}
         >
-          <div className="avrel-panel-header">
+          <div className="avrel-draft-review-card__header">
+            <span className="avrel-draft-review-card__icon" aria-hidden="true">
+              <Icon
+                name={
+                  current.kind === "email" ? "mail" : current.kind === "code_diff" ? "code" : "file"
+                }
+                size={18}
+              />
+            </span>
             <h3 className="avrel-panel-title">{heading}</h3>
             <StatusBadge tone={BADGE[state].tone} pulse={submission.submitting}>
               {BADGE[state].label}
@@ -313,12 +327,15 @@ export const DraftReviewCard = forwardRef<HTMLElement, DraftReviewCardProps>(
 
           {!terminal ? (
             <>
-              <ReasonField
-                value={reason}
-                onChange={setReason}
-                label="Rejection reason (optional)"
-                disabled={locked}
-              />
+              {showRejectReason ? (
+                <ReasonField
+                  value={reason}
+                  onChange={setReason}
+                  label="Rejection reason (optional)"
+                  placeholder="What should change?"
+                  disabled={locked}
+                />
+              ) : null}
               <div className="avrel-panel-actions" data-align="end">
                 {editable ? (
                   editing ? (
@@ -341,8 +358,20 @@ export const DraftReviewCard = forwardRef<HTMLElement, DraftReviewCardProps>(
                     </Button>
                   )
                 ) : null}
+                {showRejectReason ? (
+                  <Button
+                    variant="ghost"
+                    disabled={disabled}
+                    onClick={() => {
+                      setShowRejectReason(false);
+                      setReason("");
+                    }}
+                  >
+                    Cancel
+                  </Button>
+                ) : null}
                 <Button
-                  variant="danger"
+                  variant="default"
                   disabled={disabled}
                   aria-disabled={locked || undefined}
                   onClick={reject}

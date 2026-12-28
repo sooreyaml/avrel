@@ -1,5 +1,8 @@
 "use client";
 
+import { cn } from "../../lib/cn.js";
+import { Icon } from "../../primitives/icons.js";
+
 import { forwardRef, useMemo, useState, type ReactNode } from "react";
 
 import { useControllableState } from "../../lib/hooks.js";
@@ -14,13 +17,7 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "../../primitives/collapsible.js";
-import {
-  CopyButton,
-  ErrorBanner,
-  panelClass,
-  StatusBadge,
-  type StatusTone,
-} from "../../primitives/surface.js";
+import { CopyButton, ErrorBanner, type StatusTone } from "../../primitives/surface.js";
 import { JsonTree, parseJsonValue, serializeJson, type ParsedJson } from "./json-tree.js";
 
 export type AvrelToolCallStatus = "pending" | "running" | "done" | "error";
@@ -163,32 +160,69 @@ export const ToolCallCard = forwardRef<HTMLElement, ToolCallCardProps>(function 
 
   const duration = call.duration_ms ?? call.durationMs ?? null;
   const name = call.name || "Tool";
+  const targetPreview = useMemo(() => {
+    if (data.args.kind === "json" && isRecord(data.args.value)) {
+      for (const value of Object.values(data.args.value)) {
+        if (typeof value === "string" && value.trim()) return value.trim();
+      }
+    }
+    return null;
+  }, [data.args]);
 
   return (
     <section
       {...rest}
       ref={ref}
       aria-label={rest["aria-label"] ?? `Tool call: ${name}`}
-      className={panelClass("tool-call-card", className)}
+      className={cn("avrel-tool-call-card", className)}
       data-avrel-component="tool-call-card"
       data-state={call.status}
     >
       <Collapsible open={open} onOpenChange={setOpen}>
         <CollapsibleTrigger
-          className="avrel-panel-trigger"
+          className="avrel-tool-call-card__trigger"
           aria-label={`${name}, ${status.label.toLowerCase()}`}
         >
-          <span className="avrel-tool-call-card__name">{name}</span>
+          <Icon name="wrench" size={15} className="avrel-tool-call-card__icon" />
+          <span
+            className={cn(
+              "avrel-tool-call-card__name",
+              call.status === "running" && "avrel-shimmer",
+            )}
+          >
+            {name}
+          </span>
+          {targetPreview ? (
+            <span className="avrel-tool-call-card__target">{targetPreview}</span>
+          ) : null}
           <span className="avrel-tool-call-card__meta">
-            {call.status === "running" ? (
-              <span className="avrel-spinner" aria-hidden="true" />
-            ) : null}
-            <StatusBadge tone={status.tone}>{status.label}</StatusBadge>
             {duration !== null ? (
               <span className="avrel-tool-call-card__duration">{formatDuration(duration)}</span>
             ) : call.status === "running" ? (
               <span className="avrel-tool-call-card__duration">{formatDuration(elapsed)}</span>
             ) : null}
+            <span
+              className="avrel-tool-call-card__status-icon"
+              data-status={call.status === "done" ? "success" : call.status}
+              aria-hidden="true"
+            >
+              {call.status === "running" ? (
+                <span className="avrel-spinner" />
+              ) : call.status === "done" ? (
+                <Icon name="checkCircle" size={15} />
+              ) : call.status === "error" ? (
+                <Icon name="xCircle" size={15} />
+              ) : (
+                <Icon name="circle" size={14} />
+              )}
+            </span>
+            <span className="avrel-visually-hidden">{status.label}</span>
+            <Icon
+              name="chevronRight"
+              size={14}
+              className="avrel-chevron"
+              data-open={open ? "true" : undefined}
+            />
           </span>
         </CollapsibleTrigger>
         {data.error ? (
@@ -203,7 +237,7 @@ export const ToolCallCard = forwardRef<HTMLElement, ToolCallCardProps>(function 
           <div className="avrel-panel-header avrel-tool-call-card__toolbar">
             {hasOutput ? (
               <div
-                className="avrel-tool-call-card__tabs"
+                className="avrel-segmented avrel-tool-call-card__tabs"
                 role="tablist"
                 aria-label={`${name} payload view`}
               >
@@ -214,7 +248,7 @@ export const ToolCallCard = forwardRef<HTMLElement, ToolCallCardProps>(function 
                     role="tab"
                     aria-selected={view === tab}
                     data-active={view === tab ? "true" : undefined}
-                    className="avrel-tool-call-card__tab"
+                    className="avrel-segmented__item avrel-tool-call-card__tab"
                     onClick={() => setView(tab)}
                   >
                     {tab === "all" ? "All" : tab === "request" ? "Request" : "Response"}

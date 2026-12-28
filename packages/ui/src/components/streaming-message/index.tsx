@@ -15,6 +15,7 @@ import {
 
 import { cn } from "../../lib/cn.js";
 import { Button } from "../../primitives/controls.js";
+import { Icon } from "../../primitives/icons.js";
 import { CodeBlock, type CodeBlockProps } from "./code-block.js";
 import type { CodeTheme } from "./highlighter.js";
 import { MarkdownBlockParser, sanitizeUrl, type MarkdownBlock } from "./markdown-blocks.js";
@@ -122,17 +123,33 @@ function renderText(
     if (match.index > last) parts.push(value.slice(last, match.index));
     const id = citation?.id ?? String(index);
     const label = citation?.title ? `Citation ${index}: ${citation.title}` : `Citation ${index}`;
+    let domain: string | null = null;
+    if (citation?.sourceUrl) {
+      try {
+        domain = new URL(citation.sourceUrl).hostname.replace(/^www\./, "");
+      } catch {
+        domain = null;
+      }
+    }
     parts.push(
       <button
         key={`${key}-c${match.index}`}
         type="button"
         className="avrel-streaming-message__citation"
         data-citation-id={id}
+        data-has-domain={domain ? "true" : undefined}
         aria-label={label}
-        title={citation?.title}
+        title={citation?.title ?? domain ?? undefined}
         onClick={() => options.onCitationClick?.(id)}
       >
-        {index}
+        {domain ? (
+          <>
+            <Icon name="globe" size={11} className="avrel-streaming-message__citation-icon" />
+            <span>{domain}</span>
+          </>
+        ) : (
+          <span>{index}</span>
+        )}
       </button>,
     );
     last = match.index + match[0].length;

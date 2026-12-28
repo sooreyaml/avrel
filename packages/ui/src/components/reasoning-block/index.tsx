@@ -9,7 +9,7 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "../../primitives/collapsible.js";
-import { panelClass } from "../../primitives/surface.js";
+import { Icon } from "../../primitives/icons.js";
 
 export interface ReasoningBlockProps extends AvrelElementProps {
   content: string;
@@ -92,7 +92,7 @@ export const ReasoningBlock = forwardRef<HTMLElement, ReasoningBlockProps>(funct
       {...rest}
       ref={ref}
       aria-label={rest["aria-label"] ?? title}
-      className={panelClass("reasoning-block", className)}
+      className={cn("avrel-reasoning-block", className)}
       data-avrel-component="reasoning-block"
       data-state={state}
     >
@@ -104,17 +104,20 @@ export const ReasoningBlock = forwardRef<HTMLElement, ReasoningBlockProps>(funct
           onOpenChange?.(next);
         }}
       >
-        <CollapsibleTrigger className="avrel-panel-trigger">
-          <span className="avrel-reasoning-block__title">{title}</span>
-          <span className="avrel-reasoning-block__summary">
-            {thinking ? <span className="avrel-reasoning-block__pulse" aria-hidden="true" /> : null}
+        <CollapsibleTrigger className="avrel-reasoning-block__trigger">
+          <Icon name="sparkles" size={15} className="avrel-reasoning-block__icon" />
+          <span className="avrel-visually-hidden">{title}: </span>
+          <span className={cn("avrel-reasoning-block__summary", thinking && "avrel-shimmer")}>
             {label}
           </span>
+          <Icon
+            name="chevronRight"
+            size={14}
+            className="avrel-chevron"
+            data-open={open ? "true" : undefined}
+          />
         </CollapsibleTrigger>
-        <CollapsibleContent
-          className={cn("avrel-panel-body", "avrel-reasoning-block__content")}
-          data-disclosure=""
-        >
+        <CollapsibleContent className="avrel-reasoning-block__content" data-disclosure="">
           {content ? content : thinking ? "Waiting for reasoning…" : "No reasoning recorded."}
         </CollapsibleContent>
       </Collapsible>

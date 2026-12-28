@@ -16,6 +16,7 @@ import { cn } from "../../lib/cn.js";
 import { assignRef, useIsomorphicLayoutEffect } from "../../lib/hooks.js";
 import { Button } from "../../primitives/controls.js";
 import { Icon } from "../../primitives/icons.js";
+import { CopyButton } from "../../primitives/surface.js";
 import { StreamingMessage, type AvrelCitation } from "../streaming-message/index.js";
 
 export interface AvrelMessage {
@@ -102,6 +103,22 @@ const MessageRow = memo(function MessageRow({
             {...(message.error ? { error: message.error } : {})}
             {...(onRetryMessage ? { onRetry: () => onRetryMessage(message) } : {})}
           />
+          {message.role === "assistant" && message.status !== "streaming" && message.content ? (
+            <div className="avrel-message-thread__row-actions">
+              <CopyButton getText={() => message.content} label="Copy message" iconOnly />
+              {onRetryMessage ? (
+                <Button
+                  size="icon"
+                  variant="ghost"
+                  aria-label="Retry response"
+                  title="Retry"
+                  onClick={() => onRetryMessage(message)}
+                >
+                  <Icon name="refresh" size={14} />
+                </Button>
+              ) : null}
+            </div>
+          ) : null}
         </>
       )}
       {accessoryRunId !== null && renderTurnAccessory ? (

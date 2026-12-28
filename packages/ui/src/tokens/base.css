@@ -2,8 +2,11 @@
 :root,
 [data-avrel-theme],
 [data-avrel-preset] {
+  --avrel-duration-press: 100ms;
   --avrel-duration-fast: 140ms;
   --avrel-duration-normal: 220ms;
+  --avrel-duration-disclosure: 240ms;
+  --avrel-duration-drawer: 300ms;
   --avrel-duration-caret: 1s;
   --avrel-easing: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -15,26 +18,31 @@
   --avrel-space-6: 1.5rem;
   --avrel-space-8: 2rem;
 
+  --avrel-card-pad: 1.25rem;
+  --avrel-card-gap: 1rem;
+  --avrel-row-height: 2.25rem;
+
   --avrel-text-xs: 0.75rem;
   --avrel-text-sm: 0.875rem;
-  --avrel-text-md: 1rem;
-  --avrel-text-lg: 1.125rem;
+  --avrel-text-prose: 0.9375rem;
+  --avrel-text-md: 0.9375rem;
+  --avrel-text-lg: 1.0625rem;
   --avrel-text-xl: 1.375rem;
   --avrel-line-height: 1.6;
-  --avrel-line-height-tight: 1.3;
+  --avrel-line-height-tight: 1.35;
   --avrel-font-regular: 400;
   --avrel-font-medium: 500;
   --avrel-font-semibold: 600;
 
   --avrel-border-width: 1px;
   --avrel-focus-width: 2px;
-  --avrel-control-size: 2.5rem;
-  --avrel-content-width: 48rem;
-  --avrel-sidebar-width: 18rem;
+  --avrel-control-size: 2.25rem;
+  --avrel-content-width: 45rem;
+  --avrel-sidebar-width: 17.5rem;
   --avrel-sidebar-rail-width: 3.75rem;
   --avrel-composer-max-height: 12rem;
   --avrel-thread-height: 32rem;
-  --avrel-disabled-opacity: 0.5;
+  --avrel-disabled-opacity: 0.48;
 
   --avrel-safe-top: env(safe-area-inset-top, 0px);
   --avrel-safe-right: env(safe-area-inset-right, 0px);
@@ -56,13 +64,40 @@
   --avrel-z-toast: 80;
 }
 
+[data-avrel-density="compact"] {
+  --avrel-card-pad: 0.875rem;
+  --avrel-card-gap: 0.75rem;
+  --avrel-row-height: 2rem;
+  --avrel-control-size: 2rem;
+}
+
+@media (max-width: 640px) {
+  :root,
+  [data-avrel-theme],
+  [data-avrel-preset] {
+    --avrel-card-pad: 1rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root,
   [data-avrel-theme],
   [data-avrel-preset] {
+    --avrel-duration-press: 0ms;
     --avrel-duration-fast: 0ms;
     --avrel-duration-normal: 0ms;
+    --avrel-duration-disclosure: 0ms;
+    --avrel-duration-drawer: 0ms;
     --avrel-duration-caret: 0ms;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root,
+  [data-avrel-theme],
+  [data-avrel-preset] {
+    --avrel-glass-bg: var(--avrel-glass-bg-opaque);
+    --avrel-glass-blur: none;
   }
 }
 
@@ -77,6 +112,8 @@
   --color-avrel-fg: var(--avrel-fg);
   --color-avrel-fg-muted: var(--avrel-fg-muted);
   --color-avrel-fg-subtle: var(--avrel-fg-subtle);
+  --color-avrel-primary: var(--avrel-primary);
+  --color-avrel-primary-fg: var(--avrel-primary-fg);
   --color-avrel-accent: var(--avrel-accent);
   --color-avrel-accent-fg: var(--avrel-accent-fg);
   --color-avrel-accent-soft: var(--avrel-accent-soft);
@@ -95,6 +132,7 @@
   --radius-avrel-sm: var(--avrel-radius-sm);
   --radius-avrel-md: var(--avrel-radius-md);
   --radius-avrel-lg: var(--avrel-radius-lg);
+  --radius-avrel-xl: var(--avrel-radius-xl);
   --font-avrel-sans: var(--avrel-font-sans);
   --font-avrel-mono: var(--avrel-font-mono);
   --shadow-avrel-sm: var(--avrel-shadow-sm);
