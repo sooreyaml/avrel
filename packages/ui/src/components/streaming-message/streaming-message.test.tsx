@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { expectAccessible, percentile95 } from "../../../tests/helpers.js";
 import { StreamingMessage } from "./index.js";
-import type * as Highlighter from "./highlighter.js";
+import type * as Highlighter from "../../lib/highlighter.js";
 import { MarkdownBlockParser, sanitizeUrl } from "./markdown-blocks.js";
 
 const F = "```";
@@ -16,7 +16,7 @@ const highlighterProbe = vi.hoisted(() => ({
   loadError: undefined as unknown,
 }));
 
-vi.mock("./highlighter.js", async (importOriginal) => {
+vi.mock("../../lib/highlighter.js", async (importOriginal) => {
   highlighterProbe.loads++;
   try {
     const actual = await importOriginal<typeof Highlighter>();

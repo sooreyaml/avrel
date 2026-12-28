@@ -59,6 +59,7 @@ export default function DocsPage() {
           <h2>1. Install with npm</h2>
           <CodeSnippet
             label="pnpm / npm"
+            language="bash"
             code="pnpm add @avrel/ui @avrel/adapters @avrel/protocol"
           />
         </section>
@@ -68,6 +69,7 @@ export default function DocsPage() {
           <HomeInstall />
           <CodeSnippet
             label="Manage installed components"
+            language="bash"
             code={"npx avrel list\nnpx avrel diff approval-card"}
           />
           <p className="doc-prose">
@@ -85,13 +87,14 @@ export default function DocsPage() {
             Use <code>transport="ws"</code> to connect over WebSockets. Import from{" "}
             <code>@avrel/ui/controlled</code> if you only need controlled components.
           </p>
-          <CodeSnippet label="TSX" code={connectedExample} />
+          <CodeSnippet label="TSX" language="tsx" code={connectedExample} />
         </section>
 
         <section className="docs-section" id="backend">
           <h2>3. Run a reference backend</h2>
           <CodeSnippet
             label="Python (FastAPI)"
+            language="bash"
             code={
               "cd examples/backends\nuv sync\nuv run uvicorn fastapi_raw_sdk.app:app --host 127.0.0.1 --port 8000"
             }

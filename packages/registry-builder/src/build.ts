@@ -105,6 +105,7 @@ function ownerOf(file: string, components: ReadonlySet<string>): Owner {
   }
   if (file === "lib/cn.ts") return { name: "avrel-utils", kind: "shared" };
   if (file === "tokens/base.css") return { name: "avrel-tokens", kind: "shared" };
+  if (file === "themes/code.css") return { name: "avrel-tokens", kind: "shared" };
   if (file === "primitives/primitives.css") return { name: "avrel-styles", kind: "shared" };
   if (file === "tailwind-preset.ts") return { name: "avrel-tailwind-preset", kind: "shared" };
   if (parts[0] === "themes" && file.endsWith(".css")) {
@@ -503,7 +504,7 @@ export function generateRegistry(options: BuildOptions): Map<string, string> {
     if (item.meta.avrel.kind === "theme" && item.meta.avrel.theme) {
       const theme = item.meta.avrel.theme;
       result.cssVars = themeVariables(
-        baseCss,
+        baseCss + "\n" + readFileSync(path.join(src, "themes", "code.css"), "utf8"),
         readFileSync(path.join(src, "themes", `${theme}.css`), "utf8"),
         theme,
       );

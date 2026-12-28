@@ -69,6 +69,7 @@ export default defineConfig([
       const read = (file: string) => readFileSync(resolve("src", file), "utf8");
       const files = [
         "tokens/base.css",
+        "themes/code.css",
         "themes/minimal.css",
         "themes/studio.css",
         "themes/terminal.css",
@@ -106,7 +107,10 @@ export default defineConfig([
       mkdirSync("dist/themes", { recursive: true });
       mkdirSync("dist/tokens", { recursive: true });
       for (const name of ["minimal", "studio", "terminal"]) {
-        cpSync(`src/themes/${name}.css`, `dist/themes/${name}.css`);
+        writeFileSync(
+          "dist/themes/" + name + ".css",
+          read("themes/code.css") + "\n" + read("themes/" + name + ".css"),
+        );
       }
       cpSync("src/tokens/base.css", "dist/tokens/base.css");
       writeFileSync("dist/styles.css", files.map(read).join("\n"));

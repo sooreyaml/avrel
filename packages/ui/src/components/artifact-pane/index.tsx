@@ -26,6 +26,7 @@ import { CopyButton, ErrorBanner, panelClass, StatusBadge } from "../../primitiv
 
 import type { CodeTheme } from "../streaming-message/highlighter.js";
 import { LazyDiff } from "../draft-review-card/lazy-diff.js";
+import { languageFromFilename } from "../../lib/code-language.js";
 import { HtmlSandbox } from "./html-sandbox.js";
 
 const LazyMarkdown = lazy(() =>
@@ -323,7 +324,14 @@ export const ArtifactPane = forwardRef<HTMLElement, ArtifactPaneProps>(function 
 
   const renderContent = (item: AvrelArtifact): ReactNode => {
     if (mode === "diff" && item.kind === "diff") {
-      return <LazyDiff content={content} label={`Diff for ${item.title || "artifact"}`} />;
+      return (
+        <LazyDiff
+          content={content}
+          label={`Diff for ${item.title || "artifact"}`}
+          {...(item.language ? { language: item.language } : {})}
+          {...(item.filename ? { filename: item.filename } : {})}
+        />
+      );
     }
     if (mode === "preview" && item.kind === "html") {
       return <HtmlSandbox html={content} title={`Preview of ${item.title || "HTML artifact"}`} />;
@@ -336,13 +344,23 @@ export const ArtifactPane = forwardRef<HTMLElement, ArtifactPaneProps>(function 
       );
     }
     const language =
-      item.language || (item.kind === "html" ? "html" : item.kind === "markdown" ? "markdown" : "");
+      item.language ||
+      (item.kind === "html"
+        ? "html"
+        : item.kind === "markdown"
+          ? "markdown"
+          : item.kind === "diff"
+            ? "diff"
+            : languageFromFilename(item.filename));
+    const filename = item.filename || (languageFromFilename(item.title) ? item.title : "");
     return (
       <Suspense fallback={<pre className="avrel-panel-code">{content}</pre>}>
         <CodeBlock
           code={content}
           language={language}
           isOpen={streaming}
+          nested
+          {...(filename ? { filename } : {})}
           {...(codeTheme ? { codeTheme } : {})}
         />
       </Suspense>

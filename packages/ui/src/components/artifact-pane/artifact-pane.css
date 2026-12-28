@@ -196,7 +196,7 @@
 }
 
 .avrel-artifact-pane__content .avrel-code-block,
-.avrel-artifact-pane__content .avrel-diff {
+.avrel-artifact-pane__content .avrel-diff-viewer {
   margin: 0;
 }
 

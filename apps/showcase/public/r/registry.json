@@ -13,6 +13,7 @@
         "@radix-ui/react-collapsible@^1.2.7",
         "@radix-ui/react-dialog@^1.3.7",
         "clsx@^2.1.1",
+        "shiki@^4.8.2",
         "tailwind-merge@^3.7.3"
       ],
       "devDependencies": [],
@@ -34,6 +35,11 @@
           "target": "@components/avrel/_styles/tokens/base.css"
         },
         {
+          "path": "packages/ui/src/themes/code.css",
+          "type": "registry:component",
+          "target": "@components/avrel/_styles/themes/code.css"
+        },
+        {
           "path": "packages/ui/src/themes/minimal.css",
           "type": "registry:component",
           "target": "@components/avrel/_styles/themes/minimal.css"
@@ -52,6 +58,11 @@
           "path": "packages/ui/src/components/tool-call-card/tool-call-card.css",
           "type": "registry:component",
           "target": "@components/avrel/tool-call-card/tool-call-card.css"
+        },
+        {
+          "path": "packages/ui/src/primitives/code-block.tsx",
+          "type": "registry:component",
+          "target": "@components/avrel/_primitives/code-block.tsx"
         },
         {
           "path": "packages/ui/src/primitives/collapsible.tsx",
@@ -114,6 +125,11 @@
           "target": "@components/avrel/tool-call-card/json-tree.tsx"
         },
         {
+          "path": "packages/ui/src/lib/highlighter.ts",
+          "type": "registry:lib",
+          "target": "@lib/avrel/highlighter.ts"
+        },
+        {
           "path": "packages/ui/src/lib/hooks.ts",
           "type": "registry:lib",
           "target": "@lib/avrel/hooks.ts"
@@ -127,6 +143,11 @@
           "path": "packages/ui/src/lib/tokens.ts",
           "type": "registry:lib",
           "target": "@lib/avrel/tokens.ts"
+        },
+        {
+          "path": "packages/ui/src/lib/use-highlight.ts",
+          "type": "registry:lib",
+          "target": "@lib/avrel/use-highlight.ts"
         },
         {
           "path": "packages/ui/src/lib/cn.ts",
@@ -209,6 +230,7 @@
         "@radix-ui/react-collapsible@^1.2.7",
         "@radix-ui/react-dialog@^1.3.7",
         "clsx@^2.1.1",
+        "shiki@^4.8.2",
         "tailwind-merge@^3.7.3"
       ],
       "devDependencies": [],
@@ -221,6 +243,11 @@
           "path": "packages/ui/src/tokens/base.css",
           "type": "registry:component",
           "target": "@components/avrel/_styles/tokens/base.css"
+        },
+        {
+          "path": "packages/ui/src/themes/code.css",
+          "type": "registry:component",
+          "target": "@components/avrel/_styles/themes/code.css"
         },
         {
           "path": "packages/ui/src/themes/minimal.css",
@@ -241,6 +268,11 @@
           "path": "packages/ui/src/components/tool-call-card/tool-call-card.css",
           "type": "registry:component",
           "target": "@components/avrel/tool-call-card/tool-call-card.css"
+        },
+        {
+          "path": "packages/ui/src/primitives/code-block.tsx",
+          "type": "registry:component",
+          "target": "@components/avrel/_primitives/code-block.tsx"
         },
         {
           "path": "packages/ui/src/primitives/collapsible.tsx",
@@ -313,6 +345,11 @@
           "target": "@lib/avrel/connected.ts"
         },
         {
+          "path": "packages/ui/src/lib/highlighter.ts",
+          "type": "registry:lib",
+          "target": "@lib/avrel/highlighter.ts"
+        },
+        {
           "path": "packages/ui/src/lib/hooks.ts",
           "type": "registry:lib",
           "target": "@lib/avrel/hooks.ts"
@@ -326,6 +363,11 @@
           "path": "packages/ui/src/lib/tokens.ts",
           "type": "registry:lib",
           "target": "@lib/avrel/tokens.ts"
+        },
+        {
+          "path": "packages/ui/src/lib/use-highlight.ts",
+          "type": "registry:lib",
+          "target": "@lib/avrel/use-highlight.ts"
         },
         {
           "path": "packages/ui/src/lib/cn.ts",
@@ -415,6 +457,7 @@
         "@types/hast@^3.0.5"
       ],
       "registryDependencies": [
+        "avrel-lib-code-language",
         "avrel-lib-hooks",
         "avrel-lib-interaction",
         "avrel-primitive-checkbox",
@@ -435,6 +478,11 @@
           "path": "packages/ui/src/tokens/base.css",
           "type": "registry:component",
           "target": "@components/avrel/_styles/tokens/base.css"
+        },
+        {
+          "path": "packages/ui/src/themes/code.css",
+          "type": "registry:component",
+          "target": "@components/avrel/_styles/themes/code.css"
         },
         {
           "path": "packages/ui/src/themes/minimal.css",
@@ -465,6 +513,11 @@
           "path": "packages/ui/src/primitives/checkbox.tsx",
           "type": "registry:component",
           "target": "@components/avrel/_primitives/checkbox.tsx"
+        },
+        {
+          "path": "packages/ui/src/primitives/code-block.tsx",
+          "type": "registry:component",
+          "target": "@components/avrel/_primitives/code-block.tsx"
         },
         {
           "path": "packages/ui/src/primitives/controls.tsx",
@@ -552,6 +605,16 @@
           "target": "@components/avrel/theme-provider/index.tsx"
         },
         {
+          "path": "packages/ui/src/lib/code-language.ts",
+          "type": "registry:lib",
+          "target": "@lib/avrel/code-language.ts"
+        },
+        {
+          "path": "packages/ui/src/lib/highlighter.ts",
+          "type": "registry:lib",
+          "target": "@lib/avrel/highlighter.ts"
+        },
+        {
           "path": "packages/ui/src/lib/hooks.ts",
           "type": "registry:lib",
           "target": "@lib/avrel/hooks.ts"
@@ -565,6 +628,11 @@
           "path": "packages/ui/src/lib/tokens.ts",
           "type": "registry:lib",
           "target": "@lib/avrel/tokens.ts"
+        },
+        {
+          "path": "packages/ui/src/lib/use-highlight.ts",
+          "type": "registry:lib",
+          "target": "@lib/avrel/use-highlight.ts"
         },
         {
           "path": "packages/ui/src/lib/cn.ts",
@@ -581,6 +649,7 @@
           "layer": "Rich Surfaces",
           "component": "artifact-pane",
           "registryDependencies": [
+            "avrel-lib-code-language",
             "avrel-lib-hooks",
             "avrel-lib-interaction",
             "avrel-primitive-checkbox",
@@ -676,6 +745,11 @@
           "target": "@components/avrel/_styles/tokens/base.css"
         },
         {
+          "path": "packages/ui/src/themes/code.css",
+          "type": "registry:component",
+          "target": "@components/avrel/_styles/themes/code.css"
+        },
+        {
           "path": "packages/ui/src/themes/minimal.css",
           "type": "registry:component",
           "target": "@components/avrel/_styles/themes/minimal.css"
@@ -704,6 +778,11 @@
           "path": "packages/ui/src/primitives/checkbox.tsx",
           "type": "registry:component",
           "target": "@components/avrel/_primitives/checkbox.tsx"
+        },
+        {
+          "path": "packages/ui/src/primitives/code-block.tsx",
+          "type": "registry:component",
+          "target": "@components/avrel/_primitives/code-block.tsx"
         },
         {
           "path": "packages/ui/src/primitives/controls.tsx",
@@ -796,6 +875,16 @@
           "target": "@components/avrel/theme-provider/index.tsx"
         },
         {
+          "path": "packages/ui/src/lib/code-language.ts",
+          "type": "registry:lib",
+          "target": "@lib/avrel/code-language.ts"
+        },
+        {
+          "path": "packages/ui/src/lib/highlighter.ts",
+          "type": "registry:lib",
+          "target": "@lib/avrel/highlighter.ts"
+        },
+        {
           "path": "packages/ui/src/lib/hooks.ts",
           "type": "registry:lib",
           "target": "@lib/avrel/hooks.ts"
@@ -809,6 +898,11 @@
           "path": "packages/ui/src/lib/tokens.ts",
           "type": "registry:lib",
           "target": "@lib/avrel/tokens.ts"
+        },
+        {
+          "path": "packages/ui/src/lib/use-highlight.ts",
+          "type": "registry:lib",
+          "target": "@lib/avrel/use-highlight.ts"
         },
         {
           "path": "packages/ui/src/lib/cn.ts",
@@ -874,6 +968,34 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "avrel-lib-code-language",
+      "type": "registry:lib",
+      "title": "Avrel Lib Code Language",
+      "description": "Shared Avrel Lib Code Language",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "packages/ui/src/lib/code-language.ts",
+          "type": "registry:lib",
+          "target": "@lib/avrel/code-language.ts"
+        }
+      ],
+      "categories": [
+        "Shared"
+      ],
+      "meta": {
+        "avrel": {
+          "kind": "shared",
+          "registryDependencies": [],
+          "owners": {}
+        }
+      },
+      "docs": "Import the project's global stylesheet from the application entry point to load Avrel styles."
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "avrel-lib-connected",
       "type": "registry:lib",
       "title": "Avrel Lib Connected",
@@ -888,6 +1010,36 @@
           "path": "packages/ui/src/lib/connected.ts",
           "type": "registry:lib",
           "target": "@lib/avrel/connected.ts"
+        }
+      ],
+      "categories": [
+        "Shared"
+      ],
+      "meta": {
+        "avrel": {
+          "kind": "shared",
+          "registryDependencies": [],
+          "owners": {}
+        }
+      },
+      "docs": "Import the project's global stylesheet from the application entry point to load Avrel styles."
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "avrel-lib-highlighter",
+      "type": "registry:lib",
+      "title": "Avrel Lib Highlighter",
+      "description": "Shared Avrel Lib Highlighter",
+      "dependencies": [
+        "shiki@^4.8.2"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "packages/ui/src/lib/highlighter.ts",
+          "type": "registry:lib",
+          "target": "@lib/avrel/highlighter.ts"
         }
       ],
       "categories": [
@@ -988,6 +1140,45 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "avrel-lib-use-highlight",
+      "type": "registry:lib",
+      "title": "Avrel Lib Use Highlight",
+      "description": "Shared Avrel Lib Use Highlight",
+      "dependencies": [
+        "shiki@^4.8.2"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [
+        "avrel-lib-highlighter"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/lib/highlighter.ts",
+          "type": "registry:lib",
+          "target": "@lib/avrel/highlighter.ts"
+        },
+        {
+          "path": "packages/ui/src/lib/use-highlight.ts",
+          "type": "registry:lib",
+          "target": "@lib/avrel/use-highlight.ts"
+        }
+      ],
+      "categories": [
+        "Shared"
+      ],
+      "meta": {
+        "avrel": {
+          "kind": "shared",
+          "registryDependencies": [
+            "avrel-lib-highlighter"
+          ],
+          "owners": {}
+        }
+      },
+      "docs": "Import the project's global stylesheet from the application entry point to load Avrel styles."
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "avrel-primitive-checkbox",
       "type": "registry:lib",
       "title": "Avrel Primitive Checkbox",
@@ -1028,6 +1219,73 @@
           "registryDependencies": [
             "avrel-primitive-icons",
             "avrel-utils"
+          ],
+          "owners": {}
+        }
+      },
+      "docs": "Import the project's global stylesheet from the application entry point to load Avrel styles."
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "avrel-primitive-code-block",
+      "type": "registry:lib",
+      "title": "Avrel Primitive Code Block",
+      "description": "Shared Avrel Primitive Code Block",
+      "dependencies": [
+        "clsx@^2.1.1",
+        "shiki@^4.8.2",
+        "tailwind-merge@^3.7.3"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [
+        "avrel-lib-highlighter",
+        "avrel-lib-use-highlight",
+        "avrel-primitive-controls",
+        "avrel-primitive-icons"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/primitives/code-block.tsx",
+          "type": "registry:component",
+          "target": "@components/avrel/_primitives/code-block.tsx"
+        },
+        {
+          "path": "packages/ui/src/primitives/controls.tsx",
+          "type": "registry:component",
+          "target": "@components/avrel/_primitives/controls.tsx"
+        },
+        {
+          "path": "packages/ui/src/primitives/icons.tsx",
+          "type": "registry:component",
+          "target": "@components/avrel/_primitives/icons.tsx"
+        },
+        {
+          "path": "packages/ui/src/lib/highlighter.ts",
+          "type": "registry:lib",
+          "target": "@lib/avrel/highlighter.ts"
+        },
+        {
+          "path": "packages/ui/src/lib/use-highlight.ts",
+          "type": "registry:lib",
+          "target": "@lib/avrel/use-highlight.ts"
+        },
+        {
+          "path": "packages/ui/src/lib/cn.ts",
+          "type": "registry:lib",
+          "target": "@lib/utils.ts"
+        }
+      ],
+      "categories": [
+        "Shared"
+      ],
+      "meta": {
+        "avrel": {
+          "kind": "shared",
+          "registryDependencies": [
+            "avrel-lib-highlighter",
+            "avrel-lib-use-highlight",
+            "avrel-primitive-controls",
+            "avrel-primitive-icons"
           ],
           "owners": {}
         }
@@ -1139,6 +1397,11 @@
           "path": "packages/ui/src/tokens/base.css",
           "type": "registry:component",
           "target": "@components/avrel/_styles/tokens/base.css"
+        },
+        {
+          "path": "packages/ui/src/themes/code.css",
+          "type": "registry:component",
+          "target": "@components/avrel/_styles/themes/code.css"
         },
         {
           "path": "packages/ui/src/themes/minimal.css",
@@ -1328,6 +1591,11 @@
           "target": "@components/avrel/_styles/tokens/base.css"
         },
         {
+          "path": "packages/ui/src/themes/code.css",
+          "type": "registry:component",
+          "target": "@components/avrel/_styles/themes/code.css"
+        },
+        {
           "path": "packages/ui/src/themes/minimal.css",
           "type": "registry:component",
           "target": "@components/avrel/_styles/themes/minimal.css"
@@ -1482,6 +1750,7 @@
         "avrel-primitive-controls",
         "avrel-primitive-dialog",
         "avrel-primitive-disclosure",
+        "avrel-primitive-icons",
         "avrel-primitive-popover",
         "avrel-primitive-selection",
         "avrel-primitive-surface"
@@ -1491,6 +1760,11 @@
           "path": "packages/ui/src/tokens/base.css",
           "type": "registry:component",
           "target": "@components/avrel/_styles/tokens/base.css"
+        },
+        {
+          "path": "packages/ui/src/themes/code.css",
+          "type": "registry:component",
+          "target": "@components/avrel/_styles/themes/code.css"
         },
         {
           "path": "packages/ui/src/themes/minimal.css",
@@ -1608,6 +1882,7 @@
             "avrel-primitive-controls",
             "avrel-primitive-dialog",
             "avrel-primitive-disclosure",
+            "avrel-primitive-icons",
             "avrel-primitive-popover",
             "avrel-primitive-selection",
             "avrel-primitive-surface"
@@ -1679,6 +1954,11 @@
           "path": "packages/ui/src/tokens/base.css",
           "type": "registry:component",
           "target": "@components/avrel/_styles/tokens/base.css"
+        },
+        {
+          "path": "packages/ui/src/themes/code.css",
+          "type": "registry:component",
+          "target": "@components/avrel/_styles/themes/code.css"
         },
         {
           "path": "packages/ui/src/themes/minimal.css",
@@ -2118,6 +2398,11 @@
           "path": "packages/ui/src/tokens/base.css",
           "type": "registry:component",
           "target": "@components/avrel/_styles/tokens/base.css"
+        },
+        {
+          "path": "packages/ui/src/themes/code.css",
+          "type": "registry:component",
+          "target": "@components/avrel/_styles/themes/code.css"
         }
       ],
       "categories": [
@@ -2230,6 +2515,11 @@
           "path": "packages/ui/src/tokens/base.css",
           "type": "registry:component",
           "target": "@components/avrel/_styles/tokens/base.css"
+        },
+        {
+          "path": "packages/ui/src/themes/code.css",
+          "type": "registry:component",
+          "target": "@components/avrel/_styles/themes/code.css"
         },
         {
           "path": "packages/ui/src/themes/minimal.css",
@@ -2387,6 +2677,11 @@
           "path": "packages/ui/src/tokens/base.css",
           "type": "registry:component",
           "target": "@components/avrel/_styles/tokens/base.css"
+        },
+        {
+          "path": "packages/ui/src/themes/code.css",
+          "type": "registry:component",
+          "target": "@components/avrel/_styles/themes/code.css"
         },
         {
           "path": "packages/ui/src/themes/minimal.css",
@@ -2553,6 +2848,11 @@
           "target": "@components/avrel/_styles/tokens/base.css"
         },
         {
+          "path": "packages/ui/src/themes/code.css",
+          "type": "registry:component",
+          "target": "@components/avrel/_styles/themes/code.css"
+        },
+        {
           "path": "packages/ui/src/themes/minimal.css",
           "type": "registry:component",
           "target": "@components/avrel/_styles/themes/minimal.css"
@@ -2691,6 +2991,11 @@
           "path": "packages/ui/src/tokens/base.css",
           "type": "registry:component",
           "target": "@components/avrel/_styles/tokens/base.css"
+        },
+        {
+          "path": "packages/ui/src/themes/code.css",
+          "type": "registry:component",
+          "target": "@components/avrel/_styles/themes/code.css"
         },
         {
           "path": "packages/ui/src/themes/minimal.css",
@@ -2838,6 +3143,11 @@
           "path": "packages/ui/src/tokens/base.css",
           "type": "registry:component",
           "target": "@components/avrel/_styles/tokens/base.css"
+        },
+        {
+          "path": "packages/ui/src/themes/code.css",
+          "type": "registry:component",
+          "target": "@components/avrel/_styles/themes/code.css"
         },
         {
           "path": "packages/ui/src/themes/minimal.css",
@@ -2999,6 +3309,11 @@
           "target": "@components/avrel/_styles/tokens/base.css"
         },
         {
+          "path": "packages/ui/src/themes/code.css",
+          "type": "registry:component",
+          "target": "@components/avrel/_styles/themes/code.css"
+        },
+        {
           "path": "packages/ui/src/themes/minimal.css",
           "type": "registry:component",
           "target": "@components/avrel/_styles/themes/minimal.css"
@@ -3146,10 +3461,13 @@
         "@avrel/protocol",
         "@radix-ui/react-dialog@^1.3.7",
         "clsx@^2.1.1",
+        "shiki@^4.8.2",
         "tailwind-merge@^3.7.3"
       ],
       "devDependencies": [],
       "registryDependencies": [
+        "avrel-lib-code-language",
+        "avrel-lib-highlighter",
         "avrel-lib-interaction",
         "avrel-primitive-controls",
         "avrel-primitive-gate",
@@ -3164,6 +3482,11 @@
           "path": "packages/ui/src/tokens/base.css",
           "type": "registry:component",
           "target": "@components/avrel/_styles/tokens/base.css"
+        },
+        {
+          "path": "packages/ui/src/themes/code.css",
+          "type": "registry:component",
+          "target": "@components/avrel/_styles/themes/code.css"
         },
         {
           "path": "packages/ui/src/themes/minimal.css",
@@ -3231,6 +3554,16 @@
           "target": "@components/avrel/theme-provider/index.tsx"
         },
         {
+          "path": "packages/ui/src/lib/code-language.ts",
+          "type": "registry:lib",
+          "target": "@lib/avrel/code-language.ts"
+        },
+        {
+          "path": "packages/ui/src/lib/highlighter.ts",
+          "type": "registry:lib",
+          "target": "@lib/avrel/highlighter.ts"
+        },
+        {
           "path": "packages/ui/src/lib/hooks.ts",
           "type": "registry:lib",
           "target": "@lib/avrel/hooks.ts"
@@ -3260,6 +3593,8 @@
           "layer": "Human-in-the-loop",
           "component": "draft-review-card",
           "registryDependencies": [
+            "avrel-lib-code-language",
+            "avrel-lib-highlighter",
             "avrel-lib-interaction",
             "avrel-primitive-controls",
             "avrel-primitive-gate",
@@ -3325,6 +3660,7 @@
         "@avrel/protocol",
         "@radix-ui/react-dialog@^1.3.7",
         "clsx@^2.1.1",
+        "shiki@^4.8.2",
         "tailwind-merge@^3.7.3"
       ],
       "devDependencies": [],
@@ -3338,6 +3674,11 @@
           "path": "packages/ui/src/tokens/base.css",
           "type": "registry:component",
           "target": "@components/avrel/_styles/tokens/base.css"
+        },
+        {
+          "path": "packages/ui/src/themes/code.css",
+          "type": "registry:component",
+          "target": "@components/avrel/_styles/themes/code.css"
         },
         {
           "path": "packages/ui/src/themes/minimal.css",
@@ -3410,9 +3751,19 @@
           "target": "@components/avrel/theme-provider/index.tsx"
         },
         {
+          "path": "packages/ui/src/lib/code-language.ts",
+          "type": "registry:lib",
+          "target": "@lib/avrel/code-language.ts"
+        },
+        {
           "path": "packages/ui/src/lib/connected.ts",
           "type": "registry:lib",
           "target": "@lib/avrel/connected.ts"
+        },
+        {
+          "path": "packages/ui/src/lib/highlighter.ts",
+          "type": "registry:lib",
+          "target": "@lib/avrel/highlighter.ts"
         },
         {
           "path": "packages/ui/src/lib/hooks.ts",
@@ -3523,6 +3874,11 @@
           "path": "packages/ui/src/tokens/base.css",
           "type": "registry:component",
           "target": "@components/avrel/_styles/tokens/base.css"
+        },
+        {
+          "path": "packages/ui/src/themes/code.css",
+          "type": "registry:component",
+          "target": "@components/avrel/_styles/themes/code.css"
         },
         {
           "path": "packages/ui/src/themes/minimal.css",
@@ -3698,6 +4054,11 @@
           "path": "packages/ui/src/tokens/base.css",
           "type": "registry:component",
           "target": "@components/avrel/_styles/tokens/base.css"
+        },
+        {
+          "path": "packages/ui/src/themes/code.css",
+          "type": "registry:component",
+          "target": "@components/avrel/_styles/themes/code.css"
         },
         {
           "path": "packages/ui/src/themes/minimal.css",
@@ -3891,6 +4252,11 @@
           "target": "@components/avrel/_styles/tokens/base.css"
         },
         {
+          "path": "packages/ui/src/themes/code.css",
+          "type": "registry:component",
+          "target": "@components/avrel/_styles/themes/code.css"
+        },
+        {
           "path": "packages/ui/src/themes/minimal.css",
           "type": "registry:component",
           "target": "@components/avrel/_styles/themes/minimal.css"
@@ -3909,6 +4275,11 @@
           "path": "packages/ui/src/components/streaming-message/streaming-message.css",
           "type": "registry:component",
           "target": "@components/avrel/streaming-message/streaming-message.css"
+        },
+        {
+          "path": "packages/ui/src/primitives/code-block.tsx",
+          "type": "registry:component",
+          "target": "@components/avrel/_primitives/code-block.tsx"
         },
         {
           "path": "packages/ui/src/primitives/controls.tsx",
@@ -3956,6 +4327,11 @@
           "target": "@components/avrel/theme-provider/index.tsx"
         },
         {
+          "path": "packages/ui/src/lib/highlighter.ts",
+          "type": "registry:lib",
+          "target": "@lib/avrel/highlighter.ts"
+        },
+        {
           "path": "packages/ui/src/lib/hooks.ts",
           "type": "registry:lib",
           "target": "@lib/avrel/hooks.ts"
@@ -3969,6 +4345,11 @@
           "path": "packages/ui/src/lib/tokens.ts",
           "type": "registry:lib",
           "target": "@lib/avrel/tokens.ts"
+        },
+        {
+          "path": "packages/ui/src/lib/use-highlight.ts",
+          "type": "registry:lib",
+          "target": "@lib/avrel/use-highlight.ts"
         },
         {
           "path": "packages/ui/src/lib/cn.ts",
@@ -4072,6 +4453,11 @@
           "target": "@components/avrel/_styles/tokens/base.css"
         },
         {
+          "path": "packages/ui/src/themes/code.css",
+          "type": "registry:component",
+          "target": "@components/avrel/_styles/themes/code.css"
+        },
+        {
           "path": "packages/ui/src/themes/minimal.css",
           "type": "registry:component",
           "target": "@components/avrel/_styles/themes/minimal.css"
@@ -4090,6 +4476,11 @@
           "path": "packages/ui/src/components/streaming-message/streaming-message.css",
           "type": "registry:component",
           "target": "@components/avrel/streaming-message/streaming-message.css"
+        },
+        {
+          "path": "packages/ui/src/primitives/code-block.tsx",
+          "type": "registry:component",
+          "target": "@components/avrel/_primitives/code-block.tsx"
         },
         {
           "path": "packages/ui/src/primitives/controls.tsx",
@@ -4142,6 +4533,11 @@
           "target": "@components/avrel/theme-provider/index.tsx"
         },
         {
+          "path": "packages/ui/src/lib/highlighter.ts",
+          "type": "registry:lib",
+          "target": "@lib/avrel/highlighter.ts"
+        },
+        {
           "path": "packages/ui/src/lib/hooks.ts",
           "type": "registry:lib",
           "target": "@lib/avrel/hooks.ts"
@@ -4155,6 +4551,11 @@
           "path": "packages/ui/src/lib/tokens.ts",
           "type": "registry:lib",
           "target": "@lib/avrel/tokens.ts"
+        },
+        {
+          "path": "packages/ui/src/lib/use-highlight.ts",
+          "type": "registry:lib",
+          "target": "@lib/avrel/use-highlight.ts"
         },
         {
           "path": "packages/ui/src/lib/cn.ts",
@@ -4246,6 +4647,11 @@
           "path": "packages/ui/src/tokens/base.css",
           "type": "registry:component",
           "target": "@components/avrel/_styles/tokens/base.css"
+        },
+        {
+          "path": "packages/ui/src/themes/code.css",
+          "type": "registry:component",
+          "target": "@components/avrel/_styles/themes/code.css"
         },
         {
           "path": "packages/ui/src/themes/minimal.css",
@@ -4389,6 +4795,11 @@
           "path": "packages/ui/src/tokens/base.css",
           "type": "registry:component",
           "target": "@components/avrel/_styles/tokens/base.css"
+        },
+        {
+          "path": "packages/ui/src/themes/code.css",
+          "type": "registry:component",
+          "target": "@components/avrel/_styles/themes/code.css"
         },
         {
           "path": "packages/ui/src/themes/minimal.css",
@@ -4545,6 +4956,11 @@
           "path": "packages/ui/src/tokens/base.css",
           "type": "registry:component",
           "target": "@components/avrel/_styles/tokens/base.css"
+        },
+        {
+          "path": "packages/ui/src/themes/code.css",
+          "type": "registry:component",
+          "target": "@components/avrel/_styles/themes/code.css"
         },
         {
           "path": "packages/ui/src/themes/minimal.css",
@@ -4727,6 +5143,11 @@
           "path": "packages/ui/src/tokens/base.css",
           "type": "registry:component",
           "target": "@components/avrel/_styles/tokens/base.css"
+        },
+        {
+          "path": "packages/ui/src/themes/code.css",
+          "type": "registry:component",
+          "target": "@components/avrel/_styles/themes/code.css"
         },
         {
           "path": "packages/ui/src/themes/minimal.css",
@@ -4914,6 +5335,11 @@
           "target": "@components/avrel/_styles/tokens/base.css"
         },
         {
+          "path": "packages/ui/src/themes/code.css",
+          "type": "registry:component",
+          "target": "@components/avrel/_styles/themes/code.css"
+        },
+        {
           "path": "packages/ui/src/themes/minimal.css",
           "type": "registry:component",
           "target": "@components/avrel/_styles/themes/minimal.css"
@@ -5053,6 +5479,11 @@
           "path": "packages/ui/src/tokens/base.css",
           "type": "registry:component",
           "target": "@components/avrel/_styles/tokens/base.css"
+        },
+        {
+          "path": "packages/ui/src/themes/code.css",
+          "type": "registry:component",
+          "target": "@components/avrel/_styles/themes/code.css"
         },
         {
           "path": "packages/ui/src/themes/minimal.css",
@@ -5198,6 +5629,8 @@
         "@types/hast@^3.0.5"
       ],
       "registryDependencies": [
+        "avrel-lib-highlighter",
+        "avrel-primitive-code-block",
         "avrel-primitive-controls",
         "avrel-primitive-icons",
         "avrel-styles",
@@ -5210,6 +5643,11 @@
           "path": "packages/ui/src/tokens/base.css",
           "type": "registry:component",
           "target": "@components/avrel/_styles/tokens/base.css"
+        },
+        {
+          "path": "packages/ui/src/themes/code.css",
+          "type": "registry:component",
+          "target": "@components/avrel/_styles/themes/code.css"
         },
         {
           "path": "packages/ui/src/themes/minimal.css",
@@ -5225,6 +5663,11 @@
           "path": "packages/ui/src/components/streaming-message/streaming-message.css",
           "type": "registry:component",
           "target": "@components/avrel/streaming-message/streaming-message.css"
+        },
+        {
+          "path": "packages/ui/src/primitives/code-block.tsx",
+          "type": "registry:component",
+          "target": "@components/avrel/_primitives/code-block.tsx"
         },
         {
           "path": "packages/ui/src/primitives/controls.tsx",
@@ -5262,6 +5705,11 @@
           "target": "@components/avrel/theme-provider/index.tsx"
         },
         {
+          "path": "packages/ui/src/lib/highlighter.ts",
+          "type": "registry:lib",
+          "target": "@lib/avrel/highlighter.ts"
+        },
+        {
           "path": "packages/ui/src/lib/hooks.ts",
           "type": "registry:lib",
           "target": "@lib/avrel/hooks.ts"
@@ -5270,6 +5718,11 @@
           "path": "packages/ui/src/lib/tokens.ts",
           "type": "registry:lib",
           "target": "@lib/avrel/tokens.ts"
+        },
+        {
+          "path": "packages/ui/src/lib/use-highlight.ts",
+          "type": "registry:lib",
+          "target": "@lib/avrel/use-highlight.ts"
         },
         {
           "path": "packages/ui/src/lib/cn.ts",
@@ -5286,6 +5739,8 @@
           "layer": "Chat & Streaming",
           "component": "streaming-message",
           "registryDependencies": [
+            "avrel-lib-highlighter",
+            "avrel-primitive-code-block",
             "avrel-primitive-controls",
             "avrel-primitive-icons",
             "avrel-styles",
@@ -5369,6 +5824,11 @@
           "target": "@components/avrel/_styles/tokens/base.css"
         },
         {
+          "path": "packages/ui/src/themes/code.css",
+          "type": "registry:component",
+          "target": "@components/avrel/_styles/themes/code.css"
+        },
+        {
           "path": "packages/ui/src/themes/minimal.css",
           "type": "registry:component",
           "target": "@components/avrel/_styles/themes/minimal.css"
@@ -5382,6 +5842,11 @@
           "path": "packages/ui/src/components/streaming-message/streaming-message.css",
           "type": "registry:component",
           "target": "@components/avrel/streaming-message/streaming-message.css"
+        },
+        {
+          "path": "packages/ui/src/primitives/code-block.tsx",
+          "type": "registry:component",
+          "target": "@components/avrel/_primitives/code-block.tsx"
         },
         {
           "path": "packages/ui/src/primitives/controls.tsx",
@@ -5424,6 +5889,11 @@
           "target": "@components/avrel/theme-provider/index.tsx"
         },
         {
+          "path": "packages/ui/src/lib/highlighter.ts",
+          "type": "registry:lib",
+          "target": "@lib/avrel/highlighter.ts"
+        },
+        {
           "path": "packages/ui/src/lib/hooks.ts",
           "type": "registry:lib",
           "target": "@lib/avrel/hooks.ts"
@@ -5432,6 +5902,11 @@
           "path": "packages/ui/src/lib/tokens.ts",
           "type": "registry:lib",
           "target": "@lib/avrel/tokens.ts"
+        },
+        {
+          "path": "packages/ui/src/lib/use-highlight.ts",
+          "type": "registry:lib",
+          "target": "@lib/avrel/use-highlight.ts"
         },
         {
           "path": "packages/ui/src/lib/cn.ts",
@@ -5520,6 +5995,11 @@
           "path": "packages/ui/src/tokens/base.css",
           "type": "registry:component",
           "target": "@components/avrel/_styles/tokens/base.css"
+        },
+        {
+          "path": "packages/ui/src/themes/code.css",
+          "type": "registry:component",
+          "target": "@components/avrel/_styles/themes/code.css"
         },
         {
           "path": "packages/ui/src/themes/minimal.css",
@@ -5667,6 +6147,11 @@
           "target": "@components/avrel/_styles/tokens/base.css"
         },
         {
+          "path": "packages/ui/src/themes/code.css",
+          "type": "registry:component",
+          "target": "@components/avrel/_styles/themes/code.css"
+        },
+        {
           "path": "packages/ui/src/themes/minimal.css",
           "type": "registry:component",
           "target": "@components/avrel/_styles/themes/minimal.css"
@@ -5812,6 +6297,11 @@
           "target": "@components/avrel/_styles/tokens/base.css"
         },
         {
+          "path": "packages/ui/src/themes/code.css",
+          "type": "registry:component",
+          "target": "@components/avrel/_styles/themes/code.css"
+        },
+        {
           "path": "packages/ui/src/themes/minimal.css",
           "type": "registry:component",
           "target": "@components/avrel/_styles/themes/minimal.css"
@@ -5855,6 +6345,11 @@
           "path": "packages/ui/src/tokens/base.css",
           "type": "registry:component",
           "target": "@components/avrel/_styles/tokens/base.css"
+        },
+        {
+          "path": "packages/ui/src/themes/code.css",
+          "type": "registry:component",
+          "target": "@components/avrel/_styles/themes/code.css"
         },
         {
           "path": "packages/ui/src/themes/minimal.css",
@@ -5965,6 +6460,11 @@
           "target": "@components/avrel/_styles/tokens/base.css"
         },
         {
+          "path": "packages/ui/src/themes/code.css",
+          "type": "registry:component",
+          "target": "@components/avrel/_styles/themes/code.css"
+        },
+        {
           "path": "packages/ui/src/themes/studio.css",
           "type": "registry:component",
           "target": "@components/avrel/_styles/themes/studio.css"
@@ -6001,6 +6501,11 @@
           "path": "packages/ui/src/tokens/base.css",
           "type": "registry:component",
           "target": "@components/avrel/_styles/tokens/base.css"
+        },
+        {
+          "path": "packages/ui/src/themes/code.css",
+          "type": "registry:component",
+          "target": "@components/avrel/_styles/themes/code.css"
         },
         {
           "path": "packages/ui/src/themes/terminal.css",
@@ -6052,6 +6557,11 @@
           "path": "packages/ui/src/tokens/base.css",
           "type": "registry:component",
           "target": "@components/avrel/_styles/tokens/base.css"
+        },
+        {
+          "path": "packages/ui/src/themes/code.css",
+          "type": "registry:component",
+          "target": "@components/avrel/_styles/themes/code.css"
         },
         {
           "path": "packages/ui/src/themes/minimal.css",
@@ -6207,6 +6717,11 @@
           "target": "@components/avrel/_styles/tokens/base.css"
         },
         {
+          "path": "packages/ui/src/themes/code.css",
+          "type": "registry:component",
+          "target": "@components/avrel/_styles/themes/code.css"
+        },
+        {
           "path": "packages/ui/src/themes/minimal.css",
           "type": "registry:component",
           "target": "@components/avrel/_styles/themes/minimal.css"
@@ -6342,12 +6857,14 @@
       "dependencies": [
         "@radix-ui/react-collapsible@^1.2.7",
         "clsx@^2.1.1",
+        "shiki@^4.8.2",
         "tailwind-merge@^3.7.3"
       ],
       "devDependencies": [],
       "registryDependencies": [
         "avrel-lib-hooks",
         "avrel-lib-interaction",
+        "avrel-primitive-code-block",
         "avrel-primitive-collapsible",
         "avrel-primitive-icons",
         "avrel-primitive-surface",
@@ -6363,6 +6880,11 @@
           "target": "@components/avrel/_styles/tokens/base.css"
         },
         {
+          "path": "packages/ui/src/themes/code.css",
+          "type": "registry:component",
+          "target": "@components/avrel/_styles/themes/code.css"
+        },
+        {
           "path": "packages/ui/src/themes/minimal.css",
           "type": "registry:component",
           "target": "@components/avrel/_styles/themes/minimal.css"
@@ -6376,6 +6898,11 @@
           "path": "packages/ui/src/components/tool-call-card/tool-call-card.css",
           "type": "registry:component",
           "target": "@components/avrel/tool-call-card/tool-call-card.css"
+        },
+        {
+          "path": "packages/ui/src/primitives/code-block.tsx",
+          "type": "registry:component",
+          "target": "@components/avrel/_primitives/code-block.tsx"
         },
         {
           "path": "packages/ui/src/primitives/collapsible.tsx",
@@ -6413,6 +6940,11 @@
           "target": "@components/avrel/tool-call-card/json-tree.tsx"
         },
         {
+          "path": "packages/ui/src/lib/highlighter.ts",
+          "type": "registry:lib",
+          "target": "@lib/avrel/highlighter.ts"
+        },
+        {
           "path": "packages/ui/src/lib/hooks.ts",
           "type": "registry:lib",
           "target": "@lib/avrel/hooks.ts"
@@ -6426,6 +6958,11 @@
           "path": "packages/ui/src/lib/tokens.ts",
           "type": "registry:lib",
           "target": "@lib/avrel/tokens.ts"
+        },
+        {
+          "path": "packages/ui/src/lib/use-highlight.ts",
+          "type": "registry:lib",
+          "target": "@lib/avrel/use-highlight.ts"
         },
         {
           "path": "packages/ui/src/lib/cn.ts",
@@ -6444,6 +6981,7 @@
           "registryDependencies": [
             "avrel-lib-hooks",
             "avrel-lib-interaction",
+            "avrel-primitive-code-block",
             "avrel-primitive-collapsible",
             "avrel-primitive-icons",
             "avrel-primitive-surface",
@@ -6507,6 +7045,7 @@
         "@avrel/adapters",
         "@radix-ui/react-collapsible@^1.2.7",
         "clsx@^2.1.1",
+        "shiki@^4.8.2",
         "tailwind-merge@^3.7.3"
       ],
       "devDependencies": [],
@@ -6519,6 +7058,11 @@
           "path": "packages/ui/src/tokens/base.css",
           "type": "registry:component",
           "target": "@components/avrel/_styles/tokens/base.css"
+        },
+        {
+          "path": "packages/ui/src/themes/code.css",
+          "type": "registry:component",
+          "target": "@components/avrel/_styles/themes/code.css"
         },
         {
           "path": "packages/ui/src/themes/minimal.css",
@@ -6534,6 +7078,11 @@
           "path": "packages/ui/src/components/tool-call-card/tool-call-card.css",
           "type": "registry:component",
           "target": "@components/avrel/tool-call-card/tool-call-card.css"
+        },
+        {
+          "path": "packages/ui/src/primitives/code-block.tsx",
+          "type": "registry:component",
+          "target": "@components/avrel/_primitives/code-block.tsx"
         },
         {
           "path": "packages/ui/src/primitives/collapsible.tsx",
@@ -6581,6 +7130,11 @@
           "target": "@lib/avrel/connected.ts"
         },
         {
+          "path": "packages/ui/src/lib/highlighter.ts",
+          "type": "registry:lib",
+          "target": "@lib/avrel/highlighter.ts"
+        },
+        {
           "path": "packages/ui/src/lib/hooks.ts",
           "type": "registry:lib",
           "target": "@lib/avrel/hooks.ts"
@@ -6594,6 +7148,11 @@
           "path": "packages/ui/src/lib/tokens.ts",
           "type": "registry:lib",
           "target": "@lib/avrel/tokens.ts"
+        },
+        {
+          "path": "packages/ui/src/lib/use-highlight.ts",
+          "type": "registry:lib",
+          "target": "@lib/avrel/use-highlight.ts"
         },
         {
           "path": "packages/ui/src/lib/cn.ts",

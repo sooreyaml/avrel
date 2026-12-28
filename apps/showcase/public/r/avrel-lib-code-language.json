@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avrel-lib-code-language",
+  "type": "registry:lib",
+  "title": "Avrel Lib Code Language",
+  "description": "Shared Avrel Lib Code Language",
+  "dependencies": [],
+  "devDependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "packages/ui/src/lib/code-language.ts",
+      "content": "const EXTENSIONS: Readonly<Record<string, string>> = {\n  ts: \"typescript\",\n  mts: \"typescript\",\n  cts: \"typescript\",\n  tsx: \"tsx\",\n  js: \"javascript\",\n  mjs: \"javascript\",\n  cjs: \"javascript\",\n  jsx: \"jsx\",\n  py: \"python\",\n  json: \"json\",\n  jsonl: \"json\",\n  jsonc: \"jsonc\",\n  sh: \"bash\",\n  bash: \"bash\",\n  zsh: \"bash\",\n  css: \"css\",\n  scss: \"scss\",\n  html: \"html\",\n  htm: \"html\",\n  md: \"markdown\",\n  markdown: \"markdown\",\n  mdx: \"mdx\",\n  yml: \"yaml\",\n  yaml: \"yaml\",\n  diff: \"diff\",\n  patch: \"diff\",\n  sql: \"sql\",\n  go: \"go\",\n  rs: \"rust\",\n};\n\n/** Infer a syntax language from a filename extension. */\nexport function languageFromFilename(filename?: string | null): string {\n  if (!filename) return \"\";\n  const clean = filename.trim().split(/[\\t ]/)[0] ?? \"\";\n  const base = clean.split(\"/\").pop() ?? \"\";\n  const dot = base.lastIndexOf(\".\");\n  if (dot < 0) return \"\";\n  const extension = base.slice(dot + 1).toLowerCase();\n  return Object.prototype.hasOwnProperty.call(EXTENSIONS, extension) ? EXTENSIONS[extension]! : \"\";\n}\n",
+      "type": "registry:lib",
+      "target": "@lib/avrel/code-language.ts"
+    }
+  ],
+  "categories": [
+    "Shared"
+  ],
+  "meta": {
+    "avrel": {
+      "kind": "shared",
+      "registryDependencies": [],
+      "owners": {
+        "@lib/avrel/code-language.ts": "avrel-lib-code-language"
+      }
+    }
+  },
+  "docs": "Import the project's global stylesheet from the application entry point to load Avrel styles."
+}

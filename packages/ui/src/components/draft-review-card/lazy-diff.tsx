@@ -19,7 +19,17 @@ class DiffBoundary extends Component<
   }
 }
 
-export function LazyDiff({ content, label }: { content: string; label?: string }): ReactNode {
+export function LazyDiff({
+  content,
+  label,
+  language,
+  filename,
+}: {
+  content: string;
+  label?: string;
+  language?: string;
+  filename?: string;
+}): ReactNode {
   return (
     <DiffBoundary
       fallback={
@@ -36,7 +46,12 @@ export function LazyDiff({ content, label }: { content: string; label?: string }
           </p>
         }
       >
-        <LazyDiffViewer content={content} {...(label ? { label } : {})} />
+        <LazyDiffViewer
+          content={content}
+          {...(label ? { label } : {})}
+          {...(language ? { language } : {})}
+          {...(filename ? { filename } : {})}
+        />
       </Suspense>
     </DiffBoundary>
   );

@@ -161,7 +161,12 @@ export function ProtocolExplorer({ traces }: { traces: ExplorerTrace[] }) {
                     <dd>{current.seq}</dd>
                   </div>
                 </dl>
-                <CodeSnippet label="Event JSON" code={JSON.stringify(current, null, 2)} />
+                <CodeSnippet
+                  label="Event JSON"
+                  language="json"
+                  nested
+                  code={JSON.stringify(current, null, 2)}
+                />
               </>
             ) : null}
           </section>

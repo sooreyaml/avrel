@@ -10,7 +10,7 @@
   "files": [
     {
       "path": "packages/ui/src/primitives/primitives.css",
-      "content": "/* Shared Avrel primitives — Circl + YAML v2 design language. */\n.avrel-theme,\n.avrel-dialog,\n.avrel-popover {\n  box-sizing: border-box;\n  min-width: 0;\n  color: var(--avrel-fg);\n  background-color: var(--avrel-bg);\n  font-family: var(--avrel-font-body);\n  font-size: var(--avrel-text-prose);\n  line-height: var(--avrel-line-height);\n  -webkit-font-smoothing: antialiased;\n}\n\n.avrel-theme *,\n.avrel-theme *::before,\n.avrel-theme *::after,\n.avrel-dialog *,\n.avrel-popover * {\n  box-sizing: border-box;\n}\n\n.avrel-visually-hidden {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  padding: 0;\n  margin: -1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n  border: 0;\n}\n\n.avrel-icon {\n  display: inline-block;\n  flex: none;\n  vertical-align: middle;\n}\n\n.avrel-icon__secondary {\n  opacity: var(--avrel-icon-duotone-opacity, 0.28);\n}\n\n.avrel-chevron {\n  transition: transform var(--avrel-duration-fast) var(--avrel-easing);\n  color: var(--avrel-fg-subtle);\n}\n\n[data-state=\"open\"] > .avrel-chevron,\n[aria-expanded=\"true\"] > .avrel-chevron,\n.avrel-chevron[data-open=\"true\"] {\n  transform: rotate(90deg);\n}\n\n/* Buttons — Circl monochrome btn-chassis primary, soft grey pill secondary, ghost tertiary. */\n.avrel-button {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 0.4375rem;\n  min-width: 0;\n  min-height: var(--avrel-control-size);\n  padding: 0 0.9375rem;\n  border: 1px solid var(--avrel-hairline);\n  border-radius: var(--avrel-radius-full);\n  background: var(--avrel-surface-subtle);\n  color: var(--avrel-fg);\n  font: inherit;\n  font-size: 0.84375rem;\n  font-weight: var(--avrel-font-medium);\n  line-height: 1;\n  letter-spacing: -0.005em;\n  cursor: pointer;\n  user-select: none;\n  transition:\n    background-color var(--avrel-duration-fast) var(--avrel-easing),\n    border-color var(--avrel-duration-fast) var(--avrel-easing),\n    color var(--avrel-duration-fast) var(--avrel-easing),\n    box-shadow var(--avrel-duration-fast) var(--avrel-easing),\n    transform var(--avrel-duration-press) var(--avrel-easing);\n}\n\n.avrel-button:hover:not(:disabled):not([aria-disabled=\"true\"]) {\n  background: var(--avrel-surface-hover);\n}\n\n.avrel-button:active:not(:disabled):not([aria-disabled=\"true\"]) {\n  transform: translateY(1px) scale(0.985);\n}\n\n.avrel-button[data-variant=\"primary\"] {\n  background: var(--avrel-primary);\n  border-color: transparent;\n  color: var(--avrel-primary-fg);\n  box-shadow:\n    inset 0 1px 0 var(--avrel-primary-highlight),\n    inset 0 0 0 1px var(--avrel-primary-ring),\n    0 1px 2px rgb(6 19 28 / 12%);\n}\n\n.avrel-button[data-variant=\"primary\"]:hover:not(:disabled):not([aria-disabled=\"true\"]) {\n  background: var(--avrel-primary-hover);\n}\n\n.avrel-button[data-variant=\"ghost\"] {\n  background: transparent;\n  border-color: transparent;\n  color: var(--avrel-fg-muted);\n}\n\n.avrel-button[data-variant=\"ghost\"]:hover:not(:disabled):not([aria-disabled=\"true\"]) {\n  background: var(--avrel-surface-subtle);\n  color: var(--avrel-fg);\n}\n\n.avrel-button[data-variant=\"danger\"] {\n  background: var(--avrel-status-error-bg);\n  border-color: transparent;\n  color: var(--avrel-status-error);\n}\n\n.avrel-button[data-variant=\"danger\"]:hover:not(:disabled):not([aria-disabled=\"true\"]) {\n  background: color-mix(in srgb, var(--avrel-status-error) 14%, var(--avrel-status-error-bg));\n}\n\n.avrel-button[data-size=\"icon\"] {\n  width: var(--avrel-control-size);\n  min-width: var(--avrel-control-size);\n  height: var(--avrel-control-size);\n  flex: none;\n  padding: 0;\n}\n\n.avrel-button[data-size=\"sm\"] {\n  min-height: 2rem;\n  padding: 0 0.75rem;\n  font-size: var(--avrel-text-xs);\n}\n\n.avrel-button:disabled,\n.avrel-button[aria-disabled=\"true\"] {\n  opacity: var(--avrel-disabled-opacity);\n  cursor: not-allowed;\n}\n\n:where(.avrel-theme, .avrel-dialog, .avrel-popover, [data-avrel-component])\n  :is(button, a, input, textarea, select, pre, [tabindex], [role=\"log\"]):focus-visible,\n:is(.avrel-button, .avrel-field):focus-visible {\n  outline: var(--avrel-focus-width) solid var(--avrel-ring);\n  outline-offset: 2px;\n}\n\n/* Filled borderless/hairline inputs (12px radius, 40px height). */\n.avrel-field,\n[data-avrel-component] :is(input, textarea, select),\n[data-avrel-theme] :is(input, textarea, select) {\n  font-size: max(16px, 1em);\n}\n\n@media (min-width: 641px) {\n  .avrel-field,\n  [data-avrel-component] :is(input, textarea, select),\n  [data-avrel-theme] :is(input, textarea, select) {\n    font-size: 0.875rem;\n  }\n}\n\n.avrel-field {\n  display: block;\n  width: 100%;\n  min-width: 0;\n  min-height: 2.5rem;\n  padding: 0.5rem 0.75rem;\n  border: 1px solid var(--avrel-hairline);\n  border-radius: var(--avrel-radius-md);\n  background: var(--avrel-surface);\n  color: var(--avrel-fg);\n  font-family: inherit;\n  line-height: 1.45;\n  transition:\n    background-color var(--avrel-duration-fast) var(--avrel-easing),\n    border-color var(--avrel-duration-fast) var(--avrel-easing),\n    box-shadow var(--avrel-duration-fast) var(--avrel-easing);\n}\n\n.avrel-field:hover:not(:disabled) {\n  background: var(--avrel-surface-subtle);\n}\n\n.avrel-field:focus {\n  outline: none;\n  background: var(--avrel-surface-elevated);\n  border-color: var(--avrel-hairline-strong);\n  box-shadow: 0 0 0 3px var(--avrel-hairline);\n}\n\n.avrel-field:focus-visible {\n  outline: var(--avrel-focus-width) solid var(--avrel-ring);\n  outline-offset: 1px;\n}\n\n.avrel-field::placeholder {\n  color: var(--avrel-fg-subtle);\n  opacity: 1;\n}\n\n.avrel-field:disabled {\n  opacity: var(--avrel-disabled-opacity);\n  cursor: not-allowed;\n}\n\n.avrel-field[aria-invalid=\"true\"] {\n  border-color: var(--avrel-status-error-border);\n}\n\n.avrel-skeleton {\n  height: 2.5rem;\n  margin-block: var(--avrel-space-2);\n  border-radius: var(--avrel-radius-md);\n  background: var(--avrel-surface);\n  animation: avrel-pulse 1.4s ease-in-out infinite alternate;\n}\n\n@keyframes avrel-pulse {\n  from {\n    opacity: 0.5;\n  }\n  to {\n    opacity: 1;\n  }\n}\n\n/* Monochrome shimmer for active execution labels. */\n.avrel-shimmer {\n  background: linear-gradient(\n    90deg,\n    var(--avrel-fg-muted) 0%,\n    var(--avrel-fg) 45%,\n    var(--avrel-fg-muted) 90%\n  );\n  background-size: 220% 100%;\n  background-clip: text;\n  -webkit-background-clip: text;\n  color: transparent;\n  animation: avrel-shimmer 2s linear infinite;\n}\n\n@keyframes avrel-shimmer {\n  from {\n    background-position: 100% 0;\n  }\n  to {\n    background-position: -120% 0;\n  }\n}\n\n/* Smooth reveal for disclosures. */\n@keyframes avrel-reveal {\n  from {\n    opacity: 0;\n    transform: translateY(-3px);\n  }\n  to {\n    opacity: 1;\n    transform: translateY(0);\n  }\n}\n\n/* Surface Level 2: Elevated 20px decision cards (Approval, Question, Draft, InlineForm). */\n.avrel-decision-card {\n  box-sizing: border-box;\n  display: flex;\n  flex-direction: column;\n  gap: var(--avrel-card-gap);\n  width: 100%;\n  min-width: 0;\n  padding: var(--avrel-card-pad);\n  border: 1px solid var(--avrel-hairline);\n  border-radius: var(--avrel-radius-lg);\n  background: var(--avrel-surface-elevated);\n  color: var(--avrel-fg);\n  font-family: var(--avrel-font-body);\n  font-size: var(--avrel-text-sm);\n  line-height: 1.5;\n  box-shadow: var(--avrel-shadow-card);\n  overflow-wrap: anywhere;\n}\n\n.avrel-decision-card *,\n.avrel-decision-card *::before,\n.avrel-decision-card *::after {\n  box-sizing: border-box;\n}\n\n.avrel-decision-card[data-state=\"error\"],\n.avrel-decision-card[data-state=\"failed\"] {\n  border-color: var(--avrel-status-error-border);\n}\n\n/* Surface Level 3: Liquid Glass floating controls. */\n.avrel-glass {\n  background: var(--avrel-glass-bg);\n  backdrop-filter: var(--avrel-glass-blur);\n  -webkit-backdrop-filter: var(--avrel-glass-blur);\n  border: 1px solid var(--avrel-glass-border);\n  box-shadow: var(--avrel-shadow-float);\n}\n\n/* Shared segmented pill control. */\n.avrel-segmented {\n  display: inline-flex;\n  align-items: center;\n  gap: 2px;\n  padding: 3px;\n  border-radius: var(--avrel-radius-full);\n  background: var(--avrel-surface);\n  border: 1px solid var(--avrel-hairline);\n}\n\n.avrel-segmented__item {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 0.375rem;\n  min-height: 1.75rem;\n  padding: 0 0.75rem;\n  border: 0;\n  border-radius: var(--avrel-radius-full);\n  background: transparent;\n  color: var(--avrel-fg-muted);\n  font: inherit;\n  font-size: var(--avrel-text-xs);\n  font-weight: var(--avrel-font-medium);\n  cursor: pointer;\n  transition:\n    background-color var(--avrel-duration-fast) var(--avrel-easing),\n    color var(--avrel-duration-fast) var(--avrel-easing),\n    box-shadow var(--avrel-duration-fast) var(--avrel-easing);\n}\n\n.avrel-segmented__item:hover:not([data-state=\"active\"]):not([aria-pressed=\"true\"]):not(\n    [aria-selected=\"true\"]\n  ) {\n  color: var(--avrel-fg);\n}\n\n.avrel-segmented__item[data-state=\"active\"],\n.avrel-segmented__item[aria-pressed=\"true\"],\n.avrel-segmented__item[aria-selected=\"true\"] {\n  background: var(--avrel-surface-elevated);\n  color: var(--avrel-fg);\n  box-shadow: 0 1px 2px rgb(6 19 28 / 8%);\n}\n\n/* Collapsible */\n.avrel-collapsible {\n  min-width: 0;\n}\n\n.avrel-collapsible__trigger {\n  padding: 0;\n  border: 0;\n  background: transparent;\n  color: var(--avrel-fg);\n  font: inherit;\n  cursor: pointer;\n  text-align: start;\n}\n\n.avrel-collapsible__content {\n  color: var(--avrel-fg-muted);\n}\n\n.avrel-collapsible__content[data-state=\"open\"] {\n  animation: avrel-reveal var(--avrel-duration-disclosure) var(--avrel-easing);\n}\n\n/* Dialog / Drawer */\n.avrel-dialog__overlay {\n  position: fixed;\n  inset: 0;\n  z-index: var(--avrel-z-gate-backdrop);\n  background: var(--avrel-overlay);\n  backdrop-filter: blur(4px);\n  -webkit-backdrop-filter: blur(4px);\n}\n\n.avrel-dialog__overlay[data-variant=\"drawer\"] {\n  z-index: var(--avrel-z-sheet-backdrop);\n}\n\n.avrel-dialog {\n  position: fixed;\n  top: calc(var(--avrel-viewport-top) + var(--avrel-viewport-height) / 2);\n  left: 50%;\n  z-index: var(--avrel-z-gate);\n  transform: translate(-50%, -50%);\n  width: calc(100% - 2 * var(--avrel-space-4));\n  max-width: 32rem;\n  max-height: calc(\n    var(--avrel-viewport-height) - var(--avrel-safe-top) - var(--avrel-safe-bottom) - 2 *\n      var(--avrel-space-4)\n  );\n  overflow: auto;\n  padding: var(--avrel-space-5);\n  padding-inline-end: calc(var(--avrel-space-5) + var(--avrel-safe-right));\n  border: 1px solid var(--avrel-hairline);\n  border-radius: var(--avrel-radius-xl);\n  background: var(--avrel-surface-elevated);\n  box-shadow: var(--avrel-shadow-float);\n}\n\n.avrel-dialog[data-variant=\"drawer\"] {\n  top: calc(var(--avrel-viewport-top) + 0.5rem);\n  left: 0.5rem;\n  z-index: var(--avrel-z-sheet);\n  transform: none;\n  width: min(var(--avrel-sidebar-width), calc(100% - 1rem));\n  max-width: none;\n  height: calc(var(--avrel-viewport-height) - 1rem);\n  max-height: calc(var(--avrel-viewport-height) - 1rem);\n  padding: calc(var(--avrel-space-3) + var(--avrel-safe-top)) var(--avrel-space-3)\n    calc(var(--avrel-space-3) + var(--avrel-safe-bottom))\n    calc(var(--avrel-space-3) + var(--avrel-safe-left));\n  border-radius: var(--avrel-radius-xl);\n  background: var(--avrel-glass-bg);\n  backdrop-filter: var(--avrel-glass-blur);\n  -webkit-backdrop-filter: var(--avrel-glass-blur);\n  border: 1px solid var(--avrel-glass-border);\n  box-shadow: var(--avrel-shadow-float);\n  display: flex;\n  flex-direction: column;\n}\n\n.avrel-dialog__title {\n  margin: 0 0 var(--avrel-space-2);\n  padding-inline-end: var(--avrel-control-size);\n  font-size: var(--avrel-text-lg);\n  font-weight: var(--avrel-font-semibold);\n  letter-spacing: -0.015em;\n}\n\n.avrel-dialog__description {\n  margin: 0 0 var(--avrel-space-4);\n  color: var(--avrel-fg-muted);\n  font-size: var(--avrel-text-sm);\n}\n\n.avrel-dialog__close {\n  position: absolute;\n  top: calc(var(--avrel-space-3) + var(--avrel-safe-top));\n  right: calc(var(--avrel-space-3) + var(--avrel-safe-right));\n}\n\n/* Popover — Liquid Glass */\n.avrel-popover {\n  z-index: var(--avrel-z-popover);\n  width: 18rem;\n  max-width: calc(100vw - 2 * var(--avrel-space-4));\n  padding: var(--avrel-space-3);\n  border: 1px solid var(--avrel-glass-border);\n  border-radius: var(--avrel-radius-lg);\n  background: var(--avrel-glass-bg);\n  backdrop-filter: var(--avrel-glass-blur);\n  -webkit-backdrop-filter: var(--avrel-glass-blur);\n  box-shadow: var(--avrel-shadow-float);\n  font-size: var(--avrel-text-sm);\n}\n\n/* Tabs — segmented pill style */\n.avrel-tabs {\n  min-width: 0;\n}\n\n.avrel-tabs__list {\n  display: inline-flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 2px;\n  padding: 3px;\n  border-radius: var(--avrel-radius-full);\n  background: var(--avrel-surface);\n  border: 1px solid var(--avrel-hairline);\n}\n\n.avrel-tabs__trigger {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  min-height: 1.875rem;\n  padding: 0 0.75rem;\n  border: 0;\n  border-radius: var(--avrel-radius-full);\n  background: transparent;\n  color: var(--avrel-fg-muted);\n  font: inherit;\n  font-size: var(--avrel-text-xs);\n  font-weight: var(--avrel-font-medium);\n  cursor: pointer;\n  transition:\n    background-color var(--avrel-duration-fast) var(--avrel-easing),\n    color var(--avrel-duration-fast) var(--avrel-easing),\n    box-shadow var(--avrel-duration-fast) var(--avrel-easing);\n}\n\n.avrel-tabs__trigger:hover:not([data-state=\"active\"]) {\n  color: var(--avrel-fg);\n}\n\n.avrel-tabs__trigger[data-state=\"active\"] {\n  background: var(--avrel-surface-elevated);\n  color: var(--avrel-fg);\n  box-shadow: 0 1px 2px rgb(6 19 28 / 8%);\n}\n\n.avrel-tabs__content {\n  padding-block: var(--avrel-space-3);\n}\n\n/* Checkbox & Radio — monochrome Circl ink */\n.avrel-radio-group {\n  display: flex;\n  flex-direction: column;\n  gap: var(--avrel-space-2);\n}\n\n.avrel-checkbox,\n.avrel-radio {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  justify-content: center;\n  width: 1.25rem;\n  height: 1.25rem;\n  padding: 0;\n  border: 1.5px solid var(--avrel-hairline-strong);\n  background: var(--avrel-surface-elevated);\n  color: var(--avrel-primary-fg);\n  cursor: pointer;\n  transition:\n    background-color var(--avrel-duration-fast) var(--avrel-easing),\n    border-color var(--avrel-duration-fast) var(--avrel-easing);\n}\n\n.avrel-checkbox {\n  border-radius: 6px;\n}\n\n.avrel-radio {\n  border-radius: var(--avrel-radius-full);\n}\n\n.avrel-checkbox[data-state=\"checked\"],\n.avrel-radio[data-state=\"checked\"] {\n  border-color: var(--avrel-primary);\n  background: var(--avrel-primary);\n}\n\n.avrel-checkbox:disabled,\n.avrel-radio:disabled {\n  opacity: var(--avrel-disabled-opacity);\n  cursor: not-allowed;\n}\n\n.avrel-checkbox__indicator {\n  display: flex;\n}\n\n.avrel-radio__indicator {\n  width: 0.45rem;\n  height: 0.45rem;\n  border-radius: var(--avrel-radius-full);\n  background: var(--avrel-primary-fg);\n}\n\n.avrel-scroll-area {\n  overflow: hidden;\n  border-radius: var(--avrel-radius-md);\n}\n\n.avrel-scroll-area__viewport {\n  width: 100%;\n  height: 100%;\n}\n\n.avrel-scroll-area__scrollbar {\n  display: flex;\n  padding: 2px;\n  touch-action: none;\n  user-select: none;\n}\n\n.avrel-scroll-area__scrollbar[data-orientation=\"vertical\"] {\n  width: 0.45rem;\n}\n\n.avrel-scroll-area__scrollbar[data-orientation=\"horizontal\"] {\n  flex-direction: column;\n  height: 0.45rem;\n}\n\n.avrel-scroll-area__thumb {\n  flex: 1;\n  border-radius: var(--avrel-radius-full);\n  background: var(--avrel-hairline-strong);\n}\n\n/* Legacy .avrel-panel kept minimal for any remaining consumers. */\n.avrel-panel {\n  box-sizing: border-box;\n  display: flex;\n  flex-direction: column;\n  gap: var(--avrel-space-3);\n  width: 100%;\n  min-width: 0;\n  color: var(--avrel-fg);\n  font-family: var(--avrel-font-body);\n  font-size: var(--avrel-text-sm);\n  line-height: 1.5;\n  overflow-wrap: anywhere;\n}\n\n.avrel-panel *,\n.avrel-panel *::before,\n.avrel-panel *::after {\n  box-sizing: border-box;\n}\n\n.avrel-panel-header {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: space-between;\n  gap: var(--avrel-space-2);\n  min-width: 0;\n}\n\n.avrel-panel-title {\n  margin: 0;\n  min-width: 0;\n  color: var(--avrel-fg);\n  font-size: 0.9375rem;\n  font-weight: var(--avrel-font-semibold);\n  line-height: 1.35;\n  letter-spacing: -0.015em;\n}\n\n.avrel-panel-body {\n  display: flex;\n  flex-direction: column;\n  gap: var(--avrel-space-3);\n  min-width: 0;\n}\n\n.avrel-panel-text {\n  margin: 0;\n  color: var(--avrel-fg-muted);\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n}\n\n.avrel-panel-label {\n  margin: 0;\n  color: var(--avrel-fg-subtle);\n  font-family: var(--avrel-font-meta);\n  font-size: var(--avrel-text-xs);\n  font-weight: var(--avrel-font-medium);\n}\n\n.avrel-panel-actions {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: var(--avrel-space-2);\n  min-width: 0;\n}\n\n.avrel-panel-actions[data-align=\"end\"] {\n  justify-content: flex-end;\n}\n\n.avrel-panel-code {\n  margin: 0;\n  min-width: 0;\n  max-width: 100%;\n  padding: 0.75rem 0.875rem;\n  overflow: auto;\n  border: 0;\n  border-radius: var(--avrel-radius-md);\n  background: var(--avrel-surface);\n  color: var(--avrel-fg);\n  font-family: var(--avrel-font-mono);\n  font-size: var(--avrel-text-xs);\n  line-height: 1.65;\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n}\n\n.avrel-panel-summary {\n  display: grid;\n  grid-template-columns: minmax(0, auto) minmax(0, 1fr);\n  gap: 0.375rem 1rem;\n  margin: 0;\n  padding: 0.75rem 0.875rem;\n  border-radius: var(--avrel-radius-md);\n  background: var(--avrel-surface);\n  font-size: 0.8125rem;\n}\n\n.avrel-panel-summary dt {\n  color: var(--avrel-fg-subtle);\n  font-weight: var(--avrel-font-medium);\n}\n\n.avrel-panel-summary dd {\n  margin: 0;\n  min-width: 0;\n  color: var(--avrel-fg);\n  font-family: var(--avrel-font-mono);\n  font-size: 0.78125rem;\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n}\n\n/* Restrained monochrome-first status badge (quiet dot, no loud colored outlines). */\n.avrel-status-badge {\n  display: inline-flex;\n  align-items: center;\n  gap: 0.375rem;\n  max-width: 100%;\n  padding: 0.125rem 0.5rem;\n  border-radius: var(--avrel-radius-full);\n  background: var(--avrel-surface);\n  color: var(--avrel-fg-muted);\n  font-family: var(--avrel-font-meta);\n  font-size: var(--avrel-text-xs);\n  font-weight: var(--avrel-font-medium);\n  line-height: 1.4;\n}\n\n.avrel-status-badge__dot {\n  flex: none;\n  width: 0.4375rem;\n  height: 0.4375rem;\n  border-radius: var(--avrel-radius-full);\n  background: var(--avrel-fg-subtle);\n}\n\n.avrel-status-badge[data-tone=\"running\"] .avrel-status-badge__dot {\n  background: var(--avrel-status-running);\n}\n\n.avrel-status-badge[data-tone=\"success\"] .avrel-status-badge__dot {\n  background: var(--avrel-status-success);\n}\n\n.avrel-status-badge[data-tone=\"warn\"] {\n  color: var(--avrel-status-warn);\n  background: var(--avrel-status-warn-bg);\n}\n\n.avrel-status-badge[data-tone=\"warn\"] .avrel-status-badge__dot {\n  background: var(--avrel-status-warn);\n}\n\n.avrel-status-badge[data-tone=\"error\"] {\n  color: var(--avrel-status-error);\n  background: var(--avrel-status-error-bg);\n}\n\n.avrel-status-badge[data-tone=\"error\"] .avrel-status-badge__dot {\n  background: var(--avrel-status-error);\n}\n\n.avrel-status-badge__dot[data-pulse=\"true\"] {\n  animation: avrel-pulse var(--avrel-duration-caret) ease-in-out infinite alternate;\n}\n\n.avrel-spinner {\n  display: inline-block;\n  flex: none;\n  width: 0.875rem;\n  height: 0.875rem;\n  border: 1.75px solid var(--avrel-hairline-strong);\n  border-top-color: currentColor;\n  border-radius: var(--avrel-radius-full);\n  animation: avrel-spin 0.8s linear infinite;\n}\n\n@keyframes avrel-spin {\n  to {\n    transform: rotate(360deg);\n  }\n}\n\n.avrel-error-banner {\n  display: flex;\n  align-items: flex-start;\n  gap: 0.5rem;\n  padding: 0.625rem 0.75rem;\n  border-radius: var(--avrel-radius-md);\n  background: var(--avrel-status-error-bg);\n  color: var(--avrel-status-error);\n  font-size: 0.8125rem;\n  overflow-wrap: anywhere;\n}\n\n.avrel-form-field {\n  display: flex;\n  flex-direction: column;\n  gap: 0.5rem;\n  min-width: 0;\n  margin: 0;\n  padding: 0;\n  border: 0;\n}\n\n.avrel-form-field__label {\n  padding: 0;\n  color: var(--avrel-fg);\n  font-size: 0.8125rem;\n  font-weight: var(--avrel-font-medium);\n  line-height: 1.3;\n}\n\n.avrel-form-field__error {\n  margin: 0;\n  color: var(--avrel-status-error);\n  font-size: var(--avrel-text-xs);\n}\n\n.avrel-decision-card textarea.avrel-field,\n.avrel-panel textarea.avrel-field {\n  resize: vertical;\n}\n\n.avrel-choice {\n  display: flex;\n  align-items: center;\n  gap: 0.75rem;\n  width: 100%;\n  min-height: 3rem;\n  padding: 0.625rem 0.75rem;\n  border: 0;\n  border-radius: var(--avrel-radius-md);\n  background: transparent;\n  color: var(--avrel-fg);\n  cursor: pointer;\n  transition: background-color var(--avrel-duration-fast) var(--avrel-easing);\n}\n\n.avrel-choice:hover {\n  background: var(--avrel-surface);\n}\n\n.avrel-choice[data-selected=\"true\"] {\n  background: var(--avrel-surface);\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .avrel-skeleton,\n  .avrel-shimmer,\n  .avrel-spinner,\n  .avrel-status-badge__dot[data-pulse=\"true\"],\n  .avrel-collapsible__content[data-state=\"open\"] {\n    animation: none;\n  }\n  .avrel-shimmer {\n    background: none;\n    color: var(--avrel-fg-muted);\n    -webkit-background-clip: border-box;\n    background-clip: border-box;\n  }\n}\n",
+      "content": "/* Shared Avrel primitives — Circl + YAML v2 design language. */\n.avrel-theme,\n.avrel-dialog,\n.avrel-popover {\n  box-sizing: border-box;\n  min-width: 0;\n  color: var(--avrel-fg);\n  background-color: var(--avrel-bg);\n  font-family: var(--avrel-font-body);\n  font-size: var(--avrel-text-prose);\n  line-height: var(--avrel-line-height);\n  -webkit-font-smoothing: antialiased;\n}\n\n.avrel-theme *,\n.avrel-theme *::before,\n.avrel-theme *::after,\n.avrel-dialog *,\n.avrel-popover * {\n  box-sizing: border-box;\n}\n\n.avrel-visually-hidden {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  padding: 0;\n  margin: -1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n  border: 0;\n}\n\n.avrel-icon {\n  display: inline-block;\n  flex: none;\n  vertical-align: middle;\n}\n\n.avrel-icon__secondary {\n  opacity: var(--avrel-icon-duotone-opacity, 0.28);\n}\n\n.avrel-chevron {\n  transition: transform var(--avrel-duration-fast) var(--avrel-easing);\n  color: var(--avrel-fg-subtle);\n}\n\n[data-state=\"open\"] > .avrel-chevron,\n[aria-expanded=\"true\"] > .avrel-chevron,\n.avrel-chevron[data-open=\"true\"] {\n  transform: rotate(90deg);\n}\n\n/* Buttons — Circl monochrome btn-chassis primary, soft grey pill secondary, ghost tertiary. */\n.avrel-button {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 0.4375rem;\n  min-width: 0;\n  min-height: var(--avrel-control-size);\n  padding: 0 0.9375rem;\n  border: 1px solid var(--avrel-hairline);\n  border-radius: var(--avrel-radius-full);\n  background: var(--avrel-surface-subtle);\n  color: var(--avrel-fg);\n  font: inherit;\n  font-size: 0.84375rem;\n  font-weight: var(--avrel-font-medium);\n  line-height: 1;\n  letter-spacing: -0.005em;\n  cursor: pointer;\n  user-select: none;\n  transition:\n    background-color var(--avrel-duration-fast) var(--avrel-easing),\n    border-color var(--avrel-duration-fast) var(--avrel-easing),\n    color var(--avrel-duration-fast) var(--avrel-easing),\n    box-shadow var(--avrel-duration-fast) var(--avrel-easing),\n    transform var(--avrel-duration-press) var(--avrel-easing);\n}\n\n.avrel-button:hover:not(:disabled):not([aria-disabled=\"true\"]) {\n  background: var(--avrel-surface-hover);\n}\n\n.avrel-button:active:not(:disabled):not([aria-disabled=\"true\"]) {\n  transform: translateY(1px) scale(0.985);\n}\n\n.avrel-button[data-variant=\"primary\"] {\n  background: var(--avrel-primary);\n  border-color: transparent;\n  color: var(--avrel-primary-fg);\n  box-shadow:\n    inset 0 1px 0 var(--avrel-primary-highlight),\n    inset 0 0 0 1px var(--avrel-primary-ring),\n    0 1px 2px rgb(6 19 28 / 12%);\n}\n\n.avrel-button[data-variant=\"primary\"]:hover:not(:disabled):not([aria-disabled=\"true\"]) {\n  background: var(--avrel-primary-hover);\n}\n\n.avrel-button[data-variant=\"ghost\"] {\n  background: transparent;\n  border-color: transparent;\n  color: var(--avrel-fg-muted);\n}\n\n.avrel-button[data-variant=\"ghost\"]:hover:not(:disabled):not([aria-disabled=\"true\"]) {\n  background: var(--avrel-surface-subtle);\n  color: var(--avrel-fg);\n}\n\n.avrel-button[data-variant=\"danger\"] {\n  background: var(--avrel-status-error-bg);\n  border-color: transparent;\n  color: var(--avrel-status-error);\n}\n\n.avrel-button[data-variant=\"danger\"]:hover:not(:disabled):not([aria-disabled=\"true\"]) {\n  background: color-mix(in srgb, var(--avrel-status-error) 14%, var(--avrel-status-error-bg));\n}\n\n.avrel-button[data-size=\"icon\"] {\n  width: var(--avrel-control-size);\n  min-width: var(--avrel-control-size);\n  height: var(--avrel-control-size);\n  flex: none;\n  padding: 0;\n}\n\n.avrel-button[data-size=\"sm\"] {\n  min-height: 2rem;\n  padding: 0 0.75rem;\n  font-size: var(--avrel-text-xs);\n}\n\n.avrel-button:disabled,\n.avrel-button[aria-disabled=\"true\"] {\n  opacity: var(--avrel-disabled-opacity);\n  cursor: not-allowed;\n}\n\n:where(.avrel-theme, .avrel-dialog, .avrel-popover, [data-avrel-component])\n  :is(button, a, input, textarea, select, pre, [tabindex], [role=\"log\"]):focus-visible,\n:is(.avrel-button, .avrel-field):focus-visible {\n  outline: var(--avrel-focus-width) solid var(--avrel-ring);\n  outline-offset: 2px;\n}\n\n/* Filled borderless/hairline inputs (12px radius, 40px height). */\n.avrel-field,\n[data-avrel-component] :is(input, textarea, select),\n[data-avrel-theme] :is(input, textarea, select) {\n  font-size: max(16px, 1em);\n}\n\n@media (min-width: 641px) {\n  .avrel-field,\n  [data-avrel-component] :is(input, textarea, select),\n  [data-avrel-theme] :is(input, textarea, select) {\n    font-size: 0.875rem;\n  }\n}\n\n.avrel-field {\n  display: block;\n  width: 100%;\n  min-width: 0;\n  min-height: 2.5rem;\n  padding: 0.5rem 0.75rem;\n  border: 1px solid var(--avrel-hairline);\n  border-radius: var(--avrel-radius-md);\n  background: var(--avrel-surface);\n  color: var(--avrel-fg);\n  font-family: inherit;\n  line-height: 1.45;\n  transition:\n    background-color var(--avrel-duration-fast) var(--avrel-easing),\n    border-color var(--avrel-duration-fast) var(--avrel-easing),\n    box-shadow var(--avrel-duration-fast) var(--avrel-easing);\n}\n\n.avrel-field:hover:not(:disabled) {\n  background: var(--avrel-surface-subtle);\n}\n\n.avrel-field:focus {\n  outline: none;\n  background: var(--avrel-surface-elevated);\n  border-color: var(--avrel-hairline-strong);\n  box-shadow: 0 0 0 3px var(--avrel-hairline);\n}\n\n.avrel-field:focus-visible {\n  outline: var(--avrel-focus-width) solid var(--avrel-ring);\n  outline-offset: 1px;\n}\n\n.avrel-field::placeholder {\n  color: var(--avrel-fg-subtle);\n  opacity: 1;\n}\n\n.avrel-field:disabled {\n  opacity: var(--avrel-disabled-opacity);\n  cursor: not-allowed;\n}\n\n.avrel-field[aria-invalid=\"true\"] {\n  border-color: var(--avrel-status-error-border);\n}\n\n.avrel-skeleton {\n  height: 2.5rem;\n  margin-block: var(--avrel-space-2);\n  border-radius: var(--avrel-radius-md);\n  background: var(--avrel-surface);\n  animation: avrel-pulse 1.4s ease-in-out infinite alternate;\n}\n\n@keyframes avrel-pulse {\n  from {\n    opacity: 0.5;\n  }\n  to {\n    opacity: 1;\n  }\n}\n\n/* Monochrome shimmer for active execution labels. */\n.avrel-shimmer {\n  background: linear-gradient(\n    90deg,\n    var(--avrel-fg-muted) 0%,\n    var(--avrel-fg) 45%,\n    var(--avrel-fg-muted) 90%\n  );\n  background-size: 220% 100%;\n  background-clip: text;\n  -webkit-background-clip: text;\n  color: transparent;\n  animation: avrel-shimmer 2s linear infinite;\n}\n\n@keyframes avrel-shimmer {\n  from {\n    background-position: 100% 0;\n  }\n  to {\n    background-position: -120% 0;\n  }\n}\n\n/* Smooth reveal for disclosures. */\n@keyframes avrel-reveal {\n  from {\n    opacity: 0;\n    transform: translateY(-3px);\n  }\n  to {\n    opacity: 1;\n    transform: translateY(0);\n  }\n}\n\n/* Surface Level 2: Elevated 20px decision cards (Approval, Question, Draft, InlineForm). */\n.avrel-decision-card {\n  box-sizing: border-box;\n  display: flex;\n  flex-direction: column;\n  gap: var(--avrel-card-gap);\n  width: 100%;\n  min-width: 0;\n  padding: var(--avrel-card-pad);\n  border: 1px solid var(--avrel-hairline);\n  border-radius: var(--avrel-radius-lg);\n  background: var(--avrel-surface-elevated);\n  color: var(--avrel-fg);\n  font-family: var(--avrel-font-body);\n  font-size: var(--avrel-text-sm);\n  line-height: 1.5;\n  box-shadow: var(--avrel-shadow-card);\n  overflow-wrap: anywhere;\n}\n\n.avrel-decision-card *,\n.avrel-decision-card *::before,\n.avrel-decision-card *::after {\n  box-sizing: border-box;\n}\n\n.avrel-decision-card[data-state=\"error\"],\n.avrel-decision-card[data-state=\"failed\"] {\n  border-color: var(--avrel-status-error-border);\n}\n\n/* Surface Level 3: Liquid Glass floating controls. */\n.avrel-glass {\n  background: var(--avrel-glass-bg);\n  backdrop-filter: var(--avrel-glass-blur);\n  -webkit-backdrop-filter: var(--avrel-glass-blur);\n  border: 1px solid var(--avrel-glass-border);\n  box-shadow: var(--avrel-shadow-float);\n}\n\n/* Shared segmented pill control. */\n.avrel-segmented {\n  display: inline-flex;\n  align-items: center;\n  gap: 2px;\n  padding: 3px;\n  border-radius: var(--avrel-radius-full);\n  background: var(--avrel-surface);\n  border: 1px solid var(--avrel-hairline);\n}\n\n.avrel-segmented__item {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 0.375rem;\n  min-height: 1.75rem;\n  padding: 0 0.75rem;\n  border: 0;\n  border-radius: var(--avrel-radius-full);\n  background: transparent;\n  color: var(--avrel-fg-muted);\n  font: inherit;\n  font-size: var(--avrel-text-xs);\n  font-weight: var(--avrel-font-medium);\n  cursor: pointer;\n  transition:\n    background-color var(--avrel-duration-fast) var(--avrel-easing),\n    color var(--avrel-duration-fast) var(--avrel-easing),\n    box-shadow var(--avrel-duration-fast) var(--avrel-easing);\n}\n\n.avrel-segmented__item:hover:not([data-state=\"active\"]):not([aria-pressed=\"true\"]):not(\n    [aria-selected=\"true\"]\n  ) {\n  color: var(--avrel-fg);\n}\n\n.avrel-segmented__item[data-state=\"active\"],\n.avrel-segmented__item[aria-pressed=\"true\"],\n.avrel-segmented__item[aria-selected=\"true\"] {\n  background: var(--avrel-surface-elevated);\n  color: var(--avrel-fg);\n  box-shadow: 0 1px 2px rgb(6 19 28 / 8%);\n}\n\n/* Collapsible */\n.avrel-collapsible {\n  min-width: 0;\n}\n\n.avrel-collapsible__trigger {\n  padding: 0;\n  border: 0;\n  background: transparent;\n  color: var(--avrel-fg);\n  font: inherit;\n  cursor: pointer;\n  text-align: start;\n}\n\n.avrel-collapsible__content {\n  color: var(--avrel-fg-muted);\n}\n\n.avrel-collapsible__content[data-state=\"open\"] {\n  animation: avrel-reveal var(--avrel-duration-disclosure) var(--avrel-easing);\n}\n\n/* Dialog / Drawer */\n.avrel-dialog__overlay {\n  position: fixed;\n  inset: 0;\n  z-index: var(--avrel-z-gate-backdrop);\n  background: var(--avrel-overlay);\n  backdrop-filter: blur(4px);\n  -webkit-backdrop-filter: blur(4px);\n}\n\n.avrel-dialog__overlay[data-variant=\"drawer\"] {\n  z-index: var(--avrel-z-sheet-backdrop);\n}\n\n.avrel-dialog {\n  position: fixed;\n  top: calc(var(--avrel-viewport-top) + var(--avrel-viewport-height) / 2);\n  left: 50%;\n  z-index: var(--avrel-z-gate);\n  transform: translate(-50%, -50%);\n  width: calc(100% - 2 * var(--avrel-space-4));\n  max-width: 32rem;\n  max-height: calc(\n    var(--avrel-viewport-height) - var(--avrel-safe-top) - var(--avrel-safe-bottom) - 2 *\n      var(--avrel-space-4)\n  );\n  overflow: auto;\n  padding: var(--avrel-space-5);\n  padding-inline-end: calc(var(--avrel-space-5) + var(--avrel-safe-right));\n  border: 1px solid var(--avrel-hairline);\n  border-radius: var(--avrel-radius-xl);\n  background: var(--avrel-surface-elevated);\n  box-shadow: var(--avrel-shadow-float);\n}\n\n.avrel-dialog[data-variant=\"drawer\"] {\n  top: calc(var(--avrel-viewport-top) + 0.5rem);\n  left: 0.5rem;\n  z-index: var(--avrel-z-sheet);\n  transform: none;\n  width: min(var(--avrel-sidebar-width), calc(100% - 1rem));\n  max-width: none;\n  height: calc(var(--avrel-viewport-height) - 1rem);\n  max-height: calc(var(--avrel-viewport-height) - 1rem);\n  padding: calc(var(--avrel-space-3) + var(--avrel-safe-top)) var(--avrel-space-3)\n    calc(var(--avrel-space-3) + var(--avrel-safe-bottom))\n    calc(var(--avrel-space-3) + var(--avrel-safe-left));\n  border-radius: var(--avrel-radius-xl);\n  background: var(--avrel-glass-bg);\n  backdrop-filter: var(--avrel-glass-blur);\n  -webkit-backdrop-filter: var(--avrel-glass-blur);\n  border: 1px solid var(--avrel-glass-border);\n  box-shadow: var(--avrel-shadow-float);\n  display: flex;\n  flex-direction: column;\n}\n\n.avrel-dialog__title {\n  margin: 0 0 var(--avrel-space-2);\n  padding-inline-end: var(--avrel-control-size);\n  font-size: var(--avrel-text-lg);\n  font-weight: var(--avrel-font-semibold);\n  letter-spacing: -0.015em;\n}\n\n.avrel-dialog__description {\n  margin: 0 0 var(--avrel-space-4);\n  color: var(--avrel-fg-muted);\n  font-size: var(--avrel-text-sm);\n}\n\n.avrel-dialog__close {\n  position: absolute;\n  top: calc(var(--avrel-space-3) + var(--avrel-safe-top));\n  right: calc(var(--avrel-space-3) + var(--avrel-safe-right));\n}\n\n/* Popover — Liquid Glass */\n.avrel-popover {\n  z-index: var(--avrel-z-popover);\n  width: 18rem;\n  max-width: calc(100vw - 2 * var(--avrel-space-4));\n  padding: var(--avrel-space-3);\n  border: 1px solid var(--avrel-glass-border);\n  border-radius: var(--avrel-radius-lg);\n  background: var(--avrel-glass-bg);\n  backdrop-filter: var(--avrel-glass-blur);\n  -webkit-backdrop-filter: var(--avrel-glass-blur);\n  box-shadow: var(--avrel-shadow-float);\n  font-size: var(--avrel-text-sm);\n}\n\n/* Tabs — segmented pill style */\n.avrel-tabs {\n  min-width: 0;\n}\n\n.avrel-tabs__list {\n  display: inline-flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 2px;\n  padding: 3px;\n  border-radius: var(--avrel-radius-full);\n  background: var(--avrel-surface);\n  border: 1px solid var(--avrel-hairline);\n}\n\n.avrel-tabs__trigger {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  min-height: 1.875rem;\n  padding: 0 0.75rem;\n  border: 0;\n  border-radius: var(--avrel-radius-full);\n  background: transparent;\n  color: var(--avrel-fg-muted);\n  font: inherit;\n  font-size: var(--avrel-text-xs);\n  font-weight: var(--avrel-font-medium);\n  cursor: pointer;\n  transition:\n    background-color var(--avrel-duration-fast) var(--avrel-easing),\n    color var(--avrel-duration-fast) var(--avrel-easing),\n    box-shadow var(--avrel-duration-fast) var(--avrel-easing);\n}\n\n.avrel-tabs__trigger:hover:not([data-state=\"active\"]) {\n  color: var(--avrel-fg);\n}\n\n.avrel-tabs__trigger[data-state=\"active\"] {\n  background: var(--avrel-surface-elevated);\n  color: var(--avrel-fg);\n  box-shadow: 0 1px 2px rgb(6 19 28 / 8%);\n}\n\n.avrel-tabs__content {\n  padding-block: var(--avrel-space-3);\n}\n\n/* Checkbox & Radio — monochrome Circl ink */\n.avrel-radio-group {\n  display: flex;\n  flex-direction: column;\n  gap: var(--avrel-space-2);\n}\n\n.avrel-checkbox,\n.avrel-radio {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  justify-content: center;\n  width: 1.25rem;\n  height: 1.25rem;\n  padding: 0;\n  border: 1.5px solid var(--avrel-hairline-strong);\n  background: var(--avrel-surface-elevated);\n  color: var(--avrel-primary-fg);\n  cursor: pointer;\n  transition:\n    background-color var(--avrel-duration-fast) var(--avrel-easing),\n    border-color var(--avrel-duration-fast) var(--avrel-easing);\n}\n\n.avrel-checkbox {\n  border-radius: 6px;\n}\n\n.avrel-radio {\n  border-radius: var(--avrel-radius-full);\n}\n\n.avrel-checkbox[data-state=\"checked\"],\n.avrel-radio[data-state=\"checked\"] {\n  border-color: var(--avrel-primary);\n  background: var(--avrel-primary);\n}\n\n.avrel-checkbox:disabled,\n.avrel-radio:disabled {\n  opacity: var(--avrel-disabled-opacity);\n  cursor: not-allowed;\n}\n\n.avrel-checkbox__indicator {\n  display: flex;\n}\n\n.avrel-radio__indicator {\n  width: 0.45rem;\n  height: 0.45rem;\n  border-radius: var(--avrel-radius-full);\n  background: var(--avrel-primary-fg);\n}\n\n.avrel-scroll-area {\n  overflow: hidden;\n  border-radius: var(--avrel-radius-md);\n}\n\n.avrel-scroll-area__viewport {\n  width: 100%;\n  height: 100%;\n}\n\n.avrel-scroll-area__scrollbar {\n  display: flex;\n  padding: 2px;\n  touch-action: none;\n  user-select: none;\n}\n\n.avrel-scroll-area__scrollbar[data-orientation=\"vertical\"] {\n  width: 0.45rem;\n}\n\n.avrel-scroll-area__scrollbar[data-orientation=\"horizontal\"] {\n  flex-direction: column;\n  height: 0.45rem;\n}\n\n.avrel-scroll-area__thumb {\n  flex: 1;\n  border-radius: var(--avrel-radius-full);\n  background: var(--avrel-hairline-strong);\n}\n\n/* Legacy .avrel-panel kept minimal for any remaining consumers. */\n.avrel-panel {\n  box-sizing: border-box;\n  display: flex;\n  flex-direction: column;\n  gap: var(--avrel-space-3);\n  width: 100%;\n  min-width: 0;\n  color: var(--avrel-fg);\n  font-family: var(--avrel-font-body);\n  font-size: var(--avrel-text-sm);\n  line-height: 1.5;\n  overflow-wrap: anywhere;\n}\n\n.avrel-panel *,\n.avrel-panel *::before,\n.avrel-panel *::after {\n  box-sizing: border-box;\n}\n\n.avrel-panel-header {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: space-between;\n  gap: var(--avrel-space-2);\n  min-width: 0;\n}\n\n.avrel-panel-title {\n  margin: 0;\n  min-width: 0;\n  color: var(--avrel-fg);\n  font-size: 0.9375rem;\n  font-weight: var(--avrel-font-semibold);\n  line-height: 1.35;\n  letter-spacing: -0.015em;\n}\n\n.avrel-panel-body {\n  display: flex;\n  flex-direction: column;\n  gap: var(--avrel-space-3);\n  min-width: 0;\n}\n\n.avrel-panel-text {\n  margin: 0;\n  color: var(--avrel-fg-muted);\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n}\n\n.avrel-panel-label {\n  margin: 0;\n  color: var(--avrel-fg-subtle);\n  font-family: var(--avrel-font-meta);\n  font-size: var(--avrel-text-xs);\n  font-weight: var(--avrel-font-medium);\n}\n\n.avrel-panel-actions {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: var(--avrel-space-2);\n  min-width: 0;\n}\n\n.avrel-panel-actions[data-align=\"end\"] {\n  justify-content: flex-end;\n}\n\n.avrel-panel-code {\n  margin: 0;\n  padding: 16px;\n  overflow-x: auto;\n  overflow-y: auto;\n  font-family: var(--avrel-font-mono);\n  font-size: 13px;\n  line-height: 1.65;\n  white-space: pre;\n  overflow-wrap: normal;\n  tab-size: 2;\n}\n\n.avrel-panel-summary {\n  display: grid;\n  grid-template-columns: minmax(0, auto) minmax(0, 1fr);\n  gap: 0.375rem 1rem;\n  margin: 0;\n  padding: 0.75rem 0.875rem;\n  border-radius: var(--avrel-radius-md);\n  background: var(--avrel-surface);\n  font-size: 0.8125rem;\n}\n\n.avrel-panel-summary dt {\n  color: var(--avrel-fg-subtle);\n  font-weight: var(--avrel-font-medium);\n}\n\n.avrel-panel-summary dd {\n  margin: 0;\n  min-width: 0;\n  color: var(--avrel-fg);\n  font-family: var(--avrel-font-mono);\n  font-size: 0.78125rem;\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n}\n\n/* Restrained monochrome-first status badge (quiet dot, no loud colored outlines). */\n.avrel-status-badge {\n  display: inline-flex;\n  align-items: center;\n  gap: 0.375rem;\n  max-width: 100%;\n  padding: 0.125rem 0.5rem;\n  border-radius: var(--avrel-radius-full);\n  background: var(--avrel-surface);\n  color: var(--avrel-fg-muted);\n  font-family: var(--avrel-font-meta);\n  font-size: var(--avrel-text-xs);\n  font-weight: var(--avrel-font-medium);\n  line-height: 1.4;\n}\n\n.avrel-status-badge__dot {\n  flex: none;\n  width: 0.4375rem;\n  height: 0.4375rem;\n  border-radius: var(--avrel-radius-full);\n  background: var(--avrel-fg-subtle);\n}\n\n.avrel-status-badge[data-tone=\"running\"] .avrel-status-badge__dot {\n  background: var(--avrel-status-running);\n}\n\n.avrel-status-badge[data-tone=\"success\"] .avrel-status-badge__dot {\n  background: var(--avrel-status-success);\n}\n\n.avrel-status-badge[data-tone=\"warn\"] {\n  color: var(--avrel-status-warn);\n  background: var(--avrel-status-warn-bg);\n}\n\n.avrel-status-badge[data-tone=\"warn\"] .avrel-status-badge__dot {\n  background: var(--avrel-status-warn);\n}\n\n.avrel-status-badge[data-tone=\"error\"] {\n  color: var(--avrel-status-error);\n  background: var(--avrel-status-error-bg);\n}\n\n.avrel-status-badge[data-tone=\"error\"] .avrel-status-badge__dot {\n  background: var(--avrel-status-error);\n}\n\n.avrel-status-badge__dot[data-pulse=\"true\"] {\n  animation: avrel-pulse var(--avrel-duration-caret) ease-in-out infinite alternate;\n}\n\n.avrel-spinner {\n  display: inline-block;\n  flex: none;\n  width: 0.875rem;\n  height: 0.875rem;\n  border: 1.75px solid var(--avrel-hairline-strong);\n  border-top-color: currentColor;\n  border-radius: var(--avrel-radius-full);\n  animation: avrel-spin 0.8s linear infinite;\n}\n\n@keyframes avrel-spin {\n  to {\n    transform: rotate(360deg);\n  }\n}\n\n.avrel-error-banner {\n  display: flex;\n  align-items: flex-start;\n  gap: 0.5rem;\n  padding: 0.625rem 0.75rem;\n  border-radius: var(--avrel-radius-md);\n  background: var(--avrel-status-error-bg);\n  color: var(--avrel-status-error);\n  font-size: 0.8125rem;\n  overflow-wrap: anywhere;\n}\n\n.avrel-form-field {\n  display: flex;\n  flex-direction: column;\n  gap: 0.5rem;\n  min-width: 0;\n  margin: 0;\n  padding: 0;\n  border: 0;\n}\n\n.avrel-form-field__label {\n  padding: 0;\n  color: var(--avrel-fg);\n  font-size: 0.8125rem;\n  font-weight: var(--avrel-font-medium);\n  line-height: 1.3;\n}\n\n.avrel-form-field__error {\n  margin: 0;\n  color: var(--avrel-status-error);\n  font-size: var(--avrel-text-xs);\n}\n\n.avrel-decision-card textarea.avrel-field,\n.avrel-panel textarea.avrel-field {\n  resize: vertical;\n}\n\n.avrel-choice {\n  display: flex;\n  align-items: center;\n  gap: 0.75rem;\n  width: 100%;\n  min-height: 3rem;\n  padding: 0.625rem 0.75rem;\n  border: 0;\n  border-radius: var(--avrel-radius-md);\n  background: transparent;\n  color: var(--avrel-fg);\n  cursor: pointer;\n  transition: background-color var(--avrel-duration-fast) var(--avrel-easing);\n}\n\n.avrel-choice:hover {\n  background: var(--avrel-surface);\n}\n\n.avrel-choice[data-selected=\"true\"] {\n  background: var(--avrel-surface);\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .avrel-skeleton,\n  .avrel-shimmer,\n  .avrel-spinner,\n  .avrel-status-badge__dot[data-pulse=\"true\"],\n  .avrel-collapsible__content[data-state=\"open\"] {\n    animation: none;\n  }\n  .avrel-shimmer {\n    background: none;\n    color: var(--avrel-fg-muted);\n    -webkit-background-clip: border-box;\n    background-clip: border-box;\n  }\n}\n\n/* Shared One Dark Pro code and diff surfaces. */\n.avrel-code-block,\n.avrel-diff-viewer,\n.avrel-json-tree,\n.avrel-panel-code {\n  --avrel-icon-duotone-opacity: var(--avrel-code-icon-opacity);\n  box-sizing: border-box;\n  min-width: 0;\n  max-width: 100%;\n  background: var(--avrel-code-bg);\n  color: var(--avrel-code-fg);\n  color-scheme: dark;\n  border: 1px solid var(--avrel-code-border);\n  border-radius: 16px;\n  box-shadow: var(--avrel-code-shadow);\n  text-align: start;\n  direction: ltr;\n}\n\n.avrel-code-block,\n.avrel-diff-viewer {\n  overflow: hidden;\n}\n\n.avrel-diff-viewer,\n.avrel-json-tree,\n.avrel-panel-code,\n.avrel-code-block[data-nested=\"true\"],\n:is(\n    .avrel-decision-card,\n    .avrel-panel,\n    .avrel-artifact-pane,\n    .avrel-tool-call-card,\n    .avrel-approval-card\n  )\n  .avrel-code-block {\n  border-radius: 12px;\n}\n\n.avrel-code-block__header,\n.avrel-diff-viewer__bar,\n.avrel-json-tree__header {\n  display: flex;\n  flex-wrap: nowrap;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  box-sizing: border-box;\n  height: 40px;\n  min-height: 40px;\n  padding: 0 6px 0 14px;\n  border-bottom: 1px solid var(--avrel-code-header-border);\n  background: var(--avrel-code-header);\n  color: var(--avrel-code-muted);\n  font-family: var(--avrel-font-mono);\n  font-size: 12px;\n  line-height: 1;\n}\n\n.avrel-code-block__language,\n.avrel-diff-viewer__file {\n  display: inline-flex;\n  align-items: center;\n  gap: 7px;\n  min-width: 0;\n  color: var(--avrel-code-muted);\n  font-family: var(--avrel-font-mono);\n  font-size: 12px;\n  white-space: nowrap;\n}\n\n.avrel-code-block__label,\n.avrel-diff-viewer__filename {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.avrel-code-block__header .avrel-code-block__copy,\n.avrel-diff-viewer__actions .avrel-copy-button {\n  flex: none;\n  height: 28px;\n  min-height: 28px;\n  margin: 0;\n  padding: 0 9px;\n  gap: 6px;\n  border: 0;\n  border-radius: 7px;\n  background: transparent;\n  color: var(--avrel-code-muted);\n  font-family: var(--avrel-font-sans);\n  font-size: 12px;\n  font-weight: var(--avrel-font-medium);\n  line-height: 1;\n  white-space: nowrap;\n  overflow-wrap: normal;\n  box-shadow: none;\n}\n\n.avrel-diff-viewer__actions .avrel-copy-button {\n  width: 28px;\n  min-width: 28px;\n  padding: 0;\n}\n\n.avrel-code-block__header .avrel-code-block__copy:hover:not(:disabled),\n.avrel-diff-viewer__actions .avrel-copy-button:hover:not(:disabled) {\n  background: var(--avrel-code-hover);\n  color: var(--avrel-code-fg);\n}\n\n.avrel-code-block__header .avrel-code-block__copy[data-copied=\"true\"],\n.avrel-diff-viewer__actions .avrel-copy-button[data-copied=\"true\"] {\n  color: var(--avrel-code-string);\n}\n\n.avrel-code-block__pre {\n  box-sizing: border-box;\n  margin: 0;\n  padding: 16px 0;\n  overflow-x: auto;\n  overflow-y: auto;\n  -webkit-overflow-scrolling: touch;\n  overscroll-behavior-x: contain;\n  background: var(--avrel-code-bg);\n  color: var(--avrel-code-fg);\n  font-family: var(--avrel-font-mono);\n  font-size: 13px;\n  line-height: 1.65;\n  letter-spacing: 0;\n  tab-size: 2;\n  white-space: pre;\n  overflow-wrap: normal;\n  word-break: normal;\n}\n\n.avrel-code-block__pre > code {\n  display: block;\n  width: max-content;\n  min-width: 100%;\n  margin: 0;\n  padding: 0;\n  border: 0;\n  background: transparent;\n  color: inherit;\n  font: inherit;\n  counter-reset: avrel-code-line;\n}\n\n.avrel-code-block__line {\n  display: flex;\n  align-items: stretch;\n  min-height: 1.65em;\n}\n\n.avrel-code-block[data-line-numbers=\"true\"] .avrel-code-block__line::before {\n  counter-increment: avrel-code-line;\n  content: counter(avrel-code-line);\n  box-sizing: border-box;\n  flex: none;\n  width: calc(max(2, var(--avrel-code-digits, 2)) * 1ch + 28px);\n  margin-inline-end: 16px;\n  padding: 0 12px 0 16px;\n  border-inline-end: 1px solid var(--avrel-code-header-border);\n  background: var(--avrel-code-header);\n  color: var(--avrel-code-line-number);\n  text-align: right;\n  font-variant-numeric: tabular-nums;\n  user-select: none;\n  -webkit-user-select: none;\n}\n\n.avrel-code-block[data-line-numbers=\"true\"] .avrel-code-block__pre {\n  --avrel-code-gutter-width: calc(max(2, var(--avrel-code-digits, 2)) * 1ch + 28px);\n  background: linear-gradient(\n    to right,\n    var(--avrel-code-header) 0,\n    var(--avrel-code-header) calc(var(--avrel-code-gutter-width) - 1px),\n    var(--avrel-code-header-border) calc(var(--avrel-code-gutter-width) - 1px),\n    var(--avrel-code-header-border) var(--avrel-code-gutter-width),\n    var(--avrel-code-bg) var(--avrel-code-gutter-width)\n  );\n  background-attachment: local;\n}\n\n.avrel-code-block[data-line-numbers=\"false\"] .avrel-code-block__line {\n  padding-inline-start: 16px;\n}\n\n.avrel-code-block__text {\n  flex: 1 0 auto;\n  padding-inline-end: 16px;\n}\n\n.avrel-code-block__break {\n  display: inline-block;\n  width: 0;\n  overflow: hidden;\n  white-space: pre;\n}\n\n.avrel-code-block__token[data-syntax=\"keyword\"] {\n  color: var(--avrel-code-keyword);\n}\n.avrel-code-block__token[data-syntax=\"string\"] {\n  color: var(--avrel-code-string);\n}\n.avrel-code-block__token[data-syntax=\"comment\"] {\n  color: var(--avrel-code-comment);\n  font-style: italic;\n}\n.avrel-code-block__token[data-syntax=\"number\"] {\n  color: var(--avrel-code-number);\n}\n.avrel-code-block__token[data-syntax=\"function\"] {\n  color: var(--avrel-code-function);\n}\n.avrel-code-block__token[data-syntax=\"type\"] {\n  color: var(--avrel-code-type);\n}\n.avrel-code-block__token[data-syntax=\"variable\"] {\n  color: var(--avrel-code-variable);\n}\n.avrel-code-block__token[data-syntax=\"operator\"] {\n  color: var(--avrel-code-operator);\n}\n.avrel-code-block__token[data-syntax=\"plain\"] {\n  color: var(--avrel-code-fg);\n}\n.avrel-code-block__token[data-custom=\"true\"] {\n  color: var(--avrel-code-dark, var(--avrel-code-fg));\n}\n\n:is(.avrel-code-block, .avrel-diff-viewer, .avrel-json-tree, .avrel-panel-code) ::selection,\n:is(.avrel-code-block, .avrel-diff-viewer, .avrel-json-tree, .avrel-panel-code)::selection {\n  background: var(--avrel-code-selection);\n}\n\n:is(.avrel-code-block, .avrel-diff-viewer, .avrel-json-tree, .avrel-panel-code)\n  :is(pre, button, [tabindex]):focus-visible {\n  outline: var(--avrel-focus-width) solid var(--avrel-ring);\n  outline-offset: -2px;\n}\n\n.avrel-code-block__pre,\n.avrel-diff-viewer__scroll,\n.avrel-json-tree,\n.avrel-panel-code {\n  scrollbar-width: thin;\n  scrollbar-color: var(--avrel-code-scrollbar) var(--avrel-code-header);\n}\n\n:is(\n  .avrel-code-block__pre,\n  .avrel-diff-viewer__scroll,\n  .avrel-json-tree,\n  .avrel-panel-code\n)::-webkit-scrollbar {\n  width: 10px;\n  height: 10px;\n}\n:is(\n  .avrel-code-block__pre,\n  .avrel-diff-viewer__scroll,\n  .avrel-json-tree,\n  .avrel-panel-code\n)::-webkit-scrollbar-track,\n:is(\n  .avrel-code-block__pre,\n  .avrel-diff-viewer__scroll,\n  .avrel-json-tree,\n  .avrel-panel-code\n)::-webkit-scrollbar-corner {\n  background: var(--avrel-code-header);\n}\n:is(\n  .avrel-code-block__pre,\n  .avrel-diff-viewer__scroll,\n  .avrel-json-tree,\n  .avrel-panel-code\n)::-webkit-scrollbar-thumb {\n  border: 2px solid var(--avrel-code-header);\n  border-radius: 999px;\n  background: var(--avrel-code-scrollbar);\n}\n\n/* Diff viewer */\n.avrel-diff-viewer {\n  position: relative;\n  margin: 0;\n}\n\n.avrel-diff-viewer__stats {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  flex: 1 1 auto;\n  min-width: 0;\n}\n\n.avrel-diff-viewer__file {\n  margin-inline-end: 2px;\n}\n\n.avrel-diff-viewer__stat {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  justify-content: center;\n  min-height: 20px;\n  padding: 0 7px;\n  border-radius: 999px;\n  font-family: var(--avrel-font-mono);\n  font-size: 11px;\n  font-weight: var(--avrel-font-medium);\n  font-variant-numeric: tabular-nums;\n  line-height: 1;\n  white-space: nowrap;\n}\n\n.avrel-diff-viewer__stat--add {\n  background: var(--avrel-code-add-bg);\n  color: var(--avrel-code-string);\n}\n\n.avrel-diff-viewer__stat--remove {\n  background: var(--avrel-code-remove-bg);\n  color: var(--avrel-code-variable);\n}\n\n.avrel-diff-viewer__actions {\n  display: flex;\n  flex: none;\n  align-items: center;\n  gap: 4px;\n}\n\n.avrel-diff-viewer__modes {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  gap: 2px;\n  padding: 2px;\n  border: 1px solid var(--avrel-code-header-border);\n  border-radius: 8px;\n  background: var(--avrel-code-bg);\n}\n\n.avrel-diff-viewer__mode {\n  appearance: none;\n  -webkit-appearance: none;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  height: 24px;\n  margin: 0;\n  padding: 0 10px;\n  border: 0;\n  border-radius: 6px;\n  background: transparent;\n  color: var(--avrel-code-muted);\n  font-family: var(--avrel-font-sans);\n  font-size: 12px;\n  font-weight: var(--avrel-font-medium);\n  line-height: 1;\n  white-space: nowrap;\n  overflow-wrap: normal;\n  cursor: pointer;\n  transition:\n    background-color var(--avrel-duration-fast) var(--avrel-easing),\n    color var(--avrel-duration-fast) var(--avrel-easing);\n}\n\n.avrel-diff-viewer__mode:hover {\n  background: var(--avrel-code-hover);\n  color: var(--avrel-code-fg);\n}\n\n.avrel-diff-viewer__mode[data-active=\"true\"] {\n  background: var(--avrel-code-active);\n  color: var(--avrel-code-fg);\n}\n\n.avrel-diff-viewer__scroll {\n  position: relative;\n  max-width: 100%;\n  overflow-x: auto;\n  overflow-y: auto;\n  -webkit-overflow-scrolling: touch;\n  overscroll-behavior-x: contain;\n  background: var(--avrel-code-bg);\n}\n\n.avrel-diff-viewer__table {\n  width: 100%;\n  margin: 0;\n  border: 0;\n  border-collapse: separate;\n  border-spacing: 0;\n  background: var(--avrel-code-bg);\n  color: var(--avrel-code-fg);\n  font-family: var(--avrel-font-mono);\n  font-size: 13px;\n  line-height: 1.65;\n  letter-spacing: 0;\n  tab-size: 2;\n}\n\n.avrel-diff-viewer__table thead {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n}\n\n.avrel-diff-viewer__table :is(th, td) {\n  margin: 0;\n  border: 0;\n  vertical-align: top;\n  text-align: start;\n}\n\n.avrel-diff-viewer__table .avrel-diff-viewer__number {\n  width: 1%;\n  min-width: 32px;\n  padding: 1px 8px;\n  background: var(--avrel-code-header);\n  color: var(--avrel-code-line-number);\n  text-align: right;\n  font-variant-numeric: tabular-nums;\n  white-space: nowrap;\n  user-select: none;\n  -webkit-user-select: none;\n}\n\n.avrel-diff-viewer__table .avrel-diff-viewer__marker {\n  width: 1%;\n  min-width: 24px;\n  padding: 1px 4px;\n  border-inline-start: 1px solid var(--avrel-code-header-border);\n  text-align: center;\n  font-weight: var(--avrel-font-semibold);\n  user-select: none;\n  -webkit-user-select: none;\n}\n\n.avrel-diff-viewer__table .avrel-diff-viewer__code {\n  padding: 1px 16px 1px 4px;\n  white-space: pre;\n  overflow-wrap: normal;\n  word-break: normal;\n}\n\n.avrel-diff-viewer__table tr[data-kind=\"add\"] > td,\n.avrel-diff-viewer__table--split td[data-kind=\"add\"] {\n  background: var(--avrel-code-add-bg);\n}\n\n.avrel-diff-viewer__table tr[data-kind=\"remove\"] > td,\n.avrel-diff-viewer__table--split td[data-kind=\"remove\"] {\n  background: var(--avrel-code-remove-bg);\n}\n\n.avrel-diff-viewer__table tr[data-kind=\"add\"] > .avrel-diff-viewer__marker,\n.avrel-diff-viewer__table--split td[data-kind=\"add\"] .avrel-diff-viewer__split-marker {\n  color: var(--avrel-code-string);\n}\n\n.avrel-diff-viewer__table tr[data-kind=\"remove\"] > .avrel-diff-viewer__marker,\n.avrel-diff-viewer__table--split td[data-kind=\"remove\"] .avrel-diff-viewer__split-marker {\n  color: var(--avrel-code-variable);\n}\n\n.avrel-diff-viewer__table tr[data-kind=\"hunk\"] > td {\n  background: var(--avrel-code-hunk-bg);\n  color: var(--avrel-code-function);\n}\n\n.avrel-diff-viewer__table tr[data-kind=\"meta\"] {\n  display: none;\n}\n\n.avrel-diff-viewer__table .avrel-diff-viewer__hunk {\n  padding-inline: 14px;\n}\n\n.avrel-diff-viewer__table--split {\n  min-width: 560px;\n  table-layout: fixed;\n}\n\n.avrel-diff-viewer__col-number {\n  width: 36px;\n}\n\n.avrel-diff-viewer__col-code {\n  width: calc(50% - 36px);\n}\n\n.avrel-diff-viewer__table--split .avrel-diff-viewer__code {\n  padding-inline-start: 8px;\n  border-inline-start: 1px solid var(--avrel-code-header-border);\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n}\n\n.avrel-diff-viewer__table--split .avrel-diff-viewer__hunk {\n  padding-inline-start: 14px;\n  border-inline-start: 0;\n}\n\n.avrel-diff-viewer__table--split .avrel-diff-viewer__number:nth-child(3) {\n  border-inline-start: 1px solid var(--avrel-code-border);\n}\n\n.avrel-diff-viewer__split-marker {\n  display: inline-block;\n  width: 1.5ch;\n  font-weight: var(--avrel-font-semibold);\n  user-select: none;\n  -webkit-user-select: none;\n}\n\n.avrel-diff-viewer__table--split td[data-kind=\"empty\"] {\n  background: var(--avrel-code-header);\n}\n\n@media (max-width: 480px) {\n  .avrel-diff-viewer__bar {\n    flex-wrap: wrap;\n    height: auto;\n    min-height: 40px;\n    padding-block: 6px;\n  }\n\n  .avrel-diff-viewer__actions {\n    margin-inline-start: auto;\n  }\n\n  .avrel-code-block[data-line-numbers=\"true\"] .avrel-code-block__line::before {\n    --avrel-code-gutter-width: calc(max(2, var(--avrel-code-digits, 2)) * 1ch + 18px);\n    width: calc(max(2, var(--avrel-code-digits, 2)) * 1ch + 18px);\n    margin-inline-end: 12px;\n    padding: 0 8px 0 10px;\n  }\n\n  .avrel-diff-viewer__table .avrel-diff-viewer__number {\n    min-width: 24px;\n    padding-inline: 4px;\n  }\n  .avrel-code-block[data-line-numbers=\"true\"] .avrel-code-block__pre {\n    --avrel-code-gutter-width: calc(max(2, var(--avrel-code-digits, 2)) * 1ch + 18px);\n  }\n}\n",
       "type": "registry:component",
       "target": "@components/avrel/_primitives/primitives.css"
     }
@@ -559,19 +559,15 @@
     },
     ".avrel-panel-code": {
       "margin": "0",
-      "min-width": "0",
-      "max-width": "100%",
-      "padding": "0.75rem 0.875rem",
-      "overflow": "auto",
-      "border": "0",
-      "border-radius": "var(--avrel-radius-md)",
-      "background": "var(--avrel-surface)",
-      "color": "var(--avrel-fg)",
+      "padding": "16px",
+      "overflow-x": "auto",
+      "overflow-y": "auto",
       "font-family": "var(--avrel-font-mono)",
-      "font-size": "var(--avrel-text-xs)",
+      "font-size": "13px",
       "line-height": "1.65",
-      "white-space": "pre-wrap",
-      "overflow-wrap": "anywhere"
+      "white-space": "pre",
+      "overflow-wrap": "normal",
+      "tab-size": "2"
     },
     ".avrel-panel-summary": {
       "display": "grid",
@@ -719,6 +715,440 @@
         "color": "var(--avrel-fg-muted)",
         "-webkit-background-clip": "border-box",
         "background-clip": "border-box"
+      }
+    },
+    ".avrel-code-block, .avrel-diff-viewer, .avrel-json-tree, .avrel-panel-code": {
+      "--avrel-icon-duotone-opacity": "var(--avrel-code-icon-opacity)",
+      "box-sizing": "border-box",
+      "min-width": "0",
+      "max-width": "100%",
+      "background": "var(--avrel-code-bg)",
+      "color": "var(--avrel-code-fg)",
+      "color-scheme": "dark",
+      "border": "1px solid var(--avrel-code-border)",
+      "border-radius": "16px",
+      "box-shadow": "var(--avrel-code-shadow)",
+      "text-align": "start",
+      "direction": "ltr"
+    },
+    ".avrel-code-block, .avrel-diff-viewer": {
+      "overflow": "hidden"
+    },
+    ".avrel-diff-viewer, .avrel-json-tree, .avrel-panel-code, .avrel-code-block[data-nested=\"true\"], :is( .avrel-decision-card, .avrel-panel, .avrel-artifact-pane, .avrel-tool-call-card, .avrel-approval-card ) .avrel-code-block": {
+      "border-radius": "12px"
+    },
+    ".avrel-code-block__header, .avrel-diff-viewer__bar, .avrel-json-tree__header": {
+      "display": "flex",
+      "flex-wrap": "nowrap",
+      "align-items": "center",
+      "justify-content": "space-between",
+      "gap": "8px",
+      "box-sizing": "border-box",
+      "height": "40px",
+      "min-height": "40px",
+      "padding": "0 6px 0 14px",
+      "border-bottom": "1px solid var(--avrel-code-header-border)",
+      "background": "var(--avrel-code-header)",
+      "color": "var(--avrel-code-muted)",
+      "font-family": "var(--avrel-font-mono)",
+      "font-size": "12px",
+      "line-height": "1"
+    },
+    ".avrel-code-block__language, .avrel-diff-viewer__file": {
+      "display": "inline-flex",
+      "align-items": "center",
+      "gap": "7px",
+      "min-width": "0",
+      "color": "var(--avrel-code-muted)",
+      "font-family": "var(--avrel-font-mono)",
+      "font-size": "12px",
+      "white-space": "nowrap"
+    },
+    ".avrel-code-block__label, .avrel-diff-viewer__filename": {
+      "min-width": "0",
+      "overflow": "hidden",
+      "text-overflow": "ellipsis",
+      "white-space": "nowrap"
+    },
+    ".avrel-code-block__header .avrel-code-block__copy, .avrel-diff-viewer__actions .avrel-copy-button": {
+      "flex": "none",
+      "height": "28px",
+      "min-height": "28px",
+      "margin": "0",
+      "padding": "0 9px",
+      "gap": "6px",
+      "border": "0",
+      "border-radius": "7px",
+      "background": "transparent",
+      "color": "var(--avrel-code-muted)",
+      "font-family": "var(--avrel-font-sans)",
+      "font-size": "12px",
+      "font-weight": "var(--avrel-font-medium)",
+      "line-height": "1",
+      "white-space": "nowrap",
+      "overflow-wrap": "normal",
+      "box-shadow": "none"
+    },
+    ".avrel-diff-viewer__actions .avrel-copy-button": {
+      "width": "28px",
+      "min-width": "28px",
+      "padding": "0"
+    },
+    ".avrel-code-block__header .avrel-code-block__copy:hover:not(:disabled), .avrel-diff-viewer__actions .avrel-copy-button:hover:not(:disabled)": {
+      "background": "var(--avrel-code-hover)",
+      "color": "var(--avrel-code-fg)"
+    },
+    ".avrel-code-block__header .avrel-code-block__copy[data-copied=\"true\"], .avrel-diff-viewer__actions .avrel-copy-button[data-copied=\"true\"]": {
+      "color": "var(--avrel-code-string)"
+    },
+    ".avrel-code-block__pre": {
+      "box-sizing": "border-box",
+      "margin": "0",
+      "padding": "16px 0",
+      "overflow-x": "auto",
+      "overflow-y": "auto",
+      "-webkit-overflow-scrolling": "touch",
+      "overscroll-behavior-x": "contain",
+      "background": "var(--avrel-code-bg)",
+      "color": "var(--avrel-code-fg)",
+      "font-family": "var(--avrel-font-mono)",
+      "font-size": "13px",
+      "line-height": "1.65",
+      "letter-spacing": "0",
+      "tab-size": "2",
+      "white-space": "pre",
+      "overflow-wrap": "normal",
+      "word-break": "normal"
+    },
+    ".avrel-code-block__pre > code": {
+      "display": "block",
+      "width": "max-content",
+      "min-width": "100%",
+      "margin": "0",
+      "padding": "0",
+      "border": "0",
+      "background": "transparent",
+      "color": "inherit",
+      "font": "inherit",
+      "counter-reset": "avrel-code-line"
+    },
+    ".avrel-code-block__line": {
+      "display": "flex",
+      "align-items": "stretch",
+      "min-height": "1.65em"
+    },
+    ".avrel-code-block[data-line-numbers=\"true\"] .avrel-code-block__line::before": {
+      "counter-increment": "avrel-code-line",
+      "content": "counter(avrel-code-line)",
+      "box-sizing": "border-box",
+      "flex": "none",
+      "width": "calc(max(2, var(--avrel-code-digits, 2)) * 1ch + 28px)",
+      "margin-inline-end": "16px",
+      "padding": "0 12px 0 16px",
+      "border-inline-end": "1px solid var(--avrel-code-header-border)",
+      "background": "var(--avrel-code-header)",
+      "color": "var(--avrel-code-line-number)",
+      "text-align": "right",
+      "font-variant-numeric": "tabular-nums",
+      "user-select": "none",
+      "-webkit-user-select": "none"
+    },
+    ".avrel-code-block[data-line-numbers=\"true\"] .avrel-code-block__pre": {
+      "--avrel-code-gutter-width": "calc(max(2, var(--avrel-code-digits, 2)) * 1ch + 28px)",
+      "background": "linear-gradient(\n    to right,\n    var(--avrel-code-header) 0,\n    var(--avrel-code-header) calc(var(--avrel-code-gutter-width) - 1px),\n    var(--avrel-code-header-border) calc(var(--avrel-code-gutter-width) - 1px),\n    var(--avrel-code-header-border) var(--avrel-code-gutter-width),\n    var(--avrel-code-bg) var(--avrel-code-gutter-width)\n  )",
+      "background-attachment": "local"
+    },
+    ".avrel-code-block[data-line-numbers=\"false\"] .avrel-code-block__line": {
+      "padding-inline-start": "16px"
+    },
+    ".avrel-code-block__text": {
+      "flex": "1 0 auto",
+      "padding-inline-end": "16px"
+    },
+    ".avrel-code-block__break": {
+      "display": "inline-block",
+      "width": "0",
+      "overflow": "hidden",
+      "white-space": "pre"
+    },
+    ".avrel-code-block__token[data-syntax=\"keyword\"]": {
+      "color": "var(--avrel-code-keyword)"
+    },
+    ".avrel-code-block__token[data-syntax=\"string\"]": {
+      "color": "var(--avrel-code-string)"
+    },
+    ".avrel-code-block__token[data-syntax=\"comment\"]": {
+      "color": "var(--avrel-code-comment)",
+      "font-style": "italic"
+    },
+    ".avrel-code-block__token[data-syntax=\"number\"]": {
+      "color": "var(--avrel-code-number)"
+    },
+    ".avrel-code-block__token[data-syntax=\"function\"]": {
+      "color": "var(--avrel-code-function)"
+    },
+    ".avrel-code-block__token[data-syntax=\"type\"]": {
+      "color": "var(--avrel-code-type)"
+    },
+    ".avrel-code-block__token[data-syntax=\"variable\"]": {
+      "color": "var(--avrel-code-variable)"
+    },
+    ".avrel-code-block__token[data-syntax=\"operator\"]": {
+      "color": "var(--avrel-code-operator)"
+    },
+    ".avrel-code-block__token[data-syntax=\"plain\"]": {
+      "color": "var(--avrel-code-fg)"
+    },
+    ".avrel-code-block__token[data-custom=\"true\"]": {
+      "color": "var(--avrel-code-dark, var(--avrel-code-fg))"
+    },
+    ":is(.avrel-code-block, .avrel-diff-viewer, .avrel-json-tree, .avrel-panel-code) ::selection, :is(.avrel-code-block, .avrel-diff-viewer, .avrel-json-tree, .avrel-panel-code)::selection": {
+      "background": "var(--avrel-code-selection)"
+    },
+    ":is(.avrel-code-block, .avrel-diff-viewer, .avrel-json-tree, .avrel-panel-code) :is(pre, button, [tabindex]):focus-visible": {
+      "outline": "var(--avrel-focus-width) solid var(--avrel-ring)",
+      "outline-offset": "-2px"
+    },
+    ".avrel-code-block__pre, .avrel-diff-viewer__scroll, .avrel-json-tree, .avrel-panel-code": {
+      "scrollbar-width": "thin",
+      "scrollbar-color": "var(--avrel-code-scrollbar) var(--avrel-code-header)"
+    },
+    ":is( .avrel-code-block__pre, .avrel-diff-viewer__scroll, .avrel-json-tree, .avrel-panel-code )::-webkit-scrollbar": {
+      "width": "10px",
+      "height": "10px"
+    },
+    ":is( .avrel-code-block__pre, .avrel-diff-viewer__scroll, .avrel-json-tree, .avrel-panel-code )::-webkit-scrollbar-track, :is( .avrel-code-block__pre, .avrel-diff-viewer__scroll, .avrel-json-tree, .avrel-panel-code )::-webkit-scrollbar-corner": {
+      "background": "var(--avrel-code-header)"
+    },
+    ":is( .avrel-code-block__pre, .avrel-diff-viewer__scroll, .avrel-json-tree, .avrel-panel-code )::-webkit-scrollbar-thumb": {
+      "border": "2px solid var(--avrel-code-header)",
+      "border-radius": "999px",
+      "background": "var(--avrel-code-scrollbar)"
+    },
+    ".avrel-diff-viewer": {
+      "position": "relative",
+      "margin": "0"
+    },
+    ".avrel-diff-viewer__stats": {
+      "display": "flex",
+      "align-items": "center",
+      "gap": "6px",
+      "flex": "1 1 auto",
+      "min-width": "0"
+    },
+    ".avrel-diff-viewer__file": {
+      "margin-inline-end": "2px"
+    },
+    ".avrel-diff-viewer__stat": {
+      "display": "inline-flex",
+      "flex": "none",
+      "align-items": "center",
+      "justify-content": "center",
+      "min-height": "20px",
+      "padding": "0 7px",
+      "border-radius": "999px",
+      "font-family": "var(--avrel-font-mono)",
+      "font-size": "11px",
+      "font-weight": "var(--avrel-font-medium)",
+      "font-variant-numeric": "tabular-nums",
+      "line-height": "1",
+      "white-space": "nowrap"
+    },
+    ".avrel-diff-viewer__stat--add": {
+      "background": "var(--avrel-code-add-bg)",
+      "color": "var(--avrel-code-string)"
+    },
+    ".avrel-diff-viewer__stat--remove": {
+      "background": "var(--avrel-code-remove-bg)",
+      "color": "var(--avrel-code-variable)"
+    },
+    ".avrel-diff-viewer__actions": {
+      "display": "flex",
+      "flex": "none",
+      "align-items": "center",
+      "gap": "4px"
+    },
+    ".avrel-diff-viewer__modes": {
+      "display": "inline-flex",
+      "flex": "none",
+      "align-items": "center",
+      "gap": "2px",
+      "padding": "2px",
+      "border": "1px solid var(--avrel-code-header-border)",
+      "border-radius": "8px",
+      "background": "var(--avrel-code-bg)"
+    },
+    ".avrel-diff-viewer__mode": {
+      "appearance": "none",
+      "-webkit-appearance": "none",
+      "display": "inline-flex",
+      "align-items": "center",
+      "justify-content": "center",
+      "height": "24px",
+      "margin": "0",
+      "padding": "0 10px",
+      "border": "0",
+      "border-radius": "6px",
+      "background": "transparent",
+      "color": "var(--avrel-code-muted)",
+      "font-family": "var(--avrel-font-sans)",
+      "font-size": "12px",
+      "font-weight": "var(--avrel-font-medium)",
+      "line-height": "1",
+      "white-space": "nowrap",
+      "overflow-wrap": "normal",
+      "cursor": "pointer",
+      "transition": "background-color var(--avrel-duration-fast) var(--avrel-easing),\n    color var(--avrel-duration-fast) var(--avrel-easing)"
+    },
+    ".avrel-diff-viewer__mode:hover": {
+      "background": "var(--avrel-code-hover)",
+      "color": "var(--avrel-code-fg)"
+    },
+    ".avrel-diff-viewer__mode[data-active=\"true\"]": {
+      "background": "var(--avrel-code-active)",
+      "color": "var(--avrel-code-fg)"
+    },
+    ".avrel-diff-viewer__scroll": {
+      "position": "relative",
+      "max-width": "100%",
+      "overflow-x": "auto",
+      "overflow-y": "auto",
+      "-webkit-overflow-scrolling": "touch",
+      "overscroll-behavior-x": "contain",
+      "background": "var(--avrel-code-bg)"
+    },
+    ".avrel-diff-viewer__table": {
+      "width": "100%",
+      "margin": "0",
+      "border": "0",
+      "border-collapse": "separate",
+      "border-spacing": "0",
+      "background": "var(--avrel-code-bg)",
+      "color": "var(--avrel-code-fg)",
+      "font-family": "var(--avrel-font-mono)",
+      "font-size": "13px",
+      "line-height": "1.65",
+      "letter-spacing": "0",
+      "tab-size": "2"
+    },
+    ".avrel-diff-viewer__table thead": {
+      "position": "absolute",
+      "width": "1px",
+      "height": "1px",
+      "overflow": "hidden",
+      "clip-path": "inset(50%)"
+    },
+    ".avrel-diff-viewer__table :is(th, td)": {
+      "margin": "0",
+      "border": "0",
+      "vertical-align": "top",
+      "text-align": "start"
+    },
+    ".avrel-diff-viewer__table .avrel-diff-viewer__number": {
+      "width": "1%",
+      "min-width": "32px",
+      "padding": "1px 8px",
+      "background": "var(--avrel-code-header)",
+      "color": "var(--avrel-code-line-number)",
+      "text-align": "right",
+      "font-variant-numeric": "tabular-nums",
+      "white-space": "nowrap",
+      "user-select": "none",
+      "-webkit-user-select": "none"
+    },
+    ".avrel-diff-viewer__table .avrel-diff-viewer__marker": {
+      "width": "1%",
+      "min-width": "24px",
+      "padding": "1px 4px",
+      "border-inline-start": "1px solid var(--avrel-code-header-border)",
+      "text-align": "center",
+      "font-weight": "var(--avrel-font-semibold)",
+      "user-select": "none",
+      "-webkit-user-select": "none"
+    },
+    ".avrel-diff-viewer__table .avrel-diff-viewer__code": {
+      "padding": "1px 16px 1px 4px",
+      "white-space": "pre",
+      "overflow-wrap": "normal",
+      "word-break": "normal"
+    },
+    ".avrel-diff-viewer__table tr[data-kind=\"add\"] > td, .avrel-diff-viewer__table--split td[data-kind=\"add\"]": {
+      "background": "var(--avrel-code-add-bg)"
+    },
+    ".avrel-diff-viewer__table tr[data-kind=\"remove\"] > td, .avrel-diff-viewer__table--split td[data-kind=\"remove\"]": {
+      "background": "var(--avrel-code-remove-bg)"
+    },
+    ".avrel-diff-viewer__table tr[data-kind=\"add\"] > .avrel-diff-viewer__marker, .avrel-diff-viewer__table--split td[data-kind=\"add\"] .avrel-diff-viewer__split-marker": {
+      "color": "var(--avrel-code-string)"
+    },
+    ".avrel-diff-viewer__table tr[data-kind=\"remove\"] > .avrel-diff-viewer__marker, .avrel-diff-viewer__table--split td[data-kind=\"remove\"] .avrel-diff-viewer__split-marker": {
+      "color": "var(--avrel-code-variable)"
+    },
+    ".avrel-diff-viewer__table tr[data-kind=\"hunk\"] > td": {
+      "background": "var(--avrel-code-hunk-bg)",
+      "color": "var(--avrel-code-function)"
+    },
+    ".avrel-diff-viewer__table tr[data-kind=\"meta\"]": {
+      "display": "none"
+    },
+    ".avrel-diff-viewer__table .avrel-diff-viewer__hunk": {
+      "padding-inline": "14px"
+    },
+    ".avrel-diff-viewer__table--split": {
+      "min-width": "560px",
+      "table-layout": "fixed"
+    },
+    ".avrel-diff-viewer__col-number": {
+      "width": "36px"
+    },
+    ".avrel-diff-viewer__col-code": {
+      "width": "calc(50% - 36px)"
+    },
+    ".avrel-diff-viewer__table--split .avrel-diff-viewer__code": {
+      "padding-inline-start": "8px",
+      "border-inline-start": "1px solid var(--avrel-code-header-border)",
+      "white-space": "pre-wrap",
+      "overflow-wrap": "anywhere"
+    },
+    ".avrel-diff-viewer__table--split .avrel-diff-viewer__hunk": {
+      "padding-inline-start": "14px",
+      "border-inline-start": "0"
+    },
+    ".avrel-diff-viewer__table--split .avrel-diff-viewer__number:nth-child(3)": {
+      "border-inline-start": "1px solid var(--avrel-code-border)"
+    },
+    ".avrel-diff-viewer__split-marker": {
+      "display": "inline-block",
+      "width": "1.5ch",
+      "font-weight": "var(--avrel-font-semibold)",
+      "user-select": "none",
+      "-webkit-user-select": "none"
+    },
+    ".avrel-diff-viewer__table--split td[data-kind=\"empty\"]": {
+      "background": "var(--avrel-code-header)"
+    },
+    "@media (max-width: 480px)": {
+      ".avrel-diff-viewer__bar": {
+        "flex-wrap": "wrap",
+        "height": "auto",
+        "min-height": "40px",
+        "padding-block": "6px"
+      },
+      ".avrel-diff-viewer__actions": {
+        "margin-inline-start": "auto"
+      },
+      ".avrel-code-block[data-line-numbers=\"true\"] .avrel-code-block__line::before": {
+        "--avrel-code-gutter-width": "calc(max(2, var(--avrel-code-digits, 2)) * 1ch + 18px)",
+        "width": "calc(max(2, var(--avrel-code-digits, 2)) * 1ch + 18px)",
+        "margin-inline-end": "12px",
+        "padding": "0 8px 0 10px"
+      },
+      ".avrel-diff-viewer__table .avrel-diff-viewer__number": {
+        "min-width": "24px",
+        "padding-inline": "4px"
+      },
+      ".avrel-code-block[data-line-numbers=\"true\"] .avrel-code-block__pre": {
+        "--avrel-code-gutter-width": "calc(max(2, var(--avrel-code-digits, 2)) * 1ch + 18px)"
       }
     }
   },

@@ -74,8 +74,6 @@
   --pill: #f2f2f2;
   --line: #eeeeee;
   --zline: #d4d4d8;
-  --code-bg: #0e0e0f;
-  --code-fg: #e7e7e7;
   --accent: #076adb;
   --accent-tint: color-mix(in srgb, #076adb 8%, #fff);
   --header-bg: rgba(255, 255, 255, 0.85);
@@ -113,8 +111,6 @@
   --pill: #1c1c20;
   --line: #242428;
   --zline: #323238;
-  --code-bg: #0e0e0f;
-  --code-fg: #e7e7e7;
   --accent: #076adb;
   --accent-tint: color-mix(in srgb, #076adb 18%, #141416);
   --header-bg: rgba(12, 12, 13, 0.85);
@@ -925,32 +921,36 @@ p {
   align-items: center;
   gap: 10px;
   padding: 7px 12px 7px 14px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--avrel-code-border);
   border-radius: var(--r-pill);
-  background: var(--card);
-  color: var(--ink);
+  background: var(--avrel-code-bg);
+  color: var(--avrel-code-fg);
   font-family: var(--mono);
   font-size: 12.5px;
   cursor: pointer;
+  max-width: 100%;
+  box-shadow: var(--avrel-code-shadow);
+  --avrel-icon-duotone-opacity: var(--avrel-code-icon-opacity);
   transition:
     border-color 0.16s var(--ease),
     background-color 0.16s var(--ease),
     transform 0.16s var(--ease);
 }
 .cli-pill:hover {
-  border-color: var(--zline);
-  background: var(--pill);
+  border-color: var(--avrel-code-scrollbar);
+  background: var(--avrel-code-header);
 }
 .cli-pill:active {
   transform: translateY(1px);
 }
 .cli-pill__prompt {
-  color: var(--faint);
+  color: var(--avrel-code-operator);
 }
 .cli-pill__action {
   display: inline-grid;
+  flex: none;
   place-items: center;
-  color: var(--muted);
+  color: var(--avrel-code-muted);
 }
 
 .hero__stage {
@@ -1573,12 +1573,13 @@ p {
   line-height: 1.65;
   color: var(--muted);
 }
-.doc-prose code {
+.doc-prose code:not(pre code) {
   padding: 2px 6px;
+  border: 1px solid var(--avrel-code-inline-border);
   border-radius: 6px;
-  background: var(--card);
-  color: var(--ink);
-  font-family: var(--mono);
+  background: var(--avrel-code-inline-bg);
+  color: var(--avrel-code-inline-fg);
+  font-family: var(--avrel-font-mono);
   font-size: 12.5px;
 }
 .doc-meta-links {
@@ -1659,49 +1660,21 @@ p {
   font-weight: 600;
 }
 
-/* Code blocks & Install tabs (YAML dark #0E0E0F code surface) */
+/* Code blocks & install tabs use the shared One Dark Pro CodeBlock. */
 .code-block,
 .install-tabs {
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  overflow: hidden;
-  background: var(--code-bg);
-  color: var(--code-fg);
-}
-
-.code-block__header,
-.install-tabs__bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 8px 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.03);
-}
-
-.code-block__label {
-  font-family: var(--mono);
-  font-size: 11.5px;
-  color: #9e9ea9;
-}
-
-.code-block__pre,
-.install-tabs__code {
-  margin: 0;
-  padding: 14px 16px;
-  overflow-x: auto;
-  font-family: var(--mono);
-  font-size: 13px;
-  line-height: 1.6;
-  color: var(--code-fg);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .install-tabs__list {
   display: inline-flex;
-  flex-wrap: wrap;
-  gap: 4px;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
 .install-tabs__tab {
@@ -1709,21 +1682,23 @@ p {
   border: 0;
   border-radius: 6px;
   padding: 4px 9px;
+  flex: none;
   background: transparent;
-  color: #9e9ea9;
-  font-family: var(--mono);
+  color: var(--avrel-code-muted);
+  font-family: var(--avrel-font-mono);
   font-size: 12px;
+  white-space: nowrap;
   cursor: pointer;
   transition:
     color 0.14s var(--ease),
     background-color 0.14s var(--ease);
 }
 .install-tabs__tab:hover {
-  color: #ffffff;
+  color: var(--avrel-code-fg);
 }
 .install-tabs__tab[data-active="true"] {
-  background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
+  background: var(--avrel-code-active);
+  color: var(--avrel-code-fg);
 }
 
 .copy-btn {
@@ -2288,15 +2263,8 @@ p {
   font-size: 12.5px;
   font-weight: 500;
 }
-.protocol-explorer__event pre {
+.protocol-explorer__event .code-block {
   margin: 10px 0 0;
-  padding: 12px;
-  border-radius: 8px;
-  background: var(--code-bg);
-  color: var(--code-fg);
-  overflow-x: auto;
-  font-family: var(--mono);
-  font-size: 12px;
 }
 
 @keyframes fade-lift {
@@ -2471,4 +2439,27 @@ p {
   font-size: 0.75rem;
   font-weight: 500;
   color: var(--avrel-fg-subtle);
+}
+
+/* Theme-aware inline code and compact command highlighting. */
+.cli-pill__cmd {
+  min-width: 0;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+
+.cli-pill ::selection,
+.cli-pill__cmd ::selection {
+  background: var(--avrel-code-selection);
+}
+
+.arch-card p code {
+  padding: 2px 6px;
+  border: 1px solid var(--avrel-code-inline-border);
+  border-radius: 6px;
+  background: var(--avrel-code-inline-bg);
+  color: var(--avrel-code-inline-fg);
+  font-family: var(--avrel-font-mono);
+  font-size: 12.5px;
 }

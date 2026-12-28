@@ -368,5 +368,5 @@ const StreamingMessageInner = forwardRef<HTMLElement, StreamingMessageProps>(
 
 export const StreamingMessage = memo(StreamingMessageInner);
 
-export type { CodeBlockProps } from "./code-block.js";
+export { CodeBlock, HighlightedCode, type CodeBlockProps } from "./code-block.js";
 export type { CodeTheme } from "./highlighter.js";

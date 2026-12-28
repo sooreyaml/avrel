@@ -63,6 +63,7 @@ export default function ProtocolPage() {
               <h3>SSE + POST</h3>
               <CodeSnippet
                 label="HTTP endpoints"
+                language="http"
                 code={
                   "POST /avrel/runs\nGET  /avrel/runs/{run_id}/stream\nPOST /avrel/hitl/{request_id}\nPOST /avrel/runs/{run_id}/cancel"
                 }
@@ -73,6 +74,7 @@ export default function ProtocolPage() {
               <h3>WebSocket</h3>
               <CodeSnippet
                 label="WebSocket endpoint"
+                language="http"
                 code={"WS /avrel/ws?thread_id={thread_id}&last_event_id={event_id}"}
               />
             </div>

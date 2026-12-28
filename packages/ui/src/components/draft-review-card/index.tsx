@@ -294,7 +294,7 @@ export const DraftReviewCard = forwardRef<HTMLElement, DraftReviewCardProps>(
                       (shown.recipients?.length ? shown.recipients.join(", ") : "Not specified")}
                   </dd>
                 </dl>
-              ) : shown.filename ? (
+              ) : shown.filename && shown.kind !== "code_diff" ? (
                 <p className="avrel-panel-label">
                   <code>{shown.filename}</code>
                 </p>
@@ -303,6 +303,7 @@ export const DraftReviewCard = forwardRef<HTMLElement, DraftReviewCardProps>(
                 <LazyDiff
                   content={shown.content}
                   label={shown.filename ? `Diff for ${shown.filename}` : "Unified diff"}
+                  {...(shown.filename ? { filename: shown.filename } : {})}
                 />
               ) : (
                 <div className="avrel-draft-review-card__body">{shown.content}</div>

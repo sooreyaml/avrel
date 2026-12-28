@@ -44,6 +44,20 @@ export function contrastRatio(a, b) {
   return (light + 0.05) / (dark + 0.05);
 }
 
+function composite(color, background) {
+  const match = /^rgba?\(([^)]+)\)$/.exec(color ?? "");
+  if (!match) return color;
+  const [r, g, b, a = 1] = match[1].split(",").map((part) => Number(part.trim()));
+  const base = [1, 3, 5].map((i) => parseInt(background.slice(i, i + 2), 16));
+  return (
+    "#" +
+    [r, g, b]
+      .map((value, i) => Math.round(value * a + base[i] * (1 - a)))
+      .map((value) => value.toString(16).padStart(2, "0"))
+      .join("")
+  );
+}
+
 export function checkContrast() {
   const results = [];
   for (const preset of PRESETS) {
@@ -79,6 +93,29 @@ export function checkContrast() {
           [`status-${status}-border`, `status-${status}-bg`, 3],
         );
       }
+      // Shared code palette lives in its own theme file.
+      const codeCss = readFileSync(path.join(src, "themes", "code.css"), "utf8");
+      const codeBlocks = [...codeCss.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((m) =>
+        Object.fromEntries(
+          [...m[2].matchAll(/--avrel-([a-z0-9-]+)\s*:\s*([^;]+);/g)].map((d) => [
+            d[1],
+            d[2].trim(),
+          ]),
+        ),
+      );
+      const code = { ...codeBlocks[0], ...(mode === "dark" ? codeBlocks[1] : {}) };
+      Object.assign(palette, code);
+      palette["code-inline-composite"] = composite(code["code-inline-bg"], palette.bg);
+      pairs.push(
+        ["code-fg", "code-bg", 4.5],
+        ["code-muted", "code-header", 4.5],
+        ["code-inline-fg", "code-inline-composite", 4.5],
+      );
+      // The canonical One Dark Pro palette specifies comment and variable colors
+      // below 4.5:1; line numbers are decorative. Check the remaining syntax colors.
+      for (const kind of ["keyword", "string", "function", "type", "number", "operator"]) {
+        pairs.push(["code-" + kind, "code-bg", 4.5]);
+      }
       const failures = [];
       let minimumText = Infinity;
       for (const [fg, bg, minimum] of pairs) {
@@ -87,7 +124,14 @@ export function checkContrast() {
         if (ratio < minimum) failures.push({ fg, bg, ratio, minimum });
       }
       const system = readPalette(preset, "system");
-      if (mode === "dark" && JSON.stringify(system) !== JSON.stringify(palette)) {
+      if (
+        mode === "dark" &&
+        JSON.stringify({
+          ...system,
+          ...code,
+          "code-inline-composite": composite(code["code-inline-bg"], system.bg),
+        }) !== JSON.stringify(palette)
+      ) {
         failures.push({ fg: "system", bg: "dark", ratio: 0, minimum: 0 });
       }
       results.push({ preset, mode, checks: pairs.length, minimumText, failures });

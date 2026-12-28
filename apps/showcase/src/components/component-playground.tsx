@@ -167,7 +167,7 @@ export function ComponentPlayground({ component }: { component: CatalogEntry }) 
           </div>
         ) : (
           <div className="playground__code-wrap">
-            <CodeSnippet label="TSX" code={controlledCode} />
+            <CodeSnippet label="TSX" language="tsx" code={controlledCode} nested />
           </div>
         )}
       </section>
@@ -202,6 +202,7 @@ export function ComponentPlayground({ component }: { component: CatalogEntry }) 
         </div>
         <CodeSnippet
           label={usageTab === "controlled" ? "Controlled TSX" : "Connected TSX"}
+          language="tsx"
           code={usageTab === "controlled" || !hasConnected ? controlledCode : connectedCode}
         />
       </section>

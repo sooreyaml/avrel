@@ -3,7 +3,7 @@
 import { cn } from "../../lib/cn.js";
 import { Icon } from "../../primitives/icons.js";
 
-import { forwardRef, useMemo, useState, type ReactNode } from "react";
+import { forwardRef, lazy, Suspense, useMemo, useState, type ReactNode } from "react";
 
 import { useControllableState } from "../../lib/hooks.js";
 import {
@@ -56,6 +56,16 @@ const STATUS: Record<AvrelToolCallStatus, { label: string; tone: StatusTone }> =
   error: { label: "Error", tone: "error" },
 };
 
+const LazyCodeBlock = lazy(() =>
+  import("../../primitives/code-block.js").then((module) => ({ default: module.CodeBlock })),
+);
+
+function rawLanguage(text: string): string {
+  const value = text.trimStart();
+  if (value.startsWith("{") || value.startsWith("[")) return "json";
+  return "text";
+}
+
 function Value({
   parsed,
   pending,
@@ -74,7 +84,9 @@ function Value({
         <p className="avrel-panel-label">
           {pending ? "Receiving partial content…" : "Unstructured content"}
         </p>
-        <pre className="avrel-panel-code">{parsed.raw}</pre>
+        <Suspense fallback={<pre className="avrel-panel-code">{parsed.raw}</pre>}>
+          <LazyCodeBlock code={parsed.raw} language={rawLanguage(parsed.raw)} nested />
+        </Suspense>
       </div>
     );
   }

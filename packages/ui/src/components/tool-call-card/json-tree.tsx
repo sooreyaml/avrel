@@ -265,11 +265,17 @@ export function JsonTree({
 }: JsonTreeProps): ReactElement {
   return (
     <div className="avrel-json-tree" role="group" aria-label={label}>
-      <JsonNode
-        value={redactJson(value, redactKeys)}
-        depth={0}
-        defaultExpandedDepth={defaultExpandedDepth}
-      />
+      <div className="avrel-json-tree__header" aria-hidden="true">
+        <Icon name="code" size={14} />
+        <span>json</span>
+      </div>
+      <div className="avrel-json-tree__body">
+        <JsonNode
+          value={redactJson(value, redactKeys)}
+          depth={0}
+          defaultExpandedDepth={defaultExpandedDepth}
+        />
+      </div>
     </div>
   );
 }
