@@ -157,12 +157,12 @@
         }
       ],
       "categories": [
-        "Human-in-the-loop"
+        "Human-in-the-Loop"
       ],
       "meta": {
         "avrel": {
           "kind": "component",
-          "layer": "Human-in-the-loop",
+          "layer": "Human-in-the-Loop",
           "component": "approval-card",
           "registryDependencies": [
             "avrel-lib-interaction",
@@ -378,12 +378,12 @@
         }
       ],
       "categories": [
-        "Human-in-the-loop"
+        "Human-in-the-Loop"
       ],
       "meta": {
         "avrel": {
           "kind": "connected",
-          "layer": "Human-in-the-loop",
+          "layer": "Human-in-the-Loop",
           "component": "approval-card",
           "registryDependencies": [
             "approval-card",
@@ -644,12 +644,12 @@
         }
       ],
       "categories": [
-        "Rich Surfaces"
+        "Surfaces & Theme"
       ],
       "meta": {
         "avrel": {
           "kind": "component",
-          "layer": "Rich Surfaces",
+          "layer": "Surfaces & Theme",
           "component": "artifact-pane",
           "registryDependencies": [
             "avrel-lib-code-language",
@@ -915,12 +915,12 @@
         }
       ],
       "categories": [
-        "Rich Surfaces"
+        "Surfaces & Theme"
       ],
       "meta": {
         "avrel": {
           "kind": "connected",
-          "layer": "Rich Surfaces",
+          "layer": "Surfaces & Theme",
           "component": "artifact-pane",
           "registryDependencies": [
             "artifact-pane"
@@ -2608,12 +2608,12 @@
         }
       ],
       "categories": [
-        "Rich Surfaces"
+        "Surfaces & Theme"
       ],
       "meta": {
         "avrel": {
           "kind": "component",
-          "layer": "Rich Surfaces",
+          "layer": "Surfaces & Theme",
           "component": "citation-drawer",
           "registryDependencies": [
             "avrel-lib-hooks",
@@ -2782,12 +2782,12 @@
         }
       ],
       "categories": [
-        "Rich Surfaces"
+        "Surfaces & Theme"
       ],
       "meta": {
         "avrel": {
           "kind": "connected",
-          "layer": "Rich Surfaces",
+          "layer": "Surfaces & Theme",
           "component": "citation-drawer",
           "registryDependencies": [
             "avrel-lib-connected",
@@ -3241,12 +3241,12 @@
         }
       ],
       "categories": [
-        "Rich Surfaces"
+        "Surfaces & Theme"
       ],
       "meta": {
         "avrel": {
           "kind": "component",
-          "layer": "Rich Surfaces",
+          "layer": "Surfaces & Theme",
           "component": "connector-status-bar",
           "registryDependencies": [
             "avrel-lib-interaction",
@@ -3416,12 +3416,12 @@
         }
       ],
       "categories": [
-        "Rich Surfaces"
+        "Surfaces & Theme"
       ],
       "meta": {
         "avrel": {
           "kind": "connected",
-          "layer": "Rich Surfaces",
+          "layer": "Surfaces & Theme",
           "component": "connector-status-bar",
           "registryDependencies": [
             "avrel-lib-connected",
@@ -3607,12 +3607,12 @@
         }
       ],
       "categories": [
-        "Human-in-the-loop"
+        "Human-in-the-Loop"
       ],
       "meta": {
         "avrel": {
           "kind": "component",
-          "layer": "Human-in-the-loop",
+          "layer": "Human-in-the-Loop",
           "component": "draft-review-card",
           "registryDependencies": [
             "avrel-lib-code-language",
@@ -3810,12 +3810,12 @@
         }
       ],
       "categories": [
-        "Human-in-the-loop"
+        "Human-in-the-Loop"
       ],
       "meta": {
         "avrel": {
           "kind": "connected",
-          "layer": "Human-in-the-loop",
+          "layer": "Human-in-the-Loop",
           "component": "draft-review-card",
           "registryDependencies": [
             "avrel-lib-connected",
@@ -3991,12 +3991,12 @@
         }
       ],
       "categories": [
-        "Human-in-the-loop"
+        "Human-in-the-Loop"
       ],
       "meta": {
         "avrel": {
           "kind": "component",
-          "layer": "Human-in-the-loop",
+          "layer": "Human-in-the-Loop",
           "component": "inline-form-card",
           "registryDependencies": [
             "avrel-lib-interaction",
@@ -4182,12 +4182,12 @@
         }
       ],
       "categories": [
-        "Human-in-the-loop"
+        "Human-in-the-Loop"
       ],
       "meta": {
         "avrel": {
           "kind": "connected",
-          "layer": "Human-in-the-loop",
+          "layer": "Human-in-the-Loop",
           "component": "inline-form-card",
           "registryDependencies": [
             "avrel-lib-connected",
@@ -5084,12 +5084,12 @@
         }
       ],
       "categories": [
-        "Human-in-the-loop"
+        "Human-in-the-Loop"
       ],
       "meta": {
         "avrel": {
           "kind": "component",
-          "layer": "Human-in-the-loop",
+          "layer": "Human-in-the-Loop",
           "component": "question-card",
           "registryDependencies": [
             "avrel-lib-hooks",
@@ -5282,12 +5282,12 @@
         }
       ],
       "categories": [
-        "Human-in-the-loop"
+        "Human-in-the-Loop"
       ],
       "meta": {
         "avrel": {
           "kind": "connected",
-          "layer": "Human-in-the-loop",
+          "layer": "Human-in-the-Loop",
           "component": "question-card",
           "registryDependencies": [
             "avrel-lib-connected",
@@ -6420,12 +6420,12 @@
         }
       ],
       "categories": [
-        "Theme"
+        "Surfaces & Theme"
       ],
       "meta": {
         "avrel": {
           "kind": "component",
-          "layer": "Theme",
+          "layer": "Surfaces & Theme",
           "component": "theme-provider",
           "registryDependencies": [
             "avrel-lib-hooks",

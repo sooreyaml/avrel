@@ -1,4 +1,4 @@
-/* Avrel Minimal preset (Circl + YAML light-first & clean dark pair). */
+/* Avrel Minimal preset (light-first & clean dark pair). */
 :root:not([data-avrel-theme], [data-avrel-preset]),
 [data-avrel-theme="minimal"],
 [data-avrel-preset="minimal"] {

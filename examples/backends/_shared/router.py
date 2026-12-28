@@ -96,6 +96,12 @@ class AvrelRuntime:
             }
         if outcome == "not_found":
             return 404, {"status": "not_found", "request_id": request_id}
+        if outcome == "invalid":
+            return 422, {
+                "status": "invalid",
+                "request_id": request_id,
+                "detail": "Idempotency-Key must be a non-empty string",
+            }
         return 409, {
             "status": "conflict",
             "request_id": request_id,
@@ -344,6 +350,24 @@ def create_app(adapter: RuntimeAdapter, *, keepalive_seconds: float = 15.0) -> F
         if configured is not None
         else ["http://localhost:3000", "http://127.0.0.1:3000"]
     )
+
+    @app.middleware("http")
+    async def add_security_headers(request: Request, call_next: Any) -> Any:
+        response = await call_next(request)
+        response.headers.setdefault(
+            "Strict-Transport-Security", "max-age=31536000; includeSubDomains"
+        )
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+        response.headers.setdefault("X-Frame-Options", "SAMEORIGIN")
+        response.headers.setdefault(
+            "Permissions-Policy", "camera=(), microphone=(), geolocation=()"
+        )
+        response.headers.setdefault(
+            "Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'"
+        )
+        return response
+
     app.add_middleware(
         CORSMiddleware,
         allow_origins=origins,

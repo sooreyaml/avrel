@@ -17,7 +17,7 @@ function map(call: ToolCallState): AvrelToolCall {
 }
 
 const meta = {
-  title: "Layer 2/ToolCallCard",
+  title: "Execution/ToolCallCard",
   component: ToolCallCard,
   args: { call: map(required(states.prReview.toolCalls["call_diff"])), defaultExpanded: true },
 } satisfies Meta<typeof ToolCallCard>;

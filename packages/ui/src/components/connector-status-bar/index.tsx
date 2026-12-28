@@ -11,7 +11,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "../../primitives/popove
 import { StatusBadge, type StatusTone } from "../../primitives/surface.js";
 
 export type AvrelConnectorTransportStatus =
-  "connected" | "connecting" | "reconnecting" | "degraded" | "offline";
+  "idle" | "connected" | "connecting" | "reconnecting" | "degraded" | "offline";
 
 export type { ConnectorHealth };
 
@@ -25,6 +25,7 @@ export interface ConnectorStatusBarProps extends AvrelElementProps {
 }
 
 const STATUS: Record<AvrelConnectorTransportStatus, { label: string; tone: StatusTone }> = {
+  idle: { label: "Ready", tone: "neutral" },
   connected: { label: "Connected", tone: "success" },
   connecting: { label: "Connecting", tone: "running" },
   reconnecting: { label: "Reconnecting", tone: "warn" },
@@ -77,11 +78,17 @@ export const ConnectorStatusBar = forwardRef<HTMLDivElement, ConnectorStatusBarP
     const status = STATUS[transportStatus];
     const healthy = connectors.filter((c) => c.status === "connected").length;
     const kind = transportKind === "sse" ? "SSE" : transportKind === "ws" ? "WebSocket" : null;
-    const isHealthy = transportStatus === "connected";
-    const partial = isHealthy && healthy < connectors.length;
+    const isHealthy = transportStatus === "connected" || transportStatus === "idle";
+    const partial = isHealthy && connectors.length > 0 && healthy < connectors.length;
     const allOffline =
       connectors.length > 0 && connectors.every((connector) => connector.status === "offline");
-    const tone: StatusTone = partial ? (allOffline ? "error" : "warn") : status.tone;
+    const tone: StatusTone = partial
+      ? allOffline
+        ? "error"
+        : "warn"
+      : transportStatus === "idle" && connectors.length > 0 && healthy === connectors.length
+        ? "success"
+        : status.tone;
     const [placement, setPlacement] = useState<Placement>({
       top: 12,
       right: 12,

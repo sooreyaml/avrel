@@ -214,6 +214,28 @@ describe("DraftReviewCard", () => {
     },
   );
 
+  it("supports keyboard navigation across diff mode controls and action buttons", () => {
+    const onAccept = vi.fn();
+    const onReject = vi.fn();
+    render(
+      <DraftReviewCard
+        draft={{ kind: "code_diff", content: diff }}
+        onAccept={onAccept}
+        onReject={onReject}
+      />,
+    );
+    const splitBtn = screen.getByRole("button", { name: "Split" });
+    splitBtn.focus();
+    expect(document.activeElement).toBe(splitBtn);
+    fireEvent.click(splitBtn);
+    expect(splitBtn.getAttribute("aria-pressed")).toBe("true");
+    const acceptBtn = screen.getByRole("button", { name: "Accept" });
+    acceptBtn.focus();
+    expect(document.activeElement).toBe(acceptBtn);
+    fireEvent.click(acceptBtn);
+    expect(onAccept).toHaveBeenCalledOnce();
+  });
+
   it("renders across all themes", async () => {
     await expectThemed(
       <DraftReviewCard draft={email} onAccept={() => {}} onReject={() => {}} />,

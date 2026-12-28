@@ -5,7 +5,7 @@ import { fn } from "@storybook/test";
 import { longText } from "./fixtures";
 
 const meta = {
-  title: "Layer 1/Composer",
+  title: "Chat & Streaming/Composer",
   component: Composer,
   args: { onSend: fn(), placeholder: "Ask the agent anything…" },
 } satisfies Meta<typeof Composer>;

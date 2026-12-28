@@ -1,5 +1,16 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ComponentPreview } from "../components/component-preview";
+import { getAvrelRelease } from "../lib/release";
+import { pageMetadata } from "../lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Avrel — Agentic UI components",
+  description:
+    "Sixteen accessible React primitives and a resumable streaming protocol for AI engineering teams building agents that reason, act, and ask.",
+  path: "/",
+  absoluteTitle: true,
+});
 import { HeroAgentStage } from "../components/hero-agent-stage";
 import { HomeInstallPill } from "../components/home-install";
 import { COMPONENTS, type ComponentSlug } from "../lib/catalog";
@@ -15,13 +26,14 @@ const FEATURED_SLUGS: readonly ComponentSlug[] = [
 
 export default function HomePage() {
   const featured = FEATURED_SLUGS.map((slug) => COMPONENTS.find((c) => c.slug === slug)!);
+  const release = getAvrelRelease();
 
   return (
     <div className="home">
       <section className="hero">
         <div className="hero__inner">
           <Link href="/components" className="announce-pill">
-            <span className="announce-pill__badge">v1.0</span>
+            <span className="announce-pill__badge">{release}</span>
             <span>16 accessible agentic UI components · Open source</span>
             <span aria-hidden="true">→</span>
           </Link>

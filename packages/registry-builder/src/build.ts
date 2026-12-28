@@ -23,7 +23,6 @@ import {
 import { getModuleReferences, packageName, rewriteModules } from "./transform.js";
 
 export const LAYERS: Readonly<Record<string, string>> = {
-  "theme-provider": "Theme",
   "streaming-message": "Chat & Streaming",
   "message-thread": "Chat & Streaming",
   composer: "Chat & Streaming",
@@ -32,13 +31,14 @@ export const LAYERS: Readonly<Record<string, string>> = {
   "tool-call-card": "Execution",
   "plan-tracker": "Execution",
   "subagent-activity": "Execution",
-  "approval-card": "Human-in-the-loop",
-  "question-card": "Human-in-the-loop",
-  "draft-review-card": "Human-in-the-loop",
-  "inline-form-card": "Human-in-the-loop",
-  "artifact-pane": "Rich Surfaces",
-  "citation-drawer": "Rich Surfaces",
-  "connector-status-bar": "Rich Surfaces",
+  "approval-card": "Human-in-the-Loop",
+  "question-card": "Human-in-the-Loop",
+  "draft-review-card": "Human-in-the-Loop",
+  "inline-form-card": "Human-in-the-Loop",
+  "artifact-pane": "Surfaces & Theme",
+  "citation-drawer": "Surfaces & Theme",
+  "connector-status-bar": "Surfaces & Theme",
+  "theme-provider": "Surfaces & Theme",
 };
 
 export interface BuildOptions {

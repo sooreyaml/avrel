@@ -280,6 +280,61 @@ def test_sse_keepalive_comment(backend: str) -> None:
         client.post(f"/avrel/runs/{run_id}/cancel")
 
 
+def test_hitl_uuid_idempotency_key_and_replay(client: TestClient) -> None:
+    run_id = create_run(client, "thr_idem", {"scenario": "approval"})
+    request_id = pending_request(client.app, run_id)  # type: ignore[arg-type]
+    blank = client.post(
+        f"/avrel/hitl/{request_id}",
+        json={"decision": "approved"},
+        headers={"Idempotency-Key": "   "},
+    )
+    assert blank.status_code == 422
+    uuid_key = "550e8400-e29b-41d4-a716-446655440000"
+    first = client.post(
+        f"/avrel/hitl/{request_id}",
+        json={"decision": "approved"},
+        headers={"Idempotency-Key": uuid_key},
+    )
+    assert first.status_code == 200, first.text
+    replay = client.post(
+        f"/avrel/hitl/{request_id}",
+        json={"decision": "approved"},
+        headers={"Idempotency-Key": uuid_key},
+    )
+    assert replay.status_code == 200, replay.text
+    assert replay.json()["event_id"] == first.json()["event_id"]
+    conflict = client.post(
+        f"/avrel/hitl/{request_id}",
+        json={"decision": "denied"},
+        headers={"Idempotency-Key": uuid_key},
+    )
+    assert conflict.status_code == 409
+
+
+def test_scenario_plan_progress_connectors_and_security_headers(client: TestClient) -> None:
+    health = client.get("/health")
+    assert health.status_code == 200
+    assert health.headers["x-content-type-options"] == "nosniff"
+    assert health.headers["referrer-policy"] == "strict-origin-when-cross-origin"
+    assert "max-age=31536000" in health.headers["strict-transport-security"]
+    assert health.headers["x-frame-options"] == "SAMEORIGIN"
+    assert "camera=()" in health.headers["permissions-policy"]
+    assert "default-src 'none'" in health.headers["content-security-policy"]
+
+    run_id = create_run(client, "thr_plan", {"scenario": "approval"})
+    request_id = pending_request(client.app, run_id)  # type: ignore[arg-type]
+    ok = client.post(f"/avrel/hitl/{request_id}", json={"decision": "approved"})
+    assert ok.status_code == 200
+    _, events = read_sse_until(client, run_id, is_terminal)
+    run_start = next(e for e in events if e["type"] == "run.start" and e["run_id"] == run_id)
+    connectors = run_start["payload"].get("connectors")
+    assert isinstance(connectors, list) and len(connectors) == 2
+    plan_updates = [e for e in events if e["type"] == "plan.update"]
+    assert len(plan_updates) >= 4
+    final_steps = plan_updates[-1]["payload"]["steps"]
+    assert all(step["status"] == "done" for step in final_steps)
+
+
 def ws_receive_until(
     ws: Any, stop: Callable[[dict[str, Any]], bool], control: list[dict[str, Any]] | None = None
 ) -> list[dict[str, Any]]:

@@ -65,6 +65,20 @@ describe("PlanTracker", () => {
     expect(screen.getByRole("progressbar").getAttribute("aria-valuenow")).toBe("1");
   });
 
+  it("supports keyboard toggling when collapsible and exposes progressbar ARIA", () => {
+    render(<PlanTracker steps={steps} collapsible defaultOpen />);
+    const progress = screen.getByRole("progressbar");
+    expect(progress.getAttribute("aria-valuemin")).toBe("0");
+    expect(progress.getAttribute("aria-valuemax")).toBe(String(steps.length));
+    const toggle = screen.getByRole("button");
+    expect(toggle.getAttribute("aria-expanded")).toBe("true");
+    toggle.focus();
+    expect(document.activeElement).toBe(toggle);
+    fireEvent.keyDown(toggle, { key: "Enter" });
+    fireEvent.click(toggle);
+    expect(toggle.getAttribute("aria-expanded")).toBe("false");
+  });
+
   it("renders across all themes", async () => {
     await expectThemed(<PlanTracker steps={steps} />, "plan-tracker");
   });

@@ -18,7 +18,7 @@ const messages: AvrelMessage[] = [
 ];
 
 const meta = {
-  title: "Layer 1/MessageThread",
+  title: "Chat & Streaming/MessageThread",
   component: MessageThread,
   args: { messages },
 } satisfies Meta<typeof MessageThread>;

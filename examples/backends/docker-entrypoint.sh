@@ -14,4 +14,5 @@ exec uvicorn "fastapi_${runtime}.app:app" \
   --port 8000 \
   --workers 1 \
   --ws websockets \
+  --no-server-header \
   --timeout-keep-alive 300

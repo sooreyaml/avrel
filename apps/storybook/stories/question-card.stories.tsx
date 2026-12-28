@@ -18,7 +18,7 @@ const steps = required(states.incident.hitlRequests["hitl_incident_steps"]);
 const expired = required(states.edgeCases.hitlRequests["hitl_edge_expired"]);
 
 const meta = {
-  title: "Layer 3/QuestionCard",
+  title: "Human-in-the-Loop/QuestionCard",
   component: QuestionCard,
   args: { request: request(single), onSubmit: fn() },
 } satisfies Meta<typeof QuestionCard>;

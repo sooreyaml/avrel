@@ -87,6 +87,16 @@ def scenario_steps(scenario: str, user_message: str) -> list[Step]:
         Step("tool_args_delta", {"call": "diff", "delta": 'number": 482}'}),
         Step("tool_result", {"call": "diff", "output": {"files_changed": 3}, "is_error": False}),
         Step(
+            "plan",
+            {
+                "steps": [
+                    {"id": "s1", "title": "Fetch pull request diff", "status": "done"},
+                    {"id": "s2", "title": "Run tests", "status": "active"},
+                    {"id": "s3", "title": "Push fix", "status": "pending"},
+                ]
+            },
+        ),
+        Step(
             "subagent",
             {"id": "tests", "name": "Test runner", "status": "running"},
         ),
@@ -100,6 +110,16 @@ def scenario_steps(scenario: str, user_message: str) -> list[Step]:
             },
         ),
         Step("subagent", {"id": "tests", "name": "Test runner", "status": "completed"}),
+        Step(
+            "plan",
+            {
+                "steps": [
+                    {"id": "s1", "title": "Fetch pull request diff", "status": "done"},
+                    {"id": "s2", "title": "Run tests", "status": "done"},
+                    {"id": "s3", "title": "Push fix", "status": "active"},
+                ]
+            },
+        ),
         Step(
             "approval",
             {
@@ -123,6 +143,10 @@ async def execute_steps(ctx: Any, adapter: Any) -> None:
         {
             "input_message_id": ctx.run.message_id,
             "model": f"{adapter.name}-reference",
+            "connectors": [
+                {"id": "github", "name": "GitHub", "status": "connected", "latency_ms": 28},
+                {"id": "ci", "name": "CI Runner", "status": "connected", "latency_ms": 41},
+            ],
             "metadata": {"mode": "mock"},
         },
     )
@@ -246,6 +270,17 @@ async def execute_steps(ctx: Any, adapter: Any) -> None:
                 )
                 verdict = decision.get("decision")
                 if verdict == "denied":
+                    await adapter.emit_simple(
+                        ctx,
+                        "plan",
+                        {
+                            "steps": [
+                                {"id": "s1", "title": "Fetch pull request diff", "status": "done"},
+                                {"id": "s2", "title": "Run tests", "status": "done"},
+                                {"id": "s3", "title": "Push fix", "status": "skipped"},
+                            ]
+                        },
+                    )
                     await ctx.emit(
                         "text.delta",
                         {"message_id": ctx.message_id, "delta": "Okay, I won't push the fix."},
@@ -265,6 +300,17 @@ async def execute_steps(ctx: Any, adapter: Any) -> None:
                 await ctx.emit(
                     "tool.result",
                     {"call_id": call_id, "output": {"commit": "4f1c2ab"}, "is_error": False},
+                )
+                await adapter.emit_simple(
+                    ctx,
+                    "plan",
+                    {
+                        "steps": [
+                            {"id": "s1", "title": "Fetch pull request diff", "status": "done"},
+                            {"id": "s2", "title": "Run tests", "status": "done"},
+                            {"id": "s3", "title": "Push fix", "status": "done"},
+                        ]
+                    },
                 )
             elif kind == "question":
                 from _shared.ids import new_id

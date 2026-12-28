@@ -8,7 +8,7 @@ const edited = required(states.edgeCases.hitlRequests["hitl_edge_edited"]);
 const pr = required(states.prReview.hitlRequests["hitl_pr_push_fix"]);
 
 const meta = {
-  title: "Layer 3/ApprovalCard",
+  title: "Human-in-the-Loop/ApprovalCard",
   component: ApprovalCard,
   args: {
     request: {

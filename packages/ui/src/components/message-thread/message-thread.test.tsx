@@ -217,4 +217,40 @@ describe("ConnectedMessageThread", () => {
     expect(screen.getByRole("alert").textContent).toContain("Run failed");
     await expectAccessible();
   });
+
+  it("suppresses Disconnected banner after graceful post-run.end SSE closure and keeps log keyboard-focusable", () => {
+    const { store, transport } = setupConnected([
+      event("run.start", 1, { input_message_id: "u1" }),
+      event("text.delta", 2, { message_id: "a1", delta: "Done!" }),
+      event("run.end", 3, { status: "completed" }),
+    ]);
+    render(
+      <AvrelProvider store={store} transportInstance={transport} threadId="thread_1">
+        <ConnectedMessageThread />
+      </AvrelProvider>,
+    );
+    act(() => store.setTransportStatus("closed"));
+    expect(screen.queryByText("Disconnected.")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Reconnect" })).toBeNull();
+
+    const log = screen.getByRole("log");
+    expect(log.getAttribute("tabindex")).toBe("0");
+    log.focus();
+    expect(document.activeElement).toBe(log);
+  });
+
+  it("still displays Disconnected banner when SSE closes unexpectedly mid-run", () => {
+    const { store, transport } = setupConnected([
+      event("run.start", 1, { input_message_id: "u1" }),
+      event("text.delta", 2, { message_id: "a1", delta: "Working..." }),
+    ]);
+    render(
+      <AvrelProvider store={store} transportInstance={transport} threadId="thread_1">
+        <ConnectedMessageThread />
+      </AvrelProvider>,
+    );
+    act(() => store.setTransportStatus("closed"));
+    expect(screen.getByText("Disconnected.")).toBeDefined();
+    expect(screen.getByRole("button", { name: "Reconnect" })).toBeDefined();
+  });
 });

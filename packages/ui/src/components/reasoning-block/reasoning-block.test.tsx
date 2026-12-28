@@ -95,6 +95,18 @@ describe("ReasoningBlock", () => {
     expect(screen.getByRole("button").getAttribute("aria-expanded")).toBe("true");
   });
 
+  it("toggles disclosure via keyboard focus and updates aria-expanded", () => {
+    render(<ReasoningBlock content="Step-by-step trace" defaultOpen={false} />);
+    const trigger = screen.getByRole("button");
+    expect(trigger.getAttribute("aria-expanded")).toBe("false");
+    trigger.focus();
+    expect(document.activeElement).toBe(trigger);
+    fireEvent.keyDown(trigger, { key: "Enter" });
+    fireEvent.click(trigger);
+    expect(trigger.getAttribute("aria-expanded")).toBe("true");
+    expect(screen.getByText("Step-by-step trace")).toBeDefined();
+  });
+
   it("renders across all themes", async () => {
     await expectThemed(<ReasoningBlock content="Trace" isThinking />, "reasoning-block");
   });

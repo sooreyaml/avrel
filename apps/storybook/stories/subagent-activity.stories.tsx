@@ -14,7 +14,7 @@ const nested: AvrelSubagentNode[] = Object.values(states.deepResearch.subagents)
 }));
 
 const meta = {
-  title: "Layer 2/SubagentActivity",
+  title: "Execution/SubagentActivity",
   component: SubagentActivity,
   args: { subagents: nested, defaultExpandedIds: nested.map((n) => n.id) },
 } satisfies Meta<typeof SubagentActivity>;

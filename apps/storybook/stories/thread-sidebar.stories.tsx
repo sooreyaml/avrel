@@ -32,7 +32,7 @@ const threads: AvrelThreadSummary[] = [
 ];
 
 const meta = {
-  title: "Layer 1/ThreadSidebar",
+  title: "Chat & Streaming/ThreadSidebar",
   component: ThreadSidebar,
   args: { threads, activeId: "review", onSelect: fn(), onCreate: fn(), now, searchable: true },
 } satisfies Meta<typeof ThreadSidebar>;

@@ -3,8 +3,14 @@ import Link from "next/link";
 import { CodeSnippet } from "../../components/code-snippet";
 import { DocsLayout } from "../../components/docs-layout";
 import { HomeInstall } from "../../components/home-install";
+import { pageMetadata } from "../../lib/seo";
 
-export const metadata: Metadata = { title: "Documentation" };
+export const metadata: Metadata = pageMetadata({
+  title: "Documentation",
+  description:
+    "Install @avrel/ui via npm or the shadcn-compatible CLI, connect SSE/WebSocket backends, customize themes, and self-host.",
+  path: "/docs",
+});
 
 const connectedExample = [
   '"use client";',

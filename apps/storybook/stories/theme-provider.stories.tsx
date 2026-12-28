@@ -6,7 +6,7 @@ import { ThemeProvider, useAvrelTheme } from "@avrel/ui/theme-provider";
 const AVREL_THEMES: readonly AvrelTheme[] = ["minimal", "studio", "terminal"];
 
 const meta = {
-  title: "Foundations/ThemeProvider",
+  title: "Surfaces & Theme/ThemeProvider",
   component: ThemeProvider,
 } satisfies Meta<typeof ThemeProvider>;
 export default meta;

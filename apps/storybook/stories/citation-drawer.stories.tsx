@@ -5,7 +5,7 @@ import { useState } from "react";
 import { citations, longText } from "./fixtures";
 
 const meta = {
-  title: "Layer 4/CitationDrawer",
+  title: "Surfaces & Theme/CitationDrawer",
   component: CitationDrawer,
   args: { citations, open: false, onOpenChange: () => undefined },
 } satisfies Meta<typeof CitationDrawer>;

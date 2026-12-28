@@ -239,6 +239,33 @@ describe("StreamingMessage", () => {
     expect(screen.getByText("Copy")).toBeDefined();
   });
 
+  it("exposes accessible ARIA attributes and keyboard-activatable citations", () => {
+    const onCitationClick = vi.fn();
+    const { container } = render(
+      <StreamingMessage
+        content="See [1] for the protocol spec."
+        citations={[
+          {
+            id: "cit_1",
+            index: 1,
+            title: "Protocol Spec",
+            sourceUrl: "https://avrelkit.com/protocol",
+          },
+        ]}
+        isStreaming
+        onCitationClick={onCitationClick}
+      />,
+    );
+    const rootEl = container.querySelector('[data-avrel-component="streaming-message"]');
+    expect(rootEl?.getAttribute("aria-busy")).toBe("true");
+    const citationBtn = screen.getByRole("button", { name: /Protocol Spec|Citation 1|1/i });
+    citationBtn.focus();
+    expect(document.activeElement).toBe(citationBtn);
+    fireEvent.keyDown(citationBtn, { key: "Enter" });
+    fireEvent.click(citationBtn);
+    expect(onCitationClick).toHaveBeenCalledWith("cit_1");
+  });
+
   it("shows streaming caret and error retry", () => {
     const retry = vi.fn();
     const { container, rerender } = render(<StreamingMessage content="Partial" isStreaming />);

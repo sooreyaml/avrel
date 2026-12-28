@@ -5,6 +5,7 @@ import { InstallSnippets } from "../../../components/code-snippet";
 import { ComponentPlayground } from "../../../components/component-playground";
 import { DocsLayout } from "../../../components/docs-layout";
 import { COMPONENTS, findComponent, getAdjacentComponents } from "../../../lib/catalog";
+import { pageMetadata } from "../../../lib/seo";
 
 export function generateStaticParams() {
   return COMPONENTS.map((c) => ({ slug: c.slug }));
@@ -16,7 +17,13 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  return { title: findComponent(slug)?.name ?? "Component not found" };
+  const component = findComponent(slug);
+  if (!component) return { title: "Component not found" };
+  return pageMetadata({
+    title: component.name,
+    description: `${component.description} Interactive preview, CLI install, props API, and accessibility notes for ${component.name}.`,
+    path: `/components/${component.slug}`,
+  });
 }
 
 export default async function ComponentPage({ params }: { params: Promise<{ slug: string }> }) {

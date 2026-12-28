@@ -93,6 +93,8 @@ export const ConnectedMessageThread = forwardRef<HTMLDivElement, ConnectedMessag
     const orphanError =
       latest?.error && latest.messageIds.length === 0 ? latest.error.message : null;
     const reconnect = useCallback(() => transport?.reconnect(), [transport]);
+    const effectiveConnectionStatus =
+      connectionStatus === "closed" && !active ? "idle" : connectionStatus;
 
     return (
       <MessageThread
@@ -100,7 +102,7 @@ export const ConnectedMessageThread = forwardRef<HTMLDivElement, ConnectedMessag
         ref={ref}
         messages={mapped}
         isStreaming={props.isStreaming ?? active}
-        connectionStatus={props.connectionStatus ?? connectionStatus}
+        connectionStatus={props.connectionStatus ?? effectiveConnectionStatus}
         onReconnect={props.onReconnect ?? reconnect}
         error={props.error ?? orphanError}
       />

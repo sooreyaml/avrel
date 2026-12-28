@@ -5,7 +5,7 @@ import { longText, required, states } from "./fixtures";
 
 const form = required(states.incident.hitlRequests["hitl_incident_form"]);
 const meta = {
-  title: "Layer 3/InlineFormCard",
+  title: "Human-in-the-Loop/InlineFormCard",
   component: InlineFormCard,
   args: { schema: required(form.schema), onSubmit: fn(), submitLabel: "Submit incident details" },
 } satisfies Meta<typeof InlineFormCard>;

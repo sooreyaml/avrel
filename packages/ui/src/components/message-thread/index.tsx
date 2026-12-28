@@ -268,7 +268,9 @@ export const MessageThread = forwardRef<HTMLDivElement, MessageThreadProps>(func
     />
   );
 
-  const connectionMessage = connectionMessages[connectionStatus];
+  const effectiveConnectionStatus =
+    connectionStatus === "closed" && !isStreaming ? "idle" : connectionStatus;
+  const connectionMessage = connectionMessages[effectiveConnectionStatus];
   const state = scrolledUp
     ? "scrolled-up"
     : connectionStatus === "reconnecting"
@@ -296,13 +298,13 @@ export const MessageThread = forwardRef<HTMLDivElement, MessageThreadProps>(func
           className="avrel-message-thread__connection"
           role="status"
           aria-live="polite"
-          data-connection={connectionStatus}
+          data-connection={effectiveConnectionStatus}
         >
           <span>{connectionMessage}</span>
           {onReconnect &&
-          (connectionStatus === "closed" ||
-            connectionStatus === "error" ||
-            connectionStatus === "degraded") ? (
+          (effectiveConnectionStatus === "closed" ||
+            effectiveConnectionStatus === "error" ||
+            effectiveConnectionStatus === "degraded") ? (
             <Button size="sm" variant="ghost" onClick={onReconnect}>
               Reconnect
             </Button>

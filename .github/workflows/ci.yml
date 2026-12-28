@@ -196,6 +196,48 @@ jobs:
       - name: Consumer smoke tests (Next.js and Vite)
         run: node scripts/smoke-test-consumers.mjs --react ${{ matrix.react }} --skip-build
 
+  e2e:
+    name: Playwright E2E (Showcase + Live Mock Backend)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm exec playwright install chromium
+
+      - run: pnpm exec turbo run build --filter=@avrel/showcase
+
+      - name: Sync mock backend environment
+        working-directory: examples/backends
+        run: uv sync --locked
+
+      - name: Run Playwright E2E against Showcase + FastAPI mock backend
+        run: |
+          (cd examples/backends && uv run uvicorn fastapi_raw_sdk.app:app --host 127.0.0.1 --port 8000 --no-server-header) &
+          API_PID=$!
+          (cd apps/showcase && pnpm exec next start --hostname 127.0.0.1 --port 3000) &
+          WEB_PID=$!
+          trap "kill $API_PID $WEB_PID 2>/dev/null || true" EXIT
+          for i in $(seq 1 30); do
+            curl -sf http://127.0.0.1:8000/health >/dev/null && curl -sf http://127.0.0.1:3000/api/health >/dev/null && break
+            sleep 1
+          done
+          pnpm test:e2e
+
   a11y:
     name: Playwright axe checks (placeholder)
     runs-on: ubuntu-latest

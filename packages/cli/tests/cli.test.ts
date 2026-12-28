@@ -455,7 +455,7 @@ describe("avrel list and diff", () => {
     // CI enables terminal colors; assert against the visible text.
     const output = stripVTControlCharacters(logs.join("\n"));
     expect(output).toContain("Chat & Streaming");
-    expect(output).toContain("Human-in-the-loop");
+    expect(output).toContain("Human-in-the-Loop");
     expect(output).toMatch(/composer\s+installed/);
     expect(output).toMatch(/approval-card\s+not installed/);
   });

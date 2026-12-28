@@ -9,6 +9,7 @@ import {
 import { ConnectedApprovalCard } from "@avrel/ui/approval-card/connected";
 import { ConnectedArtifactPane } from "@avrel/ui/artifact-pane/connected";
 import { ConnectedCitationDrawer } from "@avrel/ui/citation-drawer/connected";
+import type { SlashCommand } from "@avrel/ui/composer";
 import { ConnectedComposer } from "@avrel/ui/composer/connected";
 import { ConnectedConnectorStatusBar } from "@avrel/ui/connector-status-bar/connected";
 import { ConnectedDraftReviewCard } from "@avrel/ui/draft-review-card/connected";
@@ -51,6 +52,13 @@ const TRANSPORT_LABELS: Record<TransportStatus, string> = {
   closed: "Closed",
   error: "Error",
 };
+
+const WORKSPACE_SLASH_COMMANDS: readonly SlashCommand[] = [
+  { name: "review", description: "Review pull request #482 diff and run checks" },
+  { name: "tests", description: "Run the CI test suite on the active branch" },
+  { name: "diff", description: "Inspect changed files and line-level diffs" },
+  { name: "summarize", description: "Summarize findings and next actions" },
+];
 
 function Hitl({ request }: { request: HitlRequestState }) {
   switch (request.kind) {
@@ -105,7 +113,14 @@ export function AgentView({
         <span className={"ws-status-pill ws-status-pill--" + run.tone}>
           <span className={"status-dot status-dot--" + run.tone} aria-hidden="true" />
           {run.label} ·{" "}
-          {mode === "replay" ? "Recorded trace" : TRANSPORT_LABELS[agent.transportStatus]}
+          {mode === "replay"
+            ? "Recorded trace"
+            : agent.transportStatus === "closed" &&
+                (agent.status === "completed" ||
+                  agent.status === "cancelled" ||
+                  agent.status === "idle")
+              ? "Ready"
+              : TRANSPORT_LABELS[agent.transportStatus]}
         </span>
         {mode === "live" &&
         (agent.transportStatus === "error" ||
@@ -129,11 +144,9 @@ export function AgentView({
           ) : null}
           <ConnectedMessageThread
             className="agent-conversation__thread"
-            connectionStatus={
-              mode === "replay" && agent.transportStatus !== "reconnecting"
-                ? "open"
-                : agent.transportStatus
-            }
+            {...(mode === "replay" && agent.transportStatus !== "reconnecting"
+              ? { connectionStatus: "open" as const }
+              : {})}
             onCitationClick={(id) => openCitation(id)}
             emptyState={
               <p className="muted">
@@ -168,7 +181,8 @@ export function AgentView({
           {mode === "live" ? (
             <ConnectedComposer
               metadata={{ mock_delay_ms: 120 }}
-              placeholder="Ask the live agent to investigate…"
+              placeholder="Ask the live agent to investigate… (type / for commands)"
+              slashCommands={WORKSPACE_SLASH_COMMANDS}
             />
           ) : (
             <div className="actions">

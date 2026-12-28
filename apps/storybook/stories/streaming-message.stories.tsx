@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { citations, fixtures, longText, states } from "./fixtures";
 
 const meta = {
-  title: "Layer 1/StreamingMessage",
+  title: "Chat & Streaming/StreamingMessage",
   component: StreamingMessage,
   args: {
     content:

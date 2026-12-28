@@ -5,7 +5,7 @@ import { useState } from "react";
 import { fixtures, required, snapshot, states } from "./fixtures";
 
 const meta = {
-  title: "Layer 2/PlanTracker",
+  title: "Execution/PlanTracker",
   component: PlanTracker,
   args: { steps: required(snapshot(fixtures.prReview, 11).plans["plan_pr"]).steps },
 } satisfies Meta<typeof PlanTracker>;

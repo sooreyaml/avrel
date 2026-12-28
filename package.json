@@ -24,7 +24,8 @@
     "changeset": "changeset",
     "registry:check": "tsc -p packages/registry-builder/tsconfig.build.json && node packages/registry-builder/dist/index.js --check",
     "registry:validate": "tsc -p packages/registry-builder/tsconfig.build.json && node packages/registry-builder/dist/index.js --validate",
-    "test:consumers": "node scripts/smoke-test-consumers.mjs"
+    "test:consumers": "node scripts/smoke-test-consumers.mjs",
+    "test:e2e": "node e2e/avrel.e2e.mjs"
   },
   "devDependencies": {
     "@changesets/cli": "^3.2.0",
@@ -38,6 +39,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.15.1",
     "jsdom": "^31.3.0",
+    "playwright": "^1.66.1",
     "prettier": "^3.10.3",
     "size-limit": "^14.3.0",
     "turbo": "^2.11.17",

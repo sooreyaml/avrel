@@ -7,7 +7,7 @@ const pr = required(states.prReview.hitlRequests["hitl_pr_push_fix"]);
 const email = required(states.edgeCases.hitlRequests["hitl_edge_edited"]);
 
 const meta = {
-  title: "Layer 3/DraftReviewCard",
+  title: "Human-in-the-Loop/DraftReviewCard",
   component: DraftReviewCard,
   args: {
     draft: required(pr.draft),

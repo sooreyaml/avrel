@@ -88,9 +88,32 @@ describe("ConnectorStatusBar", () => {
     expect(mapTransportStatus("connecting")).toBe("connecting");
     expect(mapTransportStatus("reconnecting")).toBe("reconnecting");
     expect(mapTransportStatus("degraded")).toBe("degraded");
-    expect(mapTransportStatus("idle")).toBe("offline");
-    expect(mapTransportStatus("closed")).toBe("offline");
+    expect(mapTransportStatus("idle")).toBe("idle");
+    expect(mapTransportStatus("closed")).toBe("idle");
+    expect(mapTransportStatus("closed", false)).toBe("idle");
+    expect(mapTransportStatus("closed", true)).toBe("offline");
     expect(mapTransportStatus("error")).toBe("offline");
+  });
+
+  it("shows Ready instead of Offline after graceful post-run.end SSE closure", async () => {
+    const { store } = renderConnected(
+      [
+        event(
+          "run.start",
+          1,
+          { input_message_id: "input_done", connectors: [connectors[0]!] },
+          { run_id: "run_done" },
+        ),
+        event("run.end", 2, { status: "completed" }, { run_id: "run_done" }),
+      ],
+      <ConnectedConnectorStatusBar />,
+    );
+    act(() => store.setTransportStatus("closed"));
+    const status = await screen.findByRole("status", { name: "Connection status" });
+    expect(status.getAttribute("data-state")).toBe("idle");
+    expect(status.textContent).toContain("Ready");
+    expect(status.textContent).not.toContain("Offline");
+    expect(screen.queryByRole("button", { name: "Reconnect" })).toBeNull();
   });
 
   it("reads connected health and reconnects the transport", async () => {

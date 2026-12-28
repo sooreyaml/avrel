@@ -7,7 +7,9 @@ services:
       context: .
       dockerfile: apps/showcase/Dockerfile
       args:
-        AVREL_RELEASE_TAG: ${AVREL_RELEASE_TAG:-}
+        AVREL_RELEASE_TAG: ${AVREL_RELEASE_TAG:-v2.1}
+        AVREL_REVISION: ${AVREL_REVISION:-${SOURCE_COMMIT:-}}
+        SOURCE_COMMIT: ${SOURCE_COMMIT:-}
         NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-}
     restart: unless-stopped
     expose:
@@ -17,8 +19,9 @@ services:
       AVREL_STORYBOOK_URL: ${AVREL_STORYBOOK_URL:-https://${STORYBOOK_HOST:-storybook.avrel.${AVREL_DOMAIN:?Set AVREL_DOMAIN to your base domain}}}
       NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-}
       AVREL_PUBLIC_URL: ${AVREL_PUBLIC_URL:-https://${SHOWCASE_HOST:-avrel.${AVREL_DOMAIN:?Set AVREL_DOMAIN to your base domain}}}
-      AVREL_RELEASE_TAG: ${AVREL_RELEASE_TAG:-}
-      AVREL_REVISION: ${AVREL_REVISION:-${SOURCE_COMMIT:-unknown}}
+      AVREL_RELEASE_TAG: ${AVREL_RELEASE_TAG:-v2.1}
+      AVREL_REVISION: ${AVREL_REVISION:-${SOURCE_COMMIT:-}}
+      SOURCE_COMMIT: ${SOURCE_COMMIT:-}
     security_opt:
       - no-new-privileges:true
     cap_drop:
@@ -30,6 +33,15 @@ services:
       - traefik.http.routers.avrel-showcase.tls=true
       - traefik.http.routers.avrel-showcase.tls.certresolver=${AVREL_CERT_RESOLVER:-letsencrypt}
       - traefik.http.routers.avrel-showcase.service=avrel-showcase
+      - traefik.http.routers.avrel-showcase.middlewares=avrel-showcase-headers
+      - traefik.http.middlewares.avrel-showcase-headers.headers.stsSeconds=31536000
+      - traefik.http.middlewares.avrel-showcase-headers.headers.stsIncludeSubdomains=true
+      - traefik.http.middlewares.avrel-showcase-headers.headers.contentTypeNosniff=true
+      - traefik.http.middlewares.avrel-showcase-headers.headers.referrerPolicy=strict-origin-when-cross-origin
+      - traefik.http.middlewares.avrel-showcase-headers.headers.frameDeny=false
+      - traefik.http.middlewares.avrel-showcase-headers.headers.customFrameOptionsValue=SAMEORIGIN
+      - traefik.http.middlewares.avrel-showcase-headers.headers.permissionsPolicy=camera=(), microphone=(), geolocation=()
+      - "traefik.http.middlewares.avrel-showcase-headers.headers.contentSecurityPolicy=default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https: http: ws: wss:; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
       - traefik.http.services.avrel-showcase.loadbalancer.server.port=3000
       - traefik.http.routers.avrel-showcase-http.rule=Host(`${SHOWCASE_HOST:-avrel.${AVREL_DOMAIN:?Set AVREL_DOMAIN to your base domain}}`)
       - traefik.http.routers.avrel-showcase-http.entrypoints=http
@@ -56,6 +68,14 @@ services:
       - traefik.http.routers.avrel-storybook.tls=true
       - traefik.http.routers.avrel-storybook.tls.certresolver=${AVREL_CERT_RESOLVER:-letsencrypt}
       - traefik.http.routers.avrel-storybook.service=avrel-storybook
+      - traefik.http.routers.avrel-storybook.middlewares=avrel-storybook-headers
+      - traefik.http.middlewares.avrel-storybook-headers.headers.stsSeconds=31536000
+      - traefik.http.middlewares.avrel-storybook-headers.headers.stsIncludeSubdomains=true
+      - traefik.http.middlewares.avrel-storybook-headers.headers.contentTypeNosniff=true
+      - traefik.http.middlewares.avrel-storybook-headers.headers.referrerPolicy=strict-origin-when-cross-origin
+      - traefik.http.middlewares.avrel-storybook-headers.headers.customFrameOptionsValue=SAMEORIGIN
+      - traefik.http.middlewares.avrel-storybook-headers.headers.permissionsPolicy=camera=(), microphone=(), geolocation=()
+      - "traefik.http.middlewares.avrel-storybook-headers.headers.contentSecurityPolicy=default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https: ws: wss:; frame-src 'self'; frame-ancestors 'self'"
       - traefik.http.services.avrel-storybook.loadbalancer.server.port=8080
       - traefik.http.routers.avrel-storybook-http.rule=Host(`${STORYBOOK_HOST:-storybook.avrel.${AVREL_DOMAIN:?Set AVREL_DOMAIN to your base domain}}`)
       - traefik.http.routers.avrel-storybook-http.entrypoints=http
@@ -87,7 +107,15 @@ services:
       - traefik.http.routers.avrel-api.tls=true
       - traefik.http.routers.avrel-api.tls.certresolver=${AVREL_CERT_RESOLVER:-letsencrypt}
       - traefik.http.routers.avrel-api.service=avrel-api
-      - traefik.http.routers.avrel-api.middlewares=avrel-api-compress
+      - traefik.http.routers.avrel-api.middlewares=avrel-api-compress,avrel-api-headers
+      - traefik.http.middlewares.avrel-api-headers.headers.stsSeconds=31536000
+      - traefik.http.middlewares.avrel-api-headers.headers.stsIncludeSubdomains=true
+      - traefik.http.middlewares.avrel-api-headers.headers.contentTypeNosniff=true
+      - traefik.http.middlewares.avrel-api-headers.headers.referrerPolicy=strict-origin-when-cross-origin
+      - traefik.http.middlewares.avrel-api-headers.headers.customFrameOptionsValue=SAMEORIGIN
+      - traefik.http.middlewares.avrel-api-headers.headers.permissionsPolicy=camera=(), microphone=(), geolocation=()
+      - "traefik.http.middlewares.avrel-api-headers.headers.contentSecurityPolicy=default-src 'none'; frame-ancestors 'none'"
+      - traefik.http.middlewares.avrel-api-headers.headers.customResponseHeaders.Server=
       - traefik.http.services.avrel-api.loadbalancer.server.port=8000
       - traefik.http.services.avrel-api.loadbalancer.server.scheme=http
       # Negative flush interval flushes every response chunk immediately.

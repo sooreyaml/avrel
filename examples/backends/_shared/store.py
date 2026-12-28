@@ -13,7 +13,7 @@ from avrel_protocol import AvrelEvent, parse_event
 
 from _shared.ids import new_id, new_ulid
 
-HitlOutcome = Literal["ok", "conflict", "not_found"]
+HitlOutcome = Literal["ok", "conflict", "not_found", "invalid"]
 
 TERMINAL_TYPES = frozenset({"run.end", "run.error"})
 
@@ -30,6 +30,8 @@ class HitlGate:
     future: asyncio.Future[dict[str, Any]]
     resolved: bool = False
     response: dict[str, Any] | None = None
+    idempotency_key: str | None = None
+    event: dict[str, Any] | None = None
 
 
 @dataclass
@@ -217,18 +219,32 @@ class AvrelRunStore:
         run_id = self._hitl_index.get(request_id)
         if run_id is None:
             return "not_found", None
-        if idempotency_key is not None and idempotency_key != request_id:
-            return "conflict", None
+        normalized_key: str | None = None
+        if idempotency_key is not None:
+            normalized_key = idempotency_key.strip()
+            if not normalized_key:
+                return "invalid", None
         run = self.runs[run_id]
         gate = run.hitl[request_id]
-        if gate.resolved or run.finished or run.cancel_requested:
+        if gate.resolved:
+            if (
+                normalized_key is not None
+                and gate.idempotency_key == normalized_key
+                and gate.response == response
+                and gate.event is not None
+            ):
+                return "ok", gate.event
+            return "conflict", None
+        if run.finished or run.cancel_requested:
             return "conflict", None
         gate.resolved = True
         gate.response = response
+        gate.idempotency_key = normalized_key
         if not gate.future.done():
             gate.future.set_result(response)
         payload = {"request_id": request_id, **response}
         event = self.emit(run_id, "hitl.response", payload)
+        gate.event = event
         return "ok", event
 
     # -- cancellation ---------------------------------------------------------

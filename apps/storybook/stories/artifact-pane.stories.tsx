@@ -11,7 +11,7 @@ const artifacts: AvrelArtifact[] = [
 ];
 
 const meta = {
-  title: "Layer 4/ArtifactPane",
+  title: "Surfaces & Theme/ArtifactPane",
   component: ArtifactPane,
   args: { artifacts },
 } satisfies Meta<typeof ArtifactPane>;

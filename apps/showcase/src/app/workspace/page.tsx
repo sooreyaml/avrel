@@ -2,8 +2,14 @@ import type { Metadata } from "next";
 import { Workspace } from "../../components/workspace";
 import { readScenarioTraces } from "../../lib/fixtures-server";
 import { resolveScenario } from "../../lib/scenarios";
+import { pageMetadata } from "../../lib/seo";
 
-export const metadata: Metadata = { title: "Workspace" };
+export const metadata: Metadata = pageMetadata({
+  title: "Workspace",
+  description:
+    "Replay recorded agentic runs or connect live over SSE and WebSocket to test streaming, tool calls, plans, and human-in-the-loop approvals.",
+  path: "/workspace",
+});
 
 export default async function WorkspacePage({
   searchParams,

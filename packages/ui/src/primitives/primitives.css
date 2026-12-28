@@ -1,4 +1,4 @@
-/* Shared Avrel primitives — Circl + YAML v2 design language. */
+/* Shared Avrel primitives — v2 design language. */
 .avrel-theme,
 .avrel-dialog,
 .avrel-popover {
@@ -49,7 +49,7 @@
   transform: rotate(90deg);
 }
 
-/* Buttons — Circl monochrome btn-chassis primary, soft grey pill secondary, ghost tertiary. */
+/* Buttons — monochrome btn-chassis primary, soft grey pill secondary, ghost tertiary. */
 .avrel-button {
   display: inline-flex;
   align-items: center;
@@ -522,7 +522,7 @@
   padding-block: var(--avrel-space-3);
 }
 
-/* Checkbox & Radio — monochrome Circl ink */
+/* Checkbox & Radio — monochrome ink */
 .avrel-radio-group {
   display: flex;
   flex-direction: column;

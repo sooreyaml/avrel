@@ -5,11 +5,10 @@ import { exists } from "../fs.js";
 import { destination } from "../render.js";
 
 const LAYER_ORDER = [
-  "Theme",
   "Chat & Streaming",
   "Execution",
-  "Human-in-the-loop",
-  "Rich Surfaces",
+  "Human-in-the-Loop",
+  "Surfaces & Theme",
   "Other",
 ];
 

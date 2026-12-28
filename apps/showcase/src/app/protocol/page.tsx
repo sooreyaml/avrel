@@ -5,8 +5,14 @@ import { DocsLayout } from "../../components/docs-layout";
 import { ProtocolExplorer } from "../../components/protocol-explorer";
 import { readFixture, readScenarioTraces } from "../../lib/fixtures-server";
 import { SCENARIOS } from "../../lib/scenarios";
+import { pageMetadata } from "../../lib/seo";
 
-export const metadata: Metadata = { title: "Protocol explorer" };
+export const metadata: Metadata = pageMetadata({
+  title: "Protocol explorer",
+  description:
+    "Inspect canonical Avrel v1 streaming protocol events, JSON payloads, and SSE/WebSocket transport contracts.",
+  path: "/protocol",
+});
 
 const TOC = [
   { id: "explorer", label: "Trace explorer" },

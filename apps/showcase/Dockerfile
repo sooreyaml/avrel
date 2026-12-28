@@ -19,9 +19,13 @@ RUN pnpm install --frozen-lockfile
 COPY --from=pruner /repo/out/full/ .
 COPY tsconfig.base.json ./tsconfig.base.json
 COPY fixtures ./fixtures
-ARG AVREL_RELEASE_TAG=""
+ARG AVREL_RELEASE_TAG="v2.1"
+ARG AVREL_REVISION=""
+ARG SOURCE_COMMIT=""
 ARG NEXT_PUBLIC_API_URL=""
 ENV AVREL_RELEASE_TAG=$AVREL_RELEASE_TAG \
+    AVREL_REVISION=$AVREL_REVISION \
+    SOURCE_COMMIT=$SOURCE_COMMIT \
     NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
 RUN pnpm exec turbo run build --filter=@avrel/showcase
 
@@ -35,7 +39,13 @@ COPY --from=builder --chown=node:node /repo/apps/showcase/.next/standalone ./
 COPY --from=builder --chown=node:node /repo/apps/showcase/.next/static ./apps/showcase/.next/static
 COPY --from=builder --chown=node:node /repo/apps/showcase/public ./apps/showcase/public
 COPY --from=builder --chown=node:node /repo/fixtures ./fixtures
+ARG AVREL_RELEASE_TAG="v2.1"
+ARG AVREL_REVISION=""
+ARG SOURCE_COMMIT=""
 ARG NEXT_PUBLIC_API_URL=""
+ENV AVREL_RELEASE_TAG=$AVREL_RELEASE_TAG \
+    AVREL_REVISION=$AVREL_REVISION \
+    SOURCE_COMMIT=$SOURCE_COMMIT
 ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
 USER node
 EXPOSE 3000

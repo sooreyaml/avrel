@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { fixtures, longText, snapshot, states } from "./fixtures";
 
 const meta = {
-  title: "Layer 2/ReasoningBlock",
+  title: "Execution/ReasoningBlock",
   component: ReasoningBlock,
   args: {
     content: "Reviewing PR #482. I'll inspect the diff, run the test suite, then propose fixes.",

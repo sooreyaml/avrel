@@ -24,7 +24,10 @@ export interface ConnectedConnectorStatusBarProps extends Omit<
   runId?: string;
 }
 
-export function mapTransportStatus(status: TransportStatus): AvrelConnectorTransportStatus {
+export function mapTransportStatus(
+  status: TransportStatus,
+  runActive = false,
+): AvrelConnectorTransportStatus {
   switch (status) {
     case "open":
       return "connected";
@@ -35,7 +38,9 @@ export function mapTransportStatus(status: TransportStatus): AvrelConnectorTrans
     case "degraded":
       return "degraded";
     case "idle":
+      return "idle";
     case "closed":
+      return runActive ? "offline" : "idle";
     case "error":
       return "offline";
   }
@@ -51,14 +56,23 @@ export const ConnectedConnectorStatusBar = forwardRef<
   const context = useAvrelContext();
   const tid = threadId ?? context.threadId;
   const status = useAvrelTransportStatus();
-  const select = useCallback(
+  const selectConnectors = useCallback(
     (s: AvrelStoreState) => {
       const id = resolveRunId(s, tid, runId);
       return id ? s.runs[id]?.connectors : undefined;
     },
     [tid, runId],
   );
-  const stored = useAvrelSelector(select);
+  const selectRunActive = useCallback(
+    (s: AvrelStoreState) => {
+      const id = resolveRunId(s, tid, runId);
+      const runStatus = id ? s.runs[id]?.status : undefined;
+      return runStatus === "pending" || runStatus === "running" || runStatus === "awaiting_input";
+    },
+    [tid, runId],
+  );
+  const stored = useAvrelSelector(selectConnectors);
+  const runActive = useAvrelSelector(selectRunActive);
   const kind = context.transport?.kind;
   const derivedKind = transportKind ?? (kind === "sse" || kind === "ws" ? kind : undefined);
   const reconnect =
@@ -68,7 +82,7 @@ export const ConnectedConnectorStatusBar = forwardRef<
     <ConnectorStatusBar
       {...props}
       ref={ref}
-      transportStatus={mapTransportStatus(status)}
+      transportStatus={mapTransportStatus(status, runActive)}
       {...(derivedKind ? { transportKind: derivedKind } : {})}
       {...((connectors ?? stored) ? { connectors: connectors ?? stored! } : {})}
       {...(reconnect ? { onReconnect: reconnect } : {})}

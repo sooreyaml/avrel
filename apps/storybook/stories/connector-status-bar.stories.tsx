@@ -5,7 +5,7 @@ import { useState } from "react";
 import { required, states } from "./fixtures";
 
 const meta = {
-  title: "Layer 4/ConnectorStatusBar",
+  title: "Surfaces & Theme/ConnectorStatusBar",
   component: ConnectorStatusBar,
   args: {
     transportStatus: "connected",

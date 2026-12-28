@@ -1,15 +1,17 @@
 import { AVREL_PROTOCOL_VERSION } from "@avrel/protocol";
+import { NextResponse } from "next/server";
+import { getAvrelRelease, getAvrelRevision } from "../../../lib/release";
 
 export const dynamic = "force-dynamic";
 
-export function GET(): Response {
-  return Response.json(
+export function GET() {
+  return NextResponse.json(
     {
       status: "ok",
       service: "avrel-showcase",
       protocol_version: AVREL_PROTOCOL_VERSION,
-      release: process.env["AVREL_RELEASE_TAG"] || "dev",
-      revision: process.env["AVREL_REVISION"] || process.env["SOURCE_COMMIT"] || "unknown",
+      release: getAvrelRelease(),
+      revision: getAvrelRevision(),
     },
     { headers: { "Cache-Control": "no-store" } },
   );
