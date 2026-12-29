@@ -358,11 +358,43 @@ export function ComponentPreview({
     case "plan-tracker":
       content = (
         <PlanTracker
-          steps={[
-            { id: "1", title: "Fetch pull request diff", status: "done" },
-            { id: "2", title: "Run test suite", status: "active" },
-            { id: "3", title: "Draft review comment", status: "pending" },
-          ]}
+          title="Review pull request #482"
+          steps={
+            isMini
+              ? [
+                  { id: "1", title: "Fetch pull request diff", status: "done" },
+                  { id: "2", title: "Run test suite", status: "active" },
+                  { id: "3", title: "Draft review comment", status: "pending" },
+                ]
+              : [
+                  {
+                    id: "1",
+                    title: "Fetch pull request diff",
+                    status: "done",
+                    detail: "12 files changed across 3 packages",
+                  },
+                  {
+                    id: "2",
+                    title: "Check CI status",
+                    status: "done",
+                    detail: "Lint, typecheck, and unit tests passed",
+                  },
+                  {
+                    id: "3",
+                    title: "Run end-to-end suite",
+                    status: "active",
+                    detail: "Playwright Chromium, desktop and mobile",
+                  },
+                  {
+                    id: "4",
+                    title: "Audit accessibility",
+                    status: "skipped",
+                    detail: "Covered by the nightly axe run",
+                  },
+                  { id: "5", title: "Draft review comment", status: "pending" },
+                  { id: "6", title: "Request approval to merge", status: "pending" },
+                ]
+          }
         />
       );
       break;

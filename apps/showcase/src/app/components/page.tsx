@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Gallery } from "../../components/gallery";
+import { BentoGallery } from "../../components/bento-gallery";
 import { pageMetadata } from "../../lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -19,7 +19,7 @@ export default function ComponentsPage() {
         </div>
       }
     >
-      <Gallery />
+      <BentoGallery />
     </Suspense>
   );
 }

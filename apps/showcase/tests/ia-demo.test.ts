@@ -85,7 +85,7 @@ describe("Avrel IA, components flow & Demo regressions", () => {
   });
 
   it("makes gallery cards single click targets with inert previews and arrow cue only", () => {
-    const gallery = read("components/gallery.tsx");
+    const gallery = read("components/bento-gallery.tsx");
     expect(gallery).toContain("ComponentsShell");
     expect(gallery).toContain("gallery-card__hit");
     expect(gallery).toContain("inert={true}");

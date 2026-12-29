@@ -278,7 +278,7 @@ async function main() {
         // Click card preview stage (inert) -> opens detail page
         await clickCenter(
           page,
-          page.locator('.gallery-card[data-component="approval-card"] .gallery-card__stage'),
+          page.locator('.gallery-card[data-component="approval-card"] .bento-tile__stage'),
         );
         await page.waitForURL("**/components/approval-card");
 
@@ -286,7 +286,7 @@ async function main() {
         await page.goto(`${SHOWCASE_URL}/components`, { waitUntil: "networkidle" });
         await clickCenter(
           page,
-          page.locator('.gallery-card[data-component="plan-tracker"] .gallery-card__desc'),
+          page.locator('.gallery-card[data-component="plan-tracker"] .bento-tile__desc'),
         );
         await page.waitForURL("**/components/plan-tracker");
 
