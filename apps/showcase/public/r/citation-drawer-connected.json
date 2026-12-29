@@ -5,7 +5,7 @@
   "title": "Citation Drawer Connected",
   "description": "Connected Citation Drawer bound to @avrel/adapters",
   "dependencies": [
-    "@avrel/adapters",
+    "@avrel/adapters@^0.1.0",
     "@phosphor-icons/react@^2.1.10",
     "@radix-ui/react-dialog@^1.3.7",
     "clsx@^2.1.1",

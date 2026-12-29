@@ -143,7 +143,7 @@ importers:
   packages/adapters:
     dependencies:
       '@avrel/protocol':
-        specifier: workspace:*
+        specifier: workspace:^
         version: link:../protocol
     devDependencies:
       '@testing-library/react':
@@ -162,7 +162,7 @@ importers:
   packages/cli:
     dependencies:
       '@avrel/protocol':
-        specifier: workspace:*
+        specifier: workspace:^
         version: link:../protocol
       '@babel/parser':
         specifier: ^7.29.21
@@ -221,7 +221,7 @@ importers:
   packages/ui:
     dependencies:
       '@avrel/protocol':
-        specifier: workspace:*
+        specifier: workspace:^
         version: link:../protocol
       '@phosphor-icons/react':
         specifier: ^2.1.10

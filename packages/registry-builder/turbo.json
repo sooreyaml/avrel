@@ -8,7 +8,12 @@
     },
     "build": {
       "dependsOn": ["^build"],
-      "outputs": ["dist/**", "../../apps/showcase/public/r/**"]
+      "outputs": ["dist/**", "../../apps/showcase/public/r/**"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/packages/protocol/package.json",
+        "$TURBO_ROOT$/packages/adapters/package.json"
+      ]
     }
   }
 }

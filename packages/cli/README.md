@@ -23,7 +23,17 @@ The CLI bundles a copy of the registry. To use another registry, pass `--registr
 Each generated item is self-contained and can be installed with the shadcn CLI:
 
 ```sh
-npx shadcn add https://example.com/r/approval-card.json --yes
+npx shadcn add https://avrelkit.com/r/approval-card.json --yes
 ```
 
 The consuming project must already be initialized for shadcn, including the `@` alias in Vite projects.
+
+## Documentation
+
+- [Documentation](https://avrelkit.com)
+- [Storybook](https://storybook.avrelkit.com)
+- [Source code](https://github.com/sooreyaml/avrel)
+
+## License
+
+MIT © 2026 Sooreoluwa Okeyode

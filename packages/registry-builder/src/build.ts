@@ -313,7 +313,18 @@ export function generateRegistry(options: BuildOptions): Map<string, string> {
     ...ui.dependencies,
   };
 
+  const internalVersions = new Map<string, string>();
+  for (const [name, dir] of [
+    ["@avrel/protocol", "protocol"],
+    ["@avrel/adapters", "adapters"],
+  ] as const) {
+    const pkg = readJson<PackageJson>(path.join(root, "packages", dir, "package.json"));
+    internalVersions.set(name, pkg.version);
+  }
+
   const dependencySpec = (name: string): string => {
+    const internal = internalVersions.get(name);
+    if (internal) return name + "@^" + internal;
     const version = versions[name];
     if (!version || version.startsWith("workspace:")) return name;
     return `${name}@${version}`;

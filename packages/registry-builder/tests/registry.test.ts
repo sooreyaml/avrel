@@ -30,6 +30,13 @@ function fixture(): string {
   const dir = mkdtempSync(path.join(os.tmpdir(), "avrel-registry-"));
   temps.push(dir);
   mkdirSync(path.join(dir, "packages/ui"), { recursive: true });
+  for (const dirName of ["protocol", "adapters"]) {
+    mkdirSync(path.join(dir, "packages", dirName), { recursive: true });
+    cpSync(
+      path.join(repo, "packages", dirName, "package.json"),
+      path.join(dir, "packages", dirName, "package.json"),
+    );
+  }
   cpSync(path.join(repo, "packages/ui/package.json"), path.join(dir, "packages/ui/package.json"));
   cpSync(path.join(repo, "packages/ui/src"), path.join(dir, "packages/ui/src"), {
     recursive: true,
@@ -108,15 +115,24 @@ describe("registry generation", { timeout: 30000 }, () => {
         }
       }
     }
+    const releasedVersion = (
+      JSON.parse(readFileSync(path.join(repo, "packages/protocol/package.json"), "utf8")) as {
+        version: string;
+      }
+    ).version;
     const approval = item(output, "approval-card");
     const source = approval.files.find((f) => f.path.endsWith("/approval-card/index.tsx"));
     expect(source?.content.startsWith('"use client";')).toBe(true);
     expect(source?.content).toContain("@/components/avrel/tool-call-card/json-tree");
     expect(
-      item(output, "connector-status-bar").dependencies.some((d) => d === "@avrel/protocol"),
+      item(output, "connector-status-bar").dependencies.some(
+        (d) => d === "@avrel/protocol@^" + releasedVersion,
+      ),
     ).toBe(true);
     expect(approval.dependencies.some((d) => d.startsWith("@avrel/adapters"))).toBe(false);
-    expect(item(output, "approval-card-connected").dependencies).toContain("@avrel/adapters");
+    expect(item(output, "approval-card-connected").dependencies).toContain(
+      "@avrel/adapters@^" + releasedVersion,
+    );
     expect(item(output, "streaming-message").devDependencies).toContainEqual(
       expect.stringMatching(/^@types\/hast@/),
     );

@@ -22,6 +22,8 @@
     "size": "turbo run size",
     "deps:guard": "node scripts/check-provider-sdks.mjs",
     "changeset": "changeset",
+    "release:pack": "node scripts/release-npm.mjs --mode pack",
+    "release:version": "pnpm changeset version && pnpm exec turbo run build --filter=@avrel/registry-builder",
     "registry:check": "tsc -p packages/registry-builder/tsconfig.build.json && node packages/registry-builder/dist/index.js --check",
     "registry:validate": "tsc -p packages/registry-builder/tsconfig.build.json && node packages/registry-builder/dist/index.js --validate",
     "test:consumers": "node scripts/smoke-test-consumers.mjs",

@@ -5,7 +5,7 @@
   "title": "Tool Call Card Connected",
   "description": "Connected Tool Call Card bound to @avrel/adapters",
   "dependencies": [
-    "@avrel/adapters",
+    "@avrel/adapters@^0.1.0",
     "@phosphor-icons/react@^2.1.10",
     "@radix-ui/react-collapsible@^1.2.7",
     "clsx@^2.1.1",

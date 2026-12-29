@@ -5,7 +5,7 @@
   "title": "Subagent Activity Connected",
   "description": "Connected Subagent Activity bound to @avrel/adapters",
   "dependencies": [
-    "@avrel/adapters",
+    "@avrel/adapters@^0.1.0",
     "@phosphor-icons/react@^2.1.10",
     "clsx@^2.1.1",
     "tailwind-merge@^3.7.3"

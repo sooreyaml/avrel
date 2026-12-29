@@ -1,8 +1,30 @@
 {
   "name": "@avrel/adapters",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Avrel client store, reducer and SSE/WebSocket transports",
+  "author": {
+    "name": "Sooreoluwa Okeyode",
+    "url": "https://github.com/sooreyaml"
+  },
   "license": "MIT",
+  "homepage": "https://avrelkit.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sooreyaml/avrel.git",
+    "directory": "packages/adapters"
+  },
+  "bugs": {
+    "url": "https://github.com/sooreyaml/avrel/issues"
+  },
+  "keywords": [
+    "avrel",
+    "ai-agents",
+    "agentic-ui",
+    "generative-ui",
+    "sse",
+    "websocket",
+    "react-hooks"
+  ],
   "type": "module",
   "sideEffects": false,
   "main": "./dist/index.js",
@@ -19,6 +41,8 @@
   },
   "files": [
     "dist",
+    "README.md",
+    "CHANGELOG.md",
     "LICENSE"
   ],
   "scripts": {
@@ -29,7 +53,7 @@
     "size": "size-limit"
   },
   "dependencies": {
-    "@avrel/protocol": "workspace:*"
+    "@avrel/protocol": "workspace:^"
   },
   "peerDependencies": {
     "react": ">=18.2 <20"
@@ -39,5 +63,12 @@
     "@types/react": "^19.3.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

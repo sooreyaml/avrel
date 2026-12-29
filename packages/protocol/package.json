@@ -1,8 +1,30 @@
 {
   "name": "@avrel/protocol",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Canonical Avrel event protocol: types, runtime validators and JSON Schema",
+  "author": {
+    "name": "Sooreoluwa Okeyode",
+    "url": "https://github.com/sooreyaml"
+  },
   "license": "MIT",
+  "homepage": "https://avrelkit.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sooreyaml/avrel.git",
+    "directory": "packages/protocol"
+  },
+  "bugs": {
+    "url": "https://github.com/sooreyaml/avrel/issues"
+  },
+  "keywords": [
+    "avrel",
+    "ai-agents",
+    "agentic-ui",
+    "generative-ui",
+    "protocol",
+    "json-schema",
+    "zod"
+  ],
   "type": "module",
   "sideEffects": false,
   "main": "./dist/index.js",
@@ -16,6 +38,8 @@
   },
   "files": [
     "dist",
+    "README.md",
+    "CHANGELOG.md",
     "LICENSE"
   ],
   "scripts": {
@@ -30,5 +54,12 @@
   },
   "dependencies": {
     "zod": "^4.6.7"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

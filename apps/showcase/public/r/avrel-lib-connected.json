@@ -5,7 +5,7 @@
   "title": "Avrel Lib Connected",
   "description": "Shared Avrel Lib Connected",
   "dependencies": [
-    "@avrel/adapters"
+    "@avrel/adapters@^0.1.0"
   ],
   "devDependencies": [],
   "registryDependencies": [],

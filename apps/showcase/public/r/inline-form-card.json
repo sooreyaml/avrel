@@ -5,7 +5,7 @@
   "title": "Inline Form Card",
   "description": "Avrel Inline Form Card component",
   "dependencies": [
-    "@avrel/protocol",
+    "@avrel/protocol@^0.1.0",
     "@phosphor-icons/react@^2.1.10",
     "@radix-ui/react-checkbox@^1.4.7",
     "@radix-ui/react-dialog@^1.3.7",

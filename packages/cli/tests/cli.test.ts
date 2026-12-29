@@ -250,7 +250,10 @@ describe("avrel add", () => {
     expect(installs).toEqual([]);
     expect(await cli(["add", "approval-card", "--yes", "--connected"])).toBe(0);
     expect(existsSync(path.join(cwd, "components/avrel/approval-card/connected.tsx"))).toBe(true);
-    expect(installs.flatMap((i) => i.deps)).toContain("@avrel/adapters");
+    const adapters = JSON.parse(
+      readFileSync(path.join(repo, "packages/adapters/package.json"), "utf8"),
+    ) as { version: string };
+    expect(installs.flatMap((i) => i.deps)).toContain("@avrel/adapters@^" + adapters.version);
   });
 
   it("preserves the theme selected during initialization", async () => {

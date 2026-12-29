@@ -3,22 +3,86 @@ name: Release
 on:
   push:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry-run only verifies packages; bootstrap creates the first packages; trusted publishes with OIDC"
+        required: true
+        default: dry-run
+        type: choice
+        options:
+          - dry-run
+          - bootstrap
+          - trusted
 
 concurrency:
-  group: release-${{ github.ref }}
+  group: release
   cancel-in-progress: false
 
 permissions:
   contents: read
 
 jobs:
-  npm:
-    name: Version PR / npm publish
+  build:
+    name: Test, build and pack npm packages
+    if: >-
+      github.repository == 'sooreyaml/avrel' &&
+      (github.ref == 'refs/heads/main' ||
+      (github.event_name == 'workflow_dispatch' && inputs.mode == 'dry-run'))
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      changesets: ${{ steps.changesets.outputs.pending }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm exec turbo run build --filter="./packages/*" --force
+
+      - run: pnpm registry:check
+
+      - run: pnpm exec turbo run test --filter="./packages/*"
+
+      - name: Pack and verify publishable packages
+        run: node scripts/release-npm.mjs --mode pack --out "$RUNNER_TEMP/avrel-packages"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: npm-packages
+          path: ${{ runner.temp }}/avrel-packages/*.tgz
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Detect pending changesets
+        id: changesets
+        run: |
+          pending=false
+          for file in .changeset/*.md; do
+            if [ -f "$file" ] && [ "$file" != ".changeset/README.md" ]; then
+              pending=true
+            fi
+          done
+          echo "pending=$pending" >> "$GITHUB_OUTPUT"
+
+  version:
+    name: Create version PR
+    needs: build
+    if: github.event_name == 'push' && needs.build.outputs.changesets == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: write
       pull-requests: write
-      id-token: write # npm provenance
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,30 +92,73 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: pnpm
-          registry-url: https://registry.npmjs.org
 
       - run: pnpm install --frozen-lockfile
 
-      - run: pnpm build
-
-      - name: Create version PR or publish to npm
+      - name: Create version PR
         uses: changesets/action@v1
         with:
-          version: pnpm changeset version
-          publish: pnpm changeset publish
+          version: pnpm release:version
           commit: "chore(release): version packages"
           title: "chore(release): version packages"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_CONFIG_PROVENANCE: "true"
+
+  publish:
+    name: Publish npm packages
+    needs: build
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      github.repository == 'sooreyaml/avrel' &&
+      !(github.event_name == 'push' && needs.build.outputs.changesets == 'true') &&
+      (github.event_name == 'push' || inputs.mode == 'bootstrap' || inputs.mode == 'trusted')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      id-token: write # npm trusted publishing and provenance
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Install npm with trusted publishing support
+        run: npm install --global npm@11.21.3
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: npm-packages
+          path: ${{ runner.temp }}/avrel-packages
+
+      - name: Bootstrap first packages with a temporary token
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'bootstrap'
+        run: node scripts/release-npm.mjs --mode bootstrap --from "$RUNNER_TEMP/avrel-packages" --github-releases
+        env:
+          NPM_BOOTSTRAP_TOKEN: ${{ secrets.NPM_BOOTSTRAP_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publish with npm trusted publishing (OIDC)
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'trusted')
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            mode=auto
+          else
+            mode=trusted
+          fi
+          node scripts/release-npm.mjs --mode "$mode" --from "$RUNNER_TEMP/avrel-packages" --github-releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   pypi:
     name: Publish avrel-protocol to PyPI (OIDC)
     runs-on: ubuntu-latest
     # Only publish when the release commit lands on main (after the version PR merges).
-    if: github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'sooreyaml/avrel'
     environment:
       name: pypi
       url: https://pypi.org/p/avrel-protocol

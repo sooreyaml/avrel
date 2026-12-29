@@ -5,7 +5,7 @@
   "title": "Plan Tracker",
   "description": "Avrel Plan Tracker component",
   "dependencies": [
-    "@avrel/protocol",
+    "@avrel/protocol@^0.1.0",
     "@phosphor-icons/react@^2.1.10",
     "@radix-ui/react-collapsible@^1.2.7",
     "clsx@^2.1.1",

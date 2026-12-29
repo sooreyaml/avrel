@@ -1,14 +1,39 @@
 {
   "name": "avrel",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Avrel CLI: npx avrel init | add | list | diff",
+  "author": {
+    "name": "Sooreoluwa Okeyode",
+    "url": "https://github.com/sooreyaml"
+  },
   "license": "MIT",
+  "homepage": "https://avrelkit.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sooreyaml/avrel.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/sooreyaml/avrel/issues"
+  },
+  "keywords": [
+    "avrel",
+    "ai-agents",
+    "agentic-ui",
+    "generative-ui",
+    "cli",
+    "shadcn",
+    "registry",
+    "react"
+  ],
   "type": "module",
   "bin": {
     "avrel": "./dist/index.js"
   },
   "files": [
     "dist",
+    "README.md",
+    "CHANGELOG.md",
     "LICENSE"
   ],
   "scripts": {
@@ -18,7 +43,7 @@
     "test": "vitest run --root ../.. --project node packages/cli/"
   },
   "dependencies": {
-    "@avrel/protocol": "workspace:*",
+    "@avrel/protocol": "workspace:^",
     "@babel/parser": "^7.29.21",
     "commander": "^14.0.3",
     "picocolors": "^1.1.1",
@@ -40,5 +65,12 @@
   },
   "engines": {
     "node": ">=20"
-  }
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "sideEffects": [
+    "./dist/index.js"
+  ]
 }

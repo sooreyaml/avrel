@@ -5,7 +5,7 @@
   "title": "Connector Status Bar",
   "description": "Avrel Connector Status Bar component",
   "dependencies": [
-    "@avrel/protocol",
+    "@avrel/protocol@^0.1.0",
     "@phosphor-icons/react@^2.1.10",
     "@radix-ui/react-popover@^1.5.0",
     "clsx@^2.1.1",

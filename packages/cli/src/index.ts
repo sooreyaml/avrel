@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { realpathSync } from "node:fs";
+import { readFileSync, realpathSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { AVREL_PROTOCOL_VERSION } from "@avrel/protocol";
@@ -9,6 +9,10 @@ import { diff } from "./commands/diff.js";
 import { init } from "./commands/init.js";
 import { list } from "./commands/list.js";
 import { createContext, type CommonOptions, type Context } from "./context.js";
+
+const { version: cliVersion } = JSON.parse(
+  readFileSync(new URL("../package.json", import.meta.url), "utf8"),
+) as { version: string };
 
 export async function main(
   argv: readonly string[],
@@ -25,7 +29,7 @@ export async function main(
   program
     .name("avrel")
     .description("Add Avrel agentic UI components to your React application")
-    .version("avrel 0.0.0 (protocol v" + AVREL_PROTOCOL_VERSION + ")", "-v, --version")
+    .version("avrel " + cliVersion + " (protocol v" + AVREL_PROTOCOL_VERSION + ")", "-v, --version")
     .exitOverride()
     .showHelpAfterError(false);
 
@@ -101,7 +105,9 @@ export async function main(
       return 0;
     }
     if (argv.length === 1 && (argv[0] === "--version" || argv[0] === "-v")) {
-      (overrides.log ?? console.log)("avrel 0.0.0 (protocol v" + AVREL_PROTOCOL_VERSION + ")");
+      (overrides.log ?? console.log)(
+        "avrel " + cliVersion + " (protocol v" + AVREL_PROTOCOL_VERSION + ")",
+      );
       return 0;
     }
     await program.parseAsync([...argv], { from: "user" });

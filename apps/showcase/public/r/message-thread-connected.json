@@ -5,7 +5,7 @@
   "title": "Message Thread Connected",
   "description": "Connected Message Thread bound to @avrel/adapters",
   "dependencies": [
-    "@avrel/adapters",
+    "@avrel/adapters@^0.1.0",
     "@phosphor-icons/react@^2.1.10",
     "@tanstack/react-virtual@^3.15.4",
     "clsx@^2.1.1",

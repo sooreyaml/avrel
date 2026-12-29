@@ -1,8 +1,30 @@
 {
   "name": "@avrel/ui",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Avrel agentic UI components",
+  "author": {
+    "name": "Sooreoluwa Okeyode",
+    "url": "https://github.com/sooreyaml"
+  },
   "license": "MIT",
+  "homepage": "https://avrelkit.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sooreyaml/avrel.git",
+    "directory": "packages/ui"
+  },
+  "bugs": {
+    "url": "https://github.com/sooreyaml/avrel/issues"
+  },
+  "keywords": [
+    "avrel",
+    "ai-agents",
+    "agentic-ui",
+    "generative-ui",
+    "react",
+    "components",
+    "design-system"
+  ],
   "type": "module",
   "sideEffects": [
     "**/*.css"
@@ -219,6 +241,8 @@
   },
   "files": [
     "dist",
+    "README.md",
+    "CHANGELOG.md",
     "LICENSE"
   ],
   "scripts": {
@@ -230,7 +254,7 @@
     "contrast": "node scripts/check-contrast.mjs"
   },
   "dependencies": {
-    "@avrel/protocol": "workspace:*",
+    "@avrel/protocol": "workspace:^",
     "@phosphor-icons/react": "^2.1.10",
     "@radix-ui/react-checkbox": "^1.4.7",
     "@radix-ui/react-collapsible": "^1.2.7",
@@ -253,7 +277,7 @@
   "peerDependencies": {
     "react": ">=18.2",
     "react-dom": ">=18.2",
-    "@avrel/adapters": "workspace:*",
+    "@avrel/adapters": "workspace:^",
     "tailwindcss": ">=3.4"
   },
   "devDependencies": {
@@ -274,5 +298,12 @@
     "tailwindcss": {
       "optional": true
     }
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }
