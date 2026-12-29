@@ -226,84 +226,118 @@ async function main() {
       },
     );
 
-    // 3. /components gallery click flows: body/preview/title click, Tab+Enter focus ring, Copy CLI stays
+    // 3. /components stacked list (prompt-kit style): sidebar lists all 16, anchors, scroll-spy, copy, View docs
     await check(
-      "/components gallery: whole-card click (body, preview, title), Tab+Enter focus ring, Copy CLI non-navigating",
+      "/components stacked: sidebar lists 16 grouped components, click scrolls + sets hash, scroll-spy, copy, View docs, cmd-K",
       async () => {
         await page.goto(`${SHOWCASE_URL}/components`, { waitUntil: "networkidle" });
         await setTheme(page, "light");
 
-        // Confirm no "Open" text button on cards, only arrow cue
-        const openTextCount = await page
-          .locator(".gallery-card")
-          .getByText(/^Open$/)
-          .count();
-        assert.equal(openTextCount, 0, "Gallery cards should not render Open text label");
-
-        // Hover Composer card and focus StreamingMessage card for screenshot + focus ring check
-        const composerCard = page.locator('.gallery-card[data-component="composer"]');
-        const streamLink = page.locator(
-          '.gallery-card[data-component="streaming-message"] .gallery-card__hit',
+        const sidebarItems = page.locator(".components-sidebar a[data-slug]");
+        assert.equal(await sidebarItems.count(), 16, "Sidebar should list all 16 components");
+        const headings = await page.locator(".components-sidebar__heading").allTextContents();
+        assert.deepEqual(
+          headings.map((t) => t.trim()),
+          [
+            "Getting started",
+            "Chat & Streaming",
+            "Execution",
+            "Human-in-the-Loop",
+            "Surfaces & Theme",
+          ],
+          "Sidebar should group Getting started and the 4 categories",
         );
-        await composerCard.hover();
-        await streamLink.focus();
-        const focusOutline = await page
-          .locator('.gallery-card[data-component="streaming-message"]')
-          .evaluate((el) => getComputedStyle(el).outlineStyle);
-        assert.notEqual(focusOutline, "none", "Focused gallery card must have visible focus ring");
-        await snap(page, "02-gallery-hover-focus-desktop-light.png");
+        const sections = page.locator(".stacked-component");
+        assert.equal(
+          await sections.count(),
+          16,
+          "All 16 components should be stacked on /components",
+        );
+        const order = await sections.evaluateAll((els) => els.map((el) => el.id));
+        const sidebarOrder = await sidebarItems.evaluateAll((els) =>
+          els.map((el) => el.dataset.slug),
+        );
+        assert.deepEqual(order, sidebarOrder, "Stacked order should match sidebar order");
+        assert.equal(
+          await page.locator(".stacked-component__preview .component-preview").count(),
+          16,
+        );
+        assert.equal(
+          await page.locator(".bento-tile, .gallery-card").count(),
+          0,
+          "Bento gallery removed",
+        );
+        assert.equal(
+          await page
+            .locator(".components-sidebar a[data-slug][data-active='true']")
+            .getAttribute("data-slug"),
+          "streaming-message",
+          "First component highlighted at top",
+        );
+        await snap(page, "02-stacked-desktop-light.png");
         await setTheme(page, "dark");
-        await composerCard.hover();
-        await streamLink.focus();
-        await snap(page, "02-gallery-hover-focus-desktop-dark.png");
+        await snap(page, "02-stacked-desktop-dark.png");
         await setTheme(page, "light");
 
-        // Keyboard Enter on focused card opens detail page
-        await streamLink.focus();
-        await page.keyboard.press("Enter");
-        await page.waitForURL("**/components/streaming-message");
-
-        // Back to gallery: Copy CLI does NOT navigate
-        await page.goto(`${SHOWCASE_URL}/components`, { waitUntil: "networkidle" });
-        const copyBtn = page.locator(
-          '.gallery-card[data-component="approval-card"] .gallery-card__cli',
+        // Sidebar click smooth-scrolls to the section and updates the hash
+        await page.locator(".components-sidebar a[data-slug='approval-card']").click();
+        await page.waitForFunction(() => location.hash === "#approval-card");
+        await page.waitForFunction(() => {
+          const top = document.getElementById("approval-card")?.getBoundingClientRect().top ?? -1;
+          return top > 60 && top < 200;
+        });
+        await page.waitForFunction(
+          () =>
+            document.querySelector(".components-sidebar a[data-slug][data-active='true']")?.dataset
+              .slug === "approval-card",
         );
-        await copyBtn.click();
+        await snap(page, "02-stacked-approval-desktop-light.png");
+
+        // Scroll-spy follows manual scrolling
+        await page.evaluate(() =>
+          document.getElementById("citation-drawer")?.scrollIntoView({ block: "start" }),
+        );
+        await page.waitForFunction(
+          () =>
+            document.querySelector(".components-sidebar a[data-slug][data-active='true']")?.dataset
+              .slug === "citation-drawer",
+        );
+
+        // Copy install command
+        await page.context().grantPermissions(["clipboard-read", "clipboard-write"], {
+          origin: SHOWCASE_URL,
+        });
+        await page.locator("#approval-card .stacked-component__copy").click();
         await page.waitForTimeout(150);
-        assert.ok(
-          page.url().endsWith("/components"),
-          "Copy CLI must not navigate away from /components",
-        );
+        assert.ok(page.url().includes("/components#"), "Copy must not navigate away");
+        const clip = await page.evaluate(() => navigator.clipboard.readText()).catch(() => null);
+        if (clip !== null) assert.equal(clip, "npx avrel add approval-card");
 
-        // Click card preview stage (inert) -> opens detail page
-        await clickCenter(
-          page,
-          page.locator('.gallery-card[data-component="approval-card"] .bento-tile__stage'),
-        );
-        await page.waitForURL("**/components/approval-card");
-
-        // Click card body description -> opens detail page
-        await page.goto(`${SHOWCASE_URL}/components`, { waitUntil: "networkidle" });
-        await clickCenter(
-          page,
-          page.locator('.gallery-card[data-component="plan-tracker"] .bento-tile__desc'),
-        );
+        // View docs opens the detail page
+        await page.locator("#plan-tracker .stacked-component__docs").click();
         await page.waitForURL("**/components/plan-tracker");
+        assert.equal(
+          await page
+            .locator(".components-sidebar a[data-slug][aria-current='page']")
+            .getAttribute("data-slug"),
+          "plan-tracker",
+        );
 
-        // Click card title -> opens detail page
-        await page.goto(`${SHOWCASE_URL}/components`, { waitUntil: "networkidle" });
-        await page
-          .locator('.gallery-card[data-component="tool-call-card"] .gallery-card__hit')
-          .click();
-        await page.waitForURL("**/components/tool-call-card");
+        // Deep link with hash scrolls to the section
+        await page.goto(`${SHOWCASE_URL}/components#tool-call-card`, { waitUntil: "networkidle" });
+        await page.waitForFunction(() => {
+          const top = document.getElementById("tool-call-card")?.getBoundingClientRect().top ?? -1;
+          return top > 60 && top < 220;
+        });
 
-        // Empty search state + Clear filters
+        // cmd-K search still jumps to components
         await page.goto(`${SHOWCASE_URL}/components`, { waitUntil: "networkidle" });
-        await page.locator("#component-search").fill("zzzz-no-match");
-        await page.getByText(/No components match/i).waitFor({ state: "visible" });
-        await page.getByRole("button", { name: /Clear filters/i }).click();
-        await page.waitForFunction(() => document.querySelectorAll(".gallery-card").length === 16);
-        assert.equal(await page.locator(".gallery-card").count(), 16);
+        await page.keyboard.press("ControlOrMeta+K");
+        const dialog = page.locator(".cmd-dialog");
+        await dialog.waitFor({ state: "visible" });
+        await page.keyboard.type("QuestionCard");
+        await page.keyboard.press("Enter");
+        await page.waitForURL("**/components/question-card");
         await assertNoOverflow(page, "components desktop light");
       },
     );
@@ -539,32 +573,34 @@ async function main() {
         await snap(page, "01-nav-mobile-menu-dark.png");
         await setTheme(page, "light");
 
-        // Components mobile category sheet
+        // Components mobile menu sheet lists every component and jumps to it
         await page.goto(`${SHOWCASE_URL}/components`, { waitUntil: "networkidle" });
         await assertNoOverflow(page, "mobile light /components");
         await page.locator(".components-mobile-bar__btn").click();
         await page.locator(".components-sheet").waitFor({ state: "visible" });
         await page.waitForTimeout(220);
-        await snap(page, "04-mobile-category-sheet-light.png");
-        await page.getByRole("button", { name: /Close category sheet/i }).click();
+        assert.equal(await page.locator(".components-sheet a[data-slug]").count(), 16);
+        await snap(page, "04-mobile-components-sheet-light.png");
+        await page.getByRole("button", { name: /Close components menu/i }).click();
         await page.locator(".components-sheet").waitFor({ state: "hidden" });
         await setTheme(page, "dark");
         await page.locator(".components-mobile-bar__btn").click();
         await page.locator(".components-sheet").waitFor({ state: "visible" });
         await page.waitForTimeout(220);
-        await snap(page, "04-mobile-category-sheet-dark.png");
-        await page
-          .locator(".components-sheet")
-          .getByRole("button", { name: /Execution/i })
-          .click();
+        await snap(page, "04-mobile-components-sheet-dark.png");
+        await page.locator(".components-sheet a[data-slug='tool-call-card']").click();
         await setTheme(page, "light");
         await page.locator(".components-sheet").waitFor({ state: "hidden" });
-        await page.waitForFunction(() => document.querySelectorAll(".gallery-card").length === 4);
-        assert.equal(
-          await page.locator(".gallery-card").count(),
-          4,
-          "Execution filter should show 4 cards",
-        );
+        await page.waitForFunction(() => location.hash === "#tool-call-card");
+        await page.waitForFunction(() => {
+          const top = document.getElementById("tool-call-card")?.getBoundingClientRect().top ?? -1;
+          return top > 40 && top < 260;
+        });
+        assert.equal(await page.locator(".stacked-component").count(), 16);
+        await assertNoOverflow(page, "mobile light /components stacked");
+        await setTheme(page, "dark");
+        await assertNoOverflow(page, "mobile dark /components");
+        await setTheme(page, "light");
 
         // Component detail mobile
         await page.goto(`${SHOWCASE_URL}/components/approval-card`, { waitUntil: "networkidle" });

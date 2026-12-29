@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
-import { BentoGallery } from "../../components/bento-gallery";
+import { StackedComponents } from "../../components/stacked-components";
 import { pageMetadata } from "../../lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -11,15 +10,5 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function ComponentsPage() {
-  return (
-    <Suspense
-      fallback={
-        <div className="page-container">
-          <p className="muted">Loading components…</p>
-        </div>
-      }
-    >
-      <BentoGallery />
-    </Suspense>
-  );
+  return <StackedComponents />;
 }

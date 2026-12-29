@@ -39,16 +39,14 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
   );
 
   return (
-    <ComponentsShell
-      activeLayer={component.layer}
-      activeSlug={component.slug}
-      activeName={component.name}
-    >
+    <ComponentsShell activeSlug={component.slug}>
       <article className="doc-article detail-article">
         <nav className="breadcrumb" aria-label="Breadcrumb">
           <Link href="/components">Components</Link>
           <span aria-hidden="true">/</span>
-          <Link href={"/components?layer=" + encodeURIComponent(component.layer)}>
+          <Link
+            href={"/components#category-" + component.layer.toLowerCase().replace(/[^a-z]+/g, "-")}
+          >
             {component.layer}
           </Link>
           <span aria-hidden="true">/</span>

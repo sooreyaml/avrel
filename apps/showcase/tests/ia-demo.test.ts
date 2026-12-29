@@ -84,14 +84,22 @@ describe("Avrel IA, components flow & Demo regressions", () => {
     expect(docsPage).toContain("https://github.com/sooreyaml/avrel/tree/main/examples/backends");
   });
 
-  it("makes gallery cards single click targets with inert previews and arrow cue only", () => {
-    const gallery = read("components/bento-gallery.tsx");
-    expect(gallery).toContain("ComponentsShell");
-    expect(gallery).toContain("gallery-card__hit");
-    expect(gallery).toContain("inert={true}");
-    expect(gallery).toContain("gallery-card__arrow");
-    expect(gallery).not.toMatch(/>s*Opens*</);
-    expect(read("components/code-snippet.tsx")).toContain("event.stopPropagation()");
+  it("stacks all components on /components with a grouped sidebar of in-page anchors", () => {
+    const stacked = read("components/stacked-components.tsx");
+    expect(read("app/components/page.tsx")).toContain("StackedComponents");
+    expect(stacked).toContain("ComponentsShell stacked");
+    expect(stacked).toContain("id={c.slug}");
+    expect(stacked).toContain('"npx avrel add " + c.slug');
+    expect(stacked).toContain("View docs");
+    expect(stacked).toContain("scrollIntoView");
+    const shell = read("components/components-shell.tsx");
+    expect(shell).toContain("Getting started");
+    expect(shell).toContain("LAYERS.map");
+    expect(shell).toContain('"#" + c.slug');
+    expect(shell).toContain('"/components#" + c.slug');
+    expect(shell).toContain("components-mobile-bar");
+    expect(stacked).not.toContain("bento");
+    expect(read("app/globals.css")).not.toContain(".bento-");
   });
 
   it("orders component detail page with Preview/Code before Installation, Storybook, and Related", () => {
